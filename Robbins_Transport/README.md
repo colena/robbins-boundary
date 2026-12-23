@@ -19,13 +19,13 @@ cd Robbins_Transport
 python3 assemble.py
 ```
 
-The script joins all 31 parts in [package](package/) and verifies the original ZIP against its SHA-256 digest. It works offline with Python 3 and requires no additional packages. The complete file is 91,766,790 bytes.
+The script joins all 31 parts in [package](package/) and verifies the assembled ZIP against its SHA-256 digest. It works offline with Python 3 and requires no additional packages. The complete file is 91,789,742 bytes.
 
 ```text
-da38efa1e94c8672b084b77b1371dc9030cc153112fee04f4dd8165343184dc5  Robbins_Transport_Package.zip
+ed909f302b926ca8ee25eb584ba76a106ecfe05214abf1faa89a460a1620a6d2  Robbins_Transport_Package.zip
 ```
 
-The [PDF](Robbins_Stochastic_Transport.pdf) and [LaTeX source](Robbins_Stochastic_Transport.tex) in this directory include the revised introduction. The verification package retains the earlier manuscript and source alongside the original tests, programs, input data and run records. The numerical bounds are unchanged.
+The [manuscript](Robbins_Stochastic_Transport.pdf) and [LaTeX source](Robbins_Stochastic_Transport.tex) in this directory are identical to the copies in the ZIP. Both include the revised introduction. All numerical programs, data and run records remain unchanged.
 
 ## Verification
 

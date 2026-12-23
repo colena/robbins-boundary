@@ -1,4 +1,4 @@
-"""Reconstruct the original ZIP offline using only the Python 3 standard library."""
+"""Reconstruct the verification ZIP offline using only the Python 3 standard library."""
 from hashlib import sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -6,7 +6,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
 NAME = "Robbins_Transport_Package.zip"
-EXPECTED = "da38efa1e94c8672b084b77b1371dc9030cc153112fee04f4dd8165343184dc5"
+EXPECTED = "ed909f302b926ca8ee25eb584ba76a106ecfe05214abf1faa89a460a1620a6d2"
 
 
 def assemble():
