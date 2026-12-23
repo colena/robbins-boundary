@@ -53,11 +53,22 @@ $2.303197478570<V<2.307882082619$ for the limiting minimum expected rank.
 \maketitle
 
 \section{Introduction}
-An observation that we turn down can still outrank the one we eventually choose.
-Suppose, for instance, that we have declined a score $p$, and that smaller scores
-are better. If the remaining observations all exceed $p$, the rejected score adds one to our final rank. Even if a better score arrives, we may have
-stopped before seeing it, or we may decline it in the hope of doing better still.
-The distinction between these two sources of cost is the starting point of this paper.
+Three independent uniform draws from $[0,1]$ are shown to us one at a
+time. We must choose one, and we want the smallest possible expected
+rank. We have rejected $0.7$ and are now offered $0.6$. Should we accept?
+Would our answer change if the first draw had been $0.9$?
+
+In either case the expected rank of $0.6$ is $1.6$, since only the last
+draw can beat it. If the first score was $p>0.6$, the expected rank of
+the last draw is $1+(1-p)+(1-0.6)=2.4-p$. Thus we accept after $0.7$
+and continue after $0.9$.
+
+Use the same last draw in both games. Moving the rejected score from
+$0.7$ to $0.9$ improves the rank of that draw by one precisely when
+it falls between the two scores, apart from ties. This lowers the
+expected cost of waiting by $0.2$. The optimal expected cost falls by
+only $0.1$, from $1.6$ to $1.5$. How much of a change in rank survives
+the decision when there are many draws left?
 
 \subsection{The problem and its history}
 Let $X_1,\ldots,X_n$ be independent observations from the same known continuous
@@ -103,7 +114,7 @@ transport to Robbins' problem. I wanted to see whether one could
 measure the effect of moving a rejected observation by following the
 offers that it passes.
 
-\subsection{Contribution and main result}
+\subsection{The Poisson problem and the main result}
 On $(0,1)\times\R_+$ let the observations form a Poisson process of
 unit intensity. The coordinates are arrival time and height. A rule must
 select an arrival almost surely before time one. Write $Y$ for its height
@@ -125,28 +136,98 @@ The minimum expected rank in the unit Poisson strip satisfies
 \]
 \end{thm}
 
-The proof uses two comparisons with opposite directions. For the upper
-bound we price a feasible rule and subtract a lower bound on the loss
-of its actual rejections. For the lower bound we estimate how much an
-optimal rule can save over the rule of price $7/3$. The resulting interval has width $0.004684604049$.
+The interval has width $0.004684604049$. We obtain its upper endpoint
+by evaluating a feasible rule and deducting a lower estimate of what
+it loses on certain rejections. For the lower endpoint we estimate
+from above how much optimal play can save over a reference rule of
+expected rank $7/3$. Section~\ref{comparison} gives both comparisons.
 
-The analytical contribution has three parts. First, we subtract the unavoidable void costs. We show that the loss at
-the first offer below a newly inserted point can be added to the losses
-on offers above it. Theorem~\ref{extra} and \eqref{next} express the sum over
-successive insertions in terms of the next larger point. Second, moving
-one rejected point and conditioning on its nearest upper neighbour gives
-the bound $-j'(x)>.2404$ on $[1,1.6916]$ from the preliminary estimate
-$V\ge2.30$ alone (Theorem~\ref{slope}). Third, we project the same
-history onto weighted spacings and counts before comparing decisions.
-For histories with many points, Lemmas~\ref{density} and~\ref{cross}
-control the error of replacing a crossing law by an explicit density.
+\subsection{Why stochastic transport calculus helps}
+The opening example illustrates a difficulty with averaging. Give the
+two histories equal weight. The mean cost of waiting is then $1.6$,
+the same as the cost of stopping. Yet deciding separately in the two
+histories costs only $(1.6+1.5)/2=1.55$. The order in which we take
+the minimum and the expectation matters.
 
-Section~\ref{comparison} sets out the two Bellman comparisons.
-Sections~\ref{moving}--\ref{sec:below} estimate the cost of a rejection.
-Sections~\ref{sec:accept} and~\ref{sec:dense} use the information in
-the past to bound the gain over the reference rule.
-Section~\ref{inputs} proves Theorem~\ref{main} by combining the
-regenerated estimates. The appendix treats the unbounded time range
+Scale the remaining time to one and write $x$ and $A$ for the rescaled
+offer and past. Stopping costs $1+x+N_A(x)$, so a single count suffices.
+Rejecting costs $J(A+\delta_x)$. Computing this price recursively leads
+to ever longer lists of rejected scores. To bound $V$ we can instead
+study how the price changes when we insert or move one score.
+The idea of stochastic transport calculus is to change coordinates
+and carry the operations on the original variables into the new ones.
+Here we do this twice, first for prices and then for histories.
+
+\paragraph{What does one more rejection cost?}
+A rejected height $p$ adds one to the final rank whenever the fresh
+strip below $p$ is empty. This event has probability $e^{-p}$ under
+every rule. We separate this unavoidable cost using the exponential
+charge of Gnedin and Carreira~\cite{GC}. Put
+\[
+ F(A)=J(A)-\sum_{u\in A}e^{-u}.
+ \qquad\text{Then}\qquad
+ F(A+\delta_p)-F(A)=J(A+\delta_p)-J(A)-e^{-p}\ge0 .
+\]
+Indeed, a rule that remembers $p$ can also be run without charging
+$p$ in the rank, and its remaining cost is at least $J(A)$.
+We can now keep a positive lower estimate for any increment we can
+control and use zero for the others. The estimates add by telescoping,
+even though the optimal rule may change at every insertion. Sections~\ref{insertion}
+and~\ref{sec:below} separate the losses at offers above $p$ from a
+further loss at the first offer below it. Theorem~\ref{extra} proves
+that these contributions can be combined without double counting.
+Formula~\eqref{next} sums the latter contributions in terms of the
+next larger height. Each improvement in this estimate can increase
+the loss we deduct from the price of the feasible rule.
+
+\paragraph{What happens when a rejected score moves?}
+Move the single old point $x$ to $x+h$ on the same Poisson realisation. As in the opening
+example, only offers in the intervening strip change their immediate
+rank. At the first such offer, let $a$ be the limit of the smaller
+stopping cost and $w$ the common limit of the two continuation prices
+as $h\downarrow0$. The contribution of this
+offer in the limit is
+\[
+ \min(a+1,w)-\min(a,w)=\min\{1,(w-a)_+\}.
+\]
+The change disappears if we continue in both cases and survives in
+full if we stop in both. When the decision switches, only the
+fraction $w-a$ remains. Proposition~\ref{derivative} shows that changes of
+decision outside the strip contribute only $O(h^2)$ in expectation.
+This gives a formula for $q(x)=-j'(x)$. To bound it we retain the
+nearest earlier point above $x$. At time $t>0$, conditional only on
+the absence of earlier arrivals below $x$, the distance to this point
+is exponential of rate $t$. Conditioning also on continued play
+could bias that law.
+From the preliminary bound $V\ge2.30$, Theorem~\ref{slope} gives
+$q(x)>0.2404$ for $1\le x\le1.6916$.
+
+\paragraph{How much of the history should we keep?}
+For a homogeneous Poisson process of earlier heights, the successive
+gaps are independent exponentials. Inserting a height splits one gap
+and leaves the others intact. This change of coordinates is invertible.
+We then retain only the information needed for a one-sided comparison.
+For example, let $G_i$ be the saving from continuation rule $i$ and
+let $\mathcal G$ record counts in selected intervals. For any finite
+family of rules,
+\[
+ \max_i\E G_i
+ \ \le\ \E\!\left[\max_i\E(G_i\mid\mathcal G)\right]
+ \ \le\ \E\!\left[\max_i G_i\right].
+\]
+The middle term allows the choice of rule to depend on the counts.
+It can capture a gain that disappears on averaging, just as in the
+three-draw example. Section~\ref{sec:dense} uses common counts to
+bound the saving from switching continuations. For the loss of
+accepting too early, Section~\ref{sec:accept} uses concavity to obtain
+an upper estimate from a weighted sum of gaps. Both estimates reduce
+the allowance for losses of the comparison rule and so raise the
+lower bound for $V$. The changes of coordinates are exact. Convexity
+and concavity tell us which way the bounds move when we retain only
+part of the history.
+
+Section~\ref{inputs} combines the estimates to prove
+Theorem~\ref{main}. The appendix treats the unbounded time range
 in the transformed coordinates.
 
 \section{Bellman comparison and stochastic transport}\label{comparison}

@@ -25,7 +25,7 @@ The script joins all 31 parts in [package](package/) and verifies the original Z
 da38efa1e94c8672b084b77b1371dc9030cc153112fee04f4dd8165343184dc5  Robbins_Transport_Package.zip
 ```
 
-The package preserves the original manuscript, source, tests, numerical programs, input data and run records. The standalone PDF above is the author-supplied copy. Its PDF encoding differs from the archived copy. The page renderings, text and links agree.
+The [PDF](Robbins_Stochastic_Transport.pdf) and [LaTeX source](Robbins_Stochastic_Transport.tex) in this directory include the revised introduction. The verification package retains the earlier manuscript and source alongside the original tests, programs, input data and run records. The numerical bounds are unchanged.
 
 ## Verification
 
