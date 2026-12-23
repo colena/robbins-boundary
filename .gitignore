@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+/Robbins_Boundary.log
+/Conditional/integrals/build/
+/independent_upper/work/
+/FirstCutoff/Rank
+/FirstCutoff/regenerated.log
+/Opening/certified
+/Opening/price.log

@@ -1,0 +1,14 @@
+# Standalone forward calculation
+
+This directory contains the forward pricing kernel and its coefficient generator. Run `bash run.sh` from a writable extraction on x86-64 Linux with Bash, GCC (C++17, 128-bit integer extension) and Python 3.11 or later. Leave all assertions enabled. The standard library suffices. The calculation can take several minutes with a peak memory requirement around 2 GB. The new outputs go to work/.
+
+The files in guide/ are frozen data for choosing admissible actions only. They contain no prices used to bound a continuation, and no assumptions about the quality of a fitted policy are required. Machine floating point and compiler variations can affect these choices. The final comparison with the recorded numerator and visit count will then fail and the new policy price must be checked separately. All cost bounds are recomputed with directed integer or rational arithmetic. The full price before the rejection improvement is the final fraction in cost.log. Columns above the final line give stage index, final state count, cumulative visits, survival mass, fallback mass, provisional price, total mass, CPU seconds and three cumulative savings statistics. The provisional prices correspond to immediate termination of the table and are not the certified endpoint. No pre-existing lower bound, stored cost, or fitted residual certificate is used to compute this fraction. The policy also writes evac.log for the next calculation.
+
+`check.py` also verifies the deficit update, squared-displacement bounds and rational power enclosures on sample inputs. The mathematical argument is in the paper. This is a computer-assisted calculation, without formal verification.
+
+
+## Rejection improvement
+
+After verification of V >= 2.29562 and the six singleton floors in the lower calculation, run `bash claims.sh` on the output of `bash run.sh`. The six floors in claims.py must agree with that calculation. The script constructs the extra record charges with integer arithmetic, then evaluates a lower bound for the saving from accepting certain otherwise rejected offers. It uses only regenerated forward masses in work/evac.log. It compares the final directed saving and numerator against the paper. The reference files in reproduced/ are supplied solely for comparison. Neither run script uses them.
+
+In evac.log, the entries before the last line give stage, block, arrival index, bin, the flag 2f, higher-points credit index, aggregated upward pooled expression, candidate factor times width, bin endpoints, low and high boundaries and number of blocks. The final line gives total upward mass excess and forward numerator. The integer stages in claims.log are in reverse time. Floating stage subtotals are reported for diagnostics only. Final saving and upper ceiling are in units of 10^-12.

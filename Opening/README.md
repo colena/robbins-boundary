@@ -1,0 +1,5 @@
+# Lower estimate of the initial cutoff
+
+Run `bash run.sh` on x86-64 GNU Linux using Python 3.11 or later and GCC with C++17 and 128-bit integers. Use a writable extraction and keep assertions enabled. The calculation uses V >= 2.300094 and the six singleton floors listed as bench in price.py, all from the lower calculation. No price tables or external kernels are loaded. The script regenerates offsets.txt from those floors, evaluates both sides of the comparison, and prints the exact rational integrals before rounding. The two parts run concurrently and may take several minutes.
+
+The function one performs the weighted sums. In the C++ kernel late and early name the rejection and acceptance charges. The trial schedules in policy.hpp only choose the continuation to be priced. reserve.hpp implements the record payments. The arithmetic checks include the Taylor and conditional spacing estimates, and an explicit check of the final sensitivity calculation. This is a computer-assisted proof without formal verification.
