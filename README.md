@@ -2,6 +2,14 @@
 
 **Elena Boguslavskaya**
 
+## Revised manuscript and numerical verification · 23 December 2026
+
+[Stochastic transport of continuation prices in Robbins’ minimum rank problem](Robbins_Transport/Robbins_Stochastic_Transport.pdf) · [LaTeX](Robbins_Transport/Robbins_Stochastic_Transport.tex) · [Complete verification package and instructions](Robbins_Transport/)
+
+Theorem 1.1 gives the computer-assisted bounds **2.303197478570 < V < 2.307882082619**. The revised paper treats the limiting minimum expected rank. The initial threshold and the conditional estimates below belong to the earlier paper.
+
+## Earlier boundary paper
+
 [Read the paper](Robbins_Boundary.pdf) · [LaTeX source](Robbins_Boundary.tex)
 
 With one unit of time left in the Poisson model, let `b` be the first acceptance threshold and `V` the minimum expected rank. Equivalently, `b` is the limit of the first uniform threshold multiplied by the number of observations still to come.
