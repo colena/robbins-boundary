@@ -1,0 +1,2596 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[margin=29mm,top=26.5mm,bottom=26.5mm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,68,84}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\emp}{\varnothing}
+\newcommand{\MC}{\mathcal M}
+\setcounter{tocdepth}{1}
+\renewcommand{\paragraph}[1]{\par\smallskip\noindent\emph{#1}\enspace\ignorespaces}
+\raggedbottom
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ttau}{\tau^*}
+\newcommand{\pif}{\pi^*}
+\newcommand{\be}{\beta}
+\newcommand{\lead}[1]{\par\smallskip\noindent\emph{#1}\enspace\ignorespaces}
+\numberwithin{equation}{section}
+
+\hypersetup{bookmarksnumbered=true,pdfauthor={Elena Boguslavskaya},pdftitle={The first threshold and the limiting value in Robbins' minimum rank problem}}
+\title[The first threshold and value in Robbins' problem]{The first threshold and the limiting value\\ in Robbins' minimum rank problem}
+\author{Elena Boguslavskaya}
+\address{Department of Mathematics, Brunel University of London, Uxbridge UB8~3PH, UK}
+\email{elena.boguslavskaya@brunel.ac.uk}
+\date{24 December 2026}
+\subjclass[2020]{Primary 60G40, 62L15. Secondary 60G55, 65G20}
+\keywords{Optimal stopping, Robbins' problem, expected rank, Poisson process, stochastic transport calculus, computer-assisted bounds}
+\widowpenalty=7500
+\clubpenalty=7500
+\begin{document}
+\begin{abstract}
+In Robbins' full-information problem we give computer-assisted bounds
+for the first threshold $b$ in the Poisson model and the limiting minimum
+expected rank $V$. We obtain
+$1.682743466135<b<1.687790904771$ and
+$2.303310003551<V<2.307881458138$.
+The two calculations use the value with one rejected observation at
+a prescribed height. We use stochastic transport calculus to subtract
+the unavoidable cost of a void and to express the insertion of an
+observation as the splitting of a spacing. Moving the rejected height
+gives a derivative formula involving the two conditional costs at an
+arrival. The nearest higher score in the past yields a lower bound on
+the magnitude of this derivative. We use the bound to estimate the
+losses on histories with several rejections and to compare the first
+threshold with its finite-sample counterpart.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Three independent uniform draws from $[0,1]$ are shown to us one at a
+time. We must choose one, and we want the smallest possible expected
+rank. We have rejected $0.7$ and are now offered $0.6$. Should we accept?
+Would our answer change if the first draw had been $0.9$?
+
+In either case the expected rank of $0.6$ is $1.6$, since only the last
+draw can beat it. If the first score was $p>0.6$, the expected rank of
+the last draw is $1+(1-p)+(1-0.6)=2.4-p$. Thus we accept after $0.7$
+and continue after $0.9$.
+
+Use the same last draw in both games. Moving the rejected score from
+$0.7$ to $0.9$ improves the rank of that draw by one precisely when
+it falls between the two scores, apart from ties. This lowers the
+expected cost of waiting by $0.2$. The optimal expected cost falls by
+only $0.1$, from $1.6$ to $1.5$. How much of a change in rank survives
+the decision when there are many draws left?
+
+\subsection{The problem and its history}
+Let $X_1,\ldots,X_n$ be independent observations from the same known continuous
+distribution. At time $i$ the observer sees $X_i$ and must accept it or reject
+it irrevocably. Exactly one observation must be selected. With rank one assigned
+to the minimum, the problem is to determine
+\[
+ R_i=1+\sum_{k\ne i}\ind_{\{X_k<X_i\}},\qquad
+ V_n=\inf_{\tau\le n}\E R_\tau,\qquad V=\lim_{n\to\infty}V_n ,
+\]
+where $\tau$ is a stopping time for the observations. The probability integral
+transform reduces the problem to uniform observations. If $X_i=x$ on this
+scale, the conditional cost of stopping is
+$1+\#\{k<i:X_k<x\}+(n-i)x$. Thus the earlier scores enter through their
+entire counting function as $x$ varies.
+
+
+Chow, Moriguti, Robbins and Samuels \cite{CMRS} studied the version
+in which only the rank of each observation among those seen so far is
+reported. Their limiting value is about $3.8695$. In June 1990, at a
+meeting in Amherst, Robbins asked what happens when the observer sees
+the scores themselves \cite{BF}. The change of information matters
+twice. The current score predicts how many future draws will beat it.
+The rejected scores determine the cost of accepting any future draw.
+The example above separates these two effects.
+
+Bruss and Ferguson \cite{BF} proved that the finite values increase and
+are bounded by $7/3$. Their simple upper comparison uses a threshold
+that depends only on time. Assaf and Samuel-Cahn \cite{AS} obtained
+$V>1.85$ and bounded the limiting optimum among such memoryless rules
+between $2.295$ and $2.327$. It remained possible, as Bruss \cite{B} explains, that remembering
+scores would give a gain tending to zero. In the planar Poisson
+formulation, Gnedin \cite{G} proved that a strict gain persists. His
+analysis also identifies the initial threshold as the unique crossing
+of two conditional costs. Bruss and Swan \cite{BS} studied a related
+continuous-time model with a penalty for failure to select.
+
+Recent work has made the size of the gain more precise. Gnedin and
+Carreira \cite{GC} give a quantitative comparison of the finite and
+Poisson values. They charge rejected observations their exponential
+void probabilities, compare with a hyperbolic rule and construct
+strategies using a moving window of observations. Meng \cite{MW}
+reports a tight enclosure near $2.32659907658$ for the memoryless
+value and shows how much can be gained by retaining just the running
+minimum. A different question is the rate at which the finite values
+approach $V$. We refer to sinana \cite{Z} and Meng \cite{MF} for
+work on the finite-sample correction. Our finite comparison below
+concerns the first decision.
+
+\subsection{Origin of the question}
+I heard Alexander Gnedin speak about his recent preprint with Marcos Costa
+Santos Carreira \cite{GC} at the International Conference on
+\emph{Stochastic Analysis, Statistics of Random Processes and Optimization},
+held in Tbilisi and Bakuriani, Georgia, on 13--20 December 2026 \cite{meeting}.
+I was presenting my work on stochastic transport calculus at the same
+meeting. Listening to his talk, I decided to try applying stochastic
+transport to Robbins' problem. I wanted to see whether one could
+measure the effect of moving a rejected observation by following the
+offers that it passes.
+
+\subsection{The Poisson problem and the main result}
+On $(0,1)\times\R_+$ let the observations form a Poisson process of
+unit intensity. The coordinates are arrival time and height. A rule must
+select an arrival almost surely before time one. Write $Y$ for its height
+and $R$ for its rank among all fresh arrivals. A locally finite counting
+measure $A$ represents earlier observations which can no longer be chosen.
+We allow repetitions and write $p\in A$ with multiplicity. Put
+\[
+ N_A(y)=A([0,y)),\qquad
+ J(A)=\inf_\tau\E\{R+N_A(Y)\},\qquad j(x)=J(\delta_x).
+\]
+The Poisson limit theorem \cite{G,GC} identifies $J(\emp)$ with $V$.
+For infinite $A$ we assume $N_A(u)=O(1+u)$, as holds
+almost surely for the histories considered here.
+
+
+With no previous observation and one unit of time remaining,
+an offer of height $x$ costs $1+x$ on acceptance and $j(x)$ on
+rejection. Thus the first threshold $b$ is determined by
+\begin{equation}\label{root}
+                 j(b)=1+b .
+\end{equation}
+This is the rank-loss case of Gnedin's threshold equation
+\cite[Lemma~9(ii), preprint version]{G}. See also
+\cite[Sec.~3.1]{GC}. For a fixed rule, moving the old point from $x$
+to $x+d$, $d>0$, can improve the rank only if the process meets the
+intervening strip. Thus $0\le j(x)-j(x+d)\le1-e^{-d}$.
+Since $j(0)=V+1$, the continuous function $j(x)-1-x$ crosses zero
+exactly once. The word \emph{first} refers to the empty history at time
+zero. The infinite strip has no chronologically first arrival.
+
+\begin{thm}[Computer-assisted bounds]\label{main}
+The first threshold and the limiting minimum expected rank satisfy
+\begin{align*}
+1.682743466135&< b <1.687790904771,\\
+2.303310003551&< V <2.307881458138 .
+\end{align*}
+\end{thm}
+
+\subsection{Contribution and comparison with other bounds}
+Our contribution is to use the same marginal cost of rejection to
+bound both quantities. We derive a formula for the derivative of $j$
+and isolate a correction that can be averaged without conditioning on
+optimal survival. The nearest higher rejected score gives a lower
+bound on $q=-j'$. A second comparison controls the cost of inserting
+several scores. We also apply the sensitivity formula to a finite
+sample. If $t_{m+1}$ is its first uniform threshold, the discrepancy
+$b-mt_{m+1}$ is nonnegative and
+$\liminf_{m\to\infty}m(b-mt_{m+1})>1.18754$
+(Theorem~\ref{finite-thm}). The one-mark estimates link the two computations. Information
+on $V$ bounds $j$, and estimates for $j$ at a few heights then improve
+the bounds for $V$. Section~\ref{inputs} specifies which inequality is
+available at each step. No numerical inequality for $b$, $V$ or a
+continuation price is assumed from another work.
+
+For the initial threshold, the comparison of \cite[Remark~4.4]{GC}
+with the hyperbolic rule of parameter $9/5$ gives $b\le657/380$.
+The much closer comparison is with \cite[p.~417, (403)]{Z}, which
+gives $1.678<b<1.693$. The width in Theorem~\ref{main} is
+$0.005047438636$, a reduction of $66.35\%$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Deterministic estimates for $V$ & Lower endpoint & Upper endpoint\\
+\midrule
+Gnedin and Carreira \cite{GC} & 2.2202 & 2.313633\\
+Meng \cite{MD} & 2.232273109559 & 2.312735039085\\
+sinana, version 1.2 \cite{Z} & 2.303101262773 & 2.307162131036\\
+Theorem~\ref{main} & 2.303310003551 & 2.307881458138\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the entries from the preprints are reported estimates, rounded
+outwards where necessary. In particular, the fractions in
+\cite[Theorem~68, p.~504, (455)]{Z} give a smaller upper endpoint
+than ours. We improve the lower endpoint by about $0.000209$.
+The two intervals overlap and neither contains the other. The narrower
+interval $[2.305939,2.306646]$ reported in \cite{MS} has a statistical
+coverage guarantee under sampling assumptions. It addresses the same
+constant by a different criterion.
+
+\subsection{The role of stochastic transport calculus}
+The opening example illustrates a difficulty with averaging. Give the
+two histories equal weight. The mean cost of waiting is then $1.6$,
+the same as the cost of stopping. Yet deciding separately in the two
+histories costs only $(1.6+1.5)/2=1.55$. The order in which we take
+the minimum and the expectation matters.
+
+Scale the remaining time to one and write $x$ and $A$ for the rescaled
+offer and past. Stopping costs $1+x+N_A(x)$, so a single count suffices.
+Rejecting costs $J(A+\delta_x)$. Computing this price recursively leads
+to ever longer lists of rejected scores. To bound $V$ we can
+study how the price changes when we insert or move one score.
+We use stochastic transport calculus to carry the insertion of a
+point through two changes of coordinates. The first separates the
+cost of a void. In the second, insertion splits one spacing into two. We give the transformed Bellman minimum in
+\eqref{stc-bellman} and use the resulting spacings to estimate a
+conditional loss in Section~\ref{sec:accept}.
+
+\paragraph{What does one more rejection cost?}
+A rejected height $p$ adds one to the final rank whenever the fresh
+strip below $p$ is empty. This event has probability $e^{-p}$ under
+every rule. We separate this unavoidable cost using the exponential
+charge of Gnedin and Carreira~\cite{GC}. Put
+\[
+ F(A)=J(A)-\sum_{u\in A}e^{-u}.
+ \qquad\text{Then}\qquad
+ F(A+\delta_p)-F(A)=J(A+\delta_p)-J(A)-e^{-p}\ge0 .
+\]
+Indeed, a rule that remembers $p$ can also be run without charging
+$p$ in the rank, and its remaining cost is at least $J(A)$.
+We can now keep a positive lower estimate for any increment we can
+control and use zero for the others. The estimates add by telescoping,
+even though the optimal rule may change at every insertion. Sections~\ref{insertion}
+and~\ref{sec:below} separate the losses at offers above $p$ from a
+further loss at the first offer below it. Theorem~\ref{extra} proves
+that these contributions can be combined without double counting.
+Formula~\eqref{next} sums the latter contributions in terms of the
+next larger height. Each improvement in this estimate can increase
+the loss we deduct from the price of the feasible rule.
+
+\paragraph{What happens when a rejected score moves?}
+Move the single old point $x$ to $x+h$ on the same Poisson realisation. As in the opening
+example, only offers in the intervening strip change their immediate
+rank. At the first such offer, let $a$ be the limit of the smaller
+stopping cost and $w$ the common limit of the two continuation prices
+as $h\downarrow0$. The contribution of this
+offer in the limit is
+\[
+ \min(a+1,w)-\min(a,w)=\min\{1,(w-a)_+\}.
+\]
+The change disappears if we continue in both cases and survives in
+full if we stop in both. When the decision switches, only the
+fraction $w-a$ remains. Proposition~\ref{derivative} shows that changes of
+decision outside the strip contribute only $O(h^2)$ in expectation.
+This gives a formula for $q(x)=-j'(x)$. To bound it we retain the
+nearest earlier point above $x$. At time $t>0$, conditional only on
+the absence of earlier arrivals below $x$, the distance to this point
+is exponential of rate $t$. Conditioning also on continued play
+could bias that law.
+From the preliminary bound $V\ge2.30$, Theorem~\ref{slope} gives
+$q(x)>0.2404$ for $1\le x\le1.6916$.
+
+\paragraph{How much of the history should we keep?}
+For a homogeneous Poisson process of earlier heights, the successive
+gaps are independent exponentials. Inserting a height splits one gap
+and leaves the others intact. This change of coordinates is invertible.
+We then retain only the information needed for a one-sided comparison.
+For example, let $G_i$ be the saving from continuation rule $i$ and
+let $\mathcal G$ record counts in selected intervals. For any finite
+family of rules,
+\[
+ \max_i\E G_i
+ \ \le\ \E\!\left[\max_i\E(G_i\mid\mathcal G)\right]
+ \ \le\ \E\!\left[\max_i G_i\right].
+\]
+The middle term allows the choice of rule to depend on the counts.
+It can capture a gain that disappears on averaging, just as in the
+three-draw example. Section~\ref{sec:dense} uses common counts to
+bound the saving from switching continuations. For the loss of
+accepting too early, Section~\ref{sec:accept} uses concavity to obtain
+an upper estimate from a weighted sum of gaps. Both estimates reduce
+the allowance for losses of the comparison rule and so raise the
+lower bound for $V$. The changes of coordinates are exact. Convexity
+and concavity tell us which way the bounds move when we retain only
+part of the history.
+
+
+Section~\ref{inputs} puts the price inequalities in the order required
+to prove Theorem~\ref{main}. Section~\ref{finite} returns to the finite
+problem. Appendix~\ref{tail} deals with the two unbounded integrations.
+The numerical supplement gives the quadrature errors and the arithmetic
+of the comparisons. It is part of the computer-assisted proof.
+
+\tableofcontents
+\clearpage
+\section{Bellman comparison and stochastic transport}\label{comparison}
+\subsection{The two prices at an arrival}
+Let $\xi_t$ be the height measure of the fresh points through time $t$. With $r=1-t$, set
+\[
+ H=r(A+\xi_{t-}),\quad x=ry,\quad
+ S=1+x+N_H(x),\quad J_x=J(H+\delta_x),
+\]
+where $N_H(x)$ counts marks strictly below $x$. Multiplication of a list by $r$ rescales its heights. The remaining future in these coordinates has unit intensity and unit duration. The conditional costs at an offer of physical height $y$ are $S$ and $J_x$.
+
+\begin{lem}[A countable family suffices]\label{lem:measure}
+The infimum defining $J$ can be taken over a single countable family
+of rules for all initial histories of at most linear growth. In
+particular there are measurable $\epsilon$-optimal continuations.
+\end{lem}
+\begin{proof}
+For each fixed initial history a rule is a rule on the fresh process.
+A selected height $Y$ has a density $f$ since the process has no point
+in any prescribed height set of Lebesgue measure zero. A finite
+expected fresh rank $C$ implies $\E Y<\infty$. Indeed, pathwise
+$\xi_1([0,y))\ge y/2-Z$ for all $y$, where $\E Z<\infty$.
+To see this take the supremum of
+$((n+1)/2-\xi_1([0,n)))_+$ over integers $n\ge0$ and use
+$\E\exp(n/2-\xi_1([0,n)))=\exp(n(e^{-1}-1/2))$.
+The attainable pairs $(C,f)$ form a subset of the separable space
+$\R\times L^1((1+y)\,dy)$. Choose a countable dense subset of these
+pairs and one realising rule for each. For every $A$ as in the lemma,
+\[
+ (C,f)\longmapsto C+\int_0^\infty A([0,y))f(y)\,dy
+\]
+is continuous. Its infimum is unchanged. Each member is measurable
+in $A$, so the first index within $\epsilon$ works. Independent
+auxiliary randomisation cannot lower the infimum.
+\end{proof}
+
+If a rule $\pi$ with expected cost $C^\pi(A)$ selects at $\tau$, then
+\begin{equation}\label{regret}
+ C^\pi(A)-J(A)\ \ge\
+ \E\left[\sum_{t<\tau}(J_x-S)_++(S_\tau-J_{x_\tau})_+\right].
+\end{equation}
+The sum runs over actual rejected arrivals, with $x$ and $H$ evaluated anew at each arrival. To see this, enumerate the arrivals in a bounded rectangle. Compare switching to optimal play at the $k$th such arrival with switching at the next. The rules share the same past, and the latter one pays at least the loss of the action imposed at the $k$th arrival, in addition to the optimal price there. On paths with no switch retain the given rule. Telescoping and exhausting the strip proves the inequality by monotone convergence. One may use continuations within summable errors of the infimum and then send their sum to zero.
+
+The reference rule selects the first offer with $x<2$. Its conditional price and selected-height tail are
+\[
+ P(H)=7/3+\sum_{p\in H}K(p),\qquad
+ K(p)=\begin{cases}1-p/3,&p\le2,\\4/(3p^2),&p>2.\end{cases}
+\]
+Indeed the remaining fraction at selection has density $2r$, independently of the scaled height, uniform on $[0,2]$. The conditional mean fresh rank is $1+x+\int_r^1(x/r-2/u)_+\,du$. Integration gives $7/3$. Integrating the probability that $x/r>p$ gives $K(p)$.
+\subsection{Localisation and the optimal selector}
+The rule that accepts when $S\le J_x$ will be used in differentiating
+the value. We give the localisation argument because the total arrival
+rate in the strip is infinite.
+
+\begin{lem}\label{loc}
+The selector $S\le J_x$ attains $J(A)$. For a deterministic rule of
+bounded scaled width on $[0,T]$, $T<1$, the expected decision losses
+in \eqref{regret} through $T$ equal its excess cost when the terminal
+price on survival is the optimal continuation at $T$.
+\end{lem}
+\begin{proof}
+Put $r_T=1-T$ and $M_T=1+P(r_T(A+\xi_T))$. Since $K$ decreases,
+$M_T$ dominates the reference price at any earlier time, including
+one additional insertion. It has finite second moment by
+$\int K^2\le\int K=2$. With the true price charged on survival to
+$T$, first allow decisions only at heights at most $L\ge 2/r_T$.
+Keep the other arrivals in the history. The price is obtained by
+ordinary conditioning at finitely many decisions, with telescoping
+of the difference between the chosen action and the minimum. This
+identity also follows by truncating the number of visible decisions
+and passing to the limit using the Poisson tail.
+
+Restricted continuation prices decrease to the unrestricted ones.
+Indeed an admissible rule that attempts to select above $L$ can switch
+there to width two. For each fixed rule the probability of replacement
+tends to zero and its extra expected cost is bounded by the expectation
+of $M_T$ on that event. Take near minimisers and apply the same argument
+after each fixed insertion. Lemma~\ref{lem:measure} supplies the measurable
+continuations in these comparisons.
+
+In the finite-height identity a rejected offer has zero loss if
+$ry>M_T$. After compensation the integrated rejection loss per unit
+time is bounded by $M_T^2/r_T$. Accepted offers have bounded scaled
+height for the deterministic rule and integrable earlier counts.
+Dominated convergence proves the asserted identity. For the selector,
+imitate it until any proposed acceptance above $L$, then switch to
+width two. Before the switch, any permitted acceptance is optimal
+also in the restricted problem, and the rejection losses tend to zero
+by the same majorant. The replacement costs at most
+$\E[M_T\ind_{\{M_T\ge r_TL\}}]$ in expectation. All proposals of the selector through $T$ lie below $M_T/r_T$, so a first proposal exists whenever there is one.
+We obtain
+\[
+ J(A)=\E\left[S_\tau\ind_{\{\tau\le T\}}+
+        J(r_T(A+\xi_T))\ind_{\{\tau>T\}}\right].
+\]
+On perpetual survival the last price tends to infinity almost
+surely. A void below $r_T^{-1/2}$ in the remaining strip gives the
+lower estimate $e^{-\sqrt{r_T}}N_{\xi_T}(r_T^{-1/2})$.
+Fatou's lemma rules out this event. Monotone convergence for the
+first term and the definition of the infimum give optimality.
+\end{proof}
+
+\subsection{A signed identity for the lower bound}
+Start from a prescribed history $A$. A deterministic comparison rule
+accepts when $x<B(v)$, where $v=(1-t)^{-1}$. Its survival probability
+and the intensity of the scaled fresh past on survival are
+\begin{equation}\label{survival}
+ s(v)=\exp\left\{-\int_1^v B(w)\frac{\dd w}{w}\right\},\qquad
+ \rho_v(p)=\int_1^v\frac v{w^2}\ind_{\{vp>wB(w)\}}\dd w .
+\end{equation}
+Indeed the past that remains after deleting the acceptance region
+is an independent Poisson process. Take widths $1.74,1.78,1.82,1.84,1.86$
+on the intervals with endpoints $1,9/8,5/4,3/2,2,128$, and then the
+widths of Appendix~\ref{tail}. Throughout, $1<\inf B\le B\le2$.
+Set $A(x)=P(H+\delta_x)-S$ when $H$ is the scaled past. In this
+notation $A(x)$ denotes a margin, and the argument distinguishes it
+from an initial list $A$.
+
+\begin{prop}\label{signedprop}
+For measurable widths $1<\inf B\le B\le2$, with expectations at fixed $v$ taken
+over the sum of $A/v$ and a Poisson cloud of intensity $\rho_v$,
+\begin{align}
+ P(A)-J(A)={}&\int_1^\infty\frac{s(v)}v
+ \left[\int_0^{B(v)}\E (S-J_x)_+\dd x\right.\notag\\
+ &\left.\qquad+\int_{B(v)}^\infty \E\{(J_x-S)_+
+ -\ind_{\{x<2\}}A(x)\}\dd x\right]\dd v .
+ \label{payment}
+\end{align}
+\end{prop}
+\begin{proof}
+Apply Lemma~\ref{loc} up to $T$. Compare the same decisions with
+those of width two, charging the reference continuation at $T$ in
+this second calculation. The only change in action occurs on
+$B(v)\le x<2$, where the signed difference is $A(x)$. Subtract the
+two identities and use the Poisson compensation formula with
+$\dd t\,\dd y=\dd v\,\dd x/v$. Both expected terminal prices are
+bounded by $s(v)(P(A/v)+2(v-1))$, which tends to zero since $P(A/v)=O_A(v)$ by partial summation. The comparison
+has finite mean cost by the same bound on the mean number of past
+competitors and $\inf B>1$. The signed part is absolutely integrable
+since $\E|A(x)|=O(v)$ for $x\le2$.
+\end{proof}
+
+In \eqref{regret}, an estimate from below for the loss of an actual
+rejection reduces an upper bound on $V$. In \eqref{payment}, an
+estimate from above for each integral raises a lower bound on $V$.
+This reversal is why equality for the comparison rule matters.
+
+\subsection{Transport coordinates for the Poisson process}\label{stc}
+There are two changes of coordinates in the calculation. One acts on prices and the other on histories. We give their operator forms to identify what stochastic transport calculus contributes.
+
+Write $W(A)=\sum_{p\in A}e^{-p}$ and $I_p f(A)=f(A+\delta_p)$. The subtraction of void costs can be made linear by adjoining a constant coordinate. Set
+\[
+ \mathcal{T}(f,c)=(f-cW,c),\qquad \widetilde I_p(f,c)=(I_pf,c).
+\]
+Then
+\[
+ \mathcal{T}^{-1}\widetilde I_p\mathcal{T}(f,c)
+   =(I_pf-ce^{-p},c).
+\]
+Subtracting the identity and applying the result to $(J,1)$ gives the excess insertion cost used below. The identity isolates a nonnegative quantity that can be estimated separately for each insertion.
+
+
+The same transformation acts on the decision itself. Write
+$F=J-W$ and $S=1+x+N_H(x)$. Subtracting the common history cost
+from the two alternatives gives
+\begin{equation}\label{stc-bellman}
+ \min\{S,J(H+\delta_x)\}-W(H)
+ =\min\{S-W(H),\,F(H+\delta_x)+e^{-x}\}.
+\end{equation}
+The positive part of the difference is unchanged. This is useful
+because each further insertion increases $F$ weakly. In particular,
+the payments in Theorem~\ref{extra} can be retained when other
+increments are discarded. The displacement argument in \eqref{clipform} below
+is a coupling on the original process. It does not require a new
+differentiation rule for a minimum.
+
+For a homogeneous Poisson cloud on $(B,\infty)$ of rate $\lambda>0$, let
+\[
+ \Phi_\lambda(E)_i=B+\lambda^{-1}\sum_{j=0}^i E_j,\qquad
+ \mathcal{P}_\lambda f=f\circ\Phi_\lambda ,
+\]
+where the $E_j$ are independent standard exponentials. The exponential waiting-time law and the inverse map by successive differences give an isometric isomorphism between the two probability $L^2$ spaces. For a point $p$ strictly between consecutive heights $u_{i-1}$ and $u_i$, take $u_{-1}=B$ and split $E_i$ into
+$\lambda(p-u_{i-1})$ and $\lambda(u_i-p)$. Denote this sequence map by $\mathcal S_p$. For pointwise functionals,
+\[
+ \mathcal{P}_\lambda(I_p-1)f
+    =(\mathcal{P}_\lambda f)\circ\mathcal S_p-\mathcal{P}_\lambda f .
+\]
+This follows by concatenating the two new gaps. For equivalence classes the identity is understood for almost every inserted height, since insertion at a fixed height may give a singular law. Integration in $p$ removes that difficulty by the Poisson insertion formula.
+
+For a statistic $X$ of the gaps the projection transported back to configurations is
+\[
+ \mathcal{P}_\lambda^{-1}\,\E[\,\cdot\,\mid \sigma(X)]\,\mathcal{P}_\lambda.
+\]
+We use this projection with weighted sums of the gaps and with counts of marks in disjoint sets. Monotone thinning gives the homogeneous clouds needed for these coordinates. The inequalities come from applying conditional expectation before taking a concave cost or a convex maximum. The coordinate changes themselves are exact. They yield no numerical inequality until combined with a comparison or an approximation with a known error sign.
+
+\section{Moving a single rejected observation}\label{moving}
+The only decisions that see a direct change in the rank of an offer
+when an old height moves from $x$ to $x+d$ are those in the intervening
+interval. This gives a formula for the derivative. We then estimate it
+by conditioning on one further observation.
+
+\subsection{The derivative as an integral of a clipped advantage}
+Let $\tau_x$ denote the optimal selection time with old list
+$\delta_x$, and put $\psi(u)=\min(1,u_+)$. Time and height in this
+section are in physical units unless a factor $r=1-t$ is shown.
+\begin{prop}\label{derivative}
+The function $j$ is continuously differentiable for $x>0$, with
+\begin{equation}\label{clipform}
+ q(x):=-j'(x)=\E\int_0^{\tau_x}
+ \psi\big(J(r\xi_{t-}+2\delta_{rx})-1-rx-N_{\xi_{t-}}(x)\big)\dd t .
+\end{equation}
+\end{prop}
+\begin{proof}
+Use the same fresh process for both old heights. Mimicking the same
+rule on the two lists gives
+\[
+ 0\le J(A+\delta_x)-J(A+\delta_{x+d})
+ \le 1-e^{-d}\le d,\qquad d>0 .
+\]
+A change in rank requires at least one point in the swept interval
+$(x,x+d)$. Stop the coupling at the first such arrival, common
+acceptance, or disagreement outside the interval. Outside the interval
+the stop prices coincide and the rejection prices differ by at most
+$rd$. As the physical offer increases, its stop price minus its
+rejection price increases at rate at least $r$ in the sense of
+increments. The disagreement set therefore has length at most $d$.
+Its probability of being reached is at most $d$ by compensation.
+At the first of these events, the strong Markov property and
+Lemma~\ref{loc} identify each conditional cost with the minimum of its
+two prices. At disagreement the two minima differ by at most
+$d$, so this part costs at most $d^2$.
+
+Common acceptances contribute zero. At a first swept arrival $y$ we
+have $N_{\xi_{t-}}(y)=N_{\xi_{t-}}(x)$ and the two stop costs
+differ by one. Replacing $y$ and $x+d$ by $x$ in the continuation
+prices costs at most $2rd$ each. With $a=1+rx+N_{\xi_{t-}}(x)$ and
+$w=J(r\xi_{t-}+2\delta_{rx})$, the difference at this arrival is
+\[
+ \min(a+1,w)-\min(a,w)+O(d)=\psi(w-a)+O(d).
+\]
+Compensating the first swept arrival contributes a factor $d$.
+Replacing the common active time by $\tau_x$ costs another $O(d^2)$,
+since a sweep or disagreement has probability at most $2d$.
+This proves the right derivative. Under the same coupling the
+integrands differ by at most $3d$ up to the exceptional events,
+whose contribution is at most $2d$. Thus $|q(x+d)-q(x)|\le5d$ for the right derivative, and applying
+the expansion at $x-d$ gives the left derivative.
+\end{proof}
+
+\subsection{A compulsory acceptance test from the fresh price}
+In the rest of this section put $p_*=1.6916$. For the first sensitivity estimate we use only
+$V\ge2.30$, obtained at the initial stage in Section~\ref{baseline}.
+The following test avoids using a previously computed singleton price.
+
+\begin{lem}\label{mandatory}
+If $V\ge2.30$, then $j(p_*)+e^{-p_*}>1+p_*$. With one old mark
+$x\le p_*$ the first fresh arrival below $x$ is accepted if the rule
+is still active.
+\end{lem}
+\begin{proof}
+Write $p=p_*$ and $m=9/4$. Run any rule for $\delta_p$ on the fresh
+strip, remembering the prescribed mark in its decisions. Above
+$V+e^{-p}$ its cost includes the losses of \eqref{regret} for the
+fresh strip and the probability of selecting above $p$ when a fresh
+point below $p$ exists.
+
+Consider the first arrival below $m$ and retain $p<y<m$ at time $t$.
+This has density $e^{-mt}\dd t\,\dd y$. If the rule has selected by
+this arrival, the choice is above $p$ and the conditional probability
+of a subsequent point below $p$ is $1-e^{-rp}$. If the rule continues,
+the rejection loss on the fresh strip is at least
+$(1.30-mr+e^{-mr})_+$, since the rejected offer itself contributes at
+least its void probability. Both estimates dominate
+\[
+ h(r)=\frac98\big[\min\{r,2(2/3-r)\}\big]_+ .
+\]
+Indeed $1-e^{-4p/9}>1/2$, so concavity up to $4/9$ and monotonicity
+thereafter give the first comparison. For $r\le2/3$,
+$e^{-mr}\ge e^{-3/2}>1/5$, giving the second. Integration yields
+\begin{align*}
+ j(p)-V-e^{-p}
+ &\ge(m-p)\int_0^1e^{-m(1-r)}h(r)\dd r\\
+ &=\frac{9(m-p)}{8m^2}
+ \big(e^{-9/4}+2e^{-3/4}-3e^{-5/4}\big)>.02365 .
+\end{align*}
+Thus $j(p)+e^{-p}-1-p>.00050$. On the first fresh arrival $y<x$
+the immediate cost is $1+ry$. Rejection costs at least
+$j(rx)+e^{-ry}\ge j(p)+e^{-p}$. This proves the claim.
+\end{proof}
+
+
+\subsection{A correction independent of the survival event}
+Write $\Pi_t^x$ for a Poisson process of heights above $x$ of rate $t$.
+The point of the next identity is that the second term uses this
+ordinary Poisson law, even though the optimal rule depends on the past.
+
+\begin{prop}\label{diagonal}
+Under the hypothesis of Lemma~\ref{mandatory}, for $0<x\le p_*$,
+\begin{equation}\label{diag}
+ q(x)=\E\tau_x-
+ \int_0^1e^{-xt}\E\big[2+rx-J(2\delta_{rx}+r\Pi_t^x)\big]_+\dd t .
+\end{equation}
+\end{prop}
+\begin{proof}
+While the rule is active there has been no fresh point below $x$.
+The comparison in Lemma~\ref{mandatory} gives
+$J(2\delta_{rx}+r\xi_{t-})\ge j(rx)+e^{-rx}>1+rx$.
+Hence the clip in \eqref{clipform} equals one minus the positive
+part in \eqref{diag}. Consider a path with no point below $x$ up to
+$t$ on which the selector has already stopped at $(u,y)$, $y>x$.
+At that decision the price of rejection was at least $2+(1-u)y$.
+The list in the diagonal price at time $t$ contains the rejected
+alternative's list with all heights multiplied by $r/(1-u)$, and
+possibly further marks. Moving marks down and inserting marks both
+increase the price weakly. Thus the diagonal price is at least
+$2+(1-u)y>2+rx$ and the correction vanishes on this path. We may
+integrate it over the whole event of no point below $x$, of
+probability $e^{-xt}$. Independence of the two strips proves the formula.
+\end{proof}
+
+The first term in \eqref{diag} still uses the optimal stopping rule.
+The second involves a value with two equal marks and a random history.
+Consequently this identity alone does not give a closed equation for
+$q$. It allows one to estimate the two terms separately.
+
+\subsection{The nearest rejected observation}
+\begin{thm}\label{slope}
+If $V\ge2.30$, then $q(x)>.2404$ for $1\le x\le p_*$.
+\end{thm}
+\begin{proof}
+Lemma~\ref{mandatory} and compensation give
+$\Pr(Y<x)=x\E\tau_x$ for the optimal choice with the old mark $x$.
+Its fresh rank has expectation at least $V$. By \eqref{clipform},
+\begin{equation}\label{lifetime}
+ 1+V-j(x)\le x\E\tau_x,\qquad
+ q(x)\le \E\tau_x\le (1-e^{-x})/x.
+\end{equation}
+
+\paragraph{An upper price.}
+With the old mark $p_*$, accept the first fresh point below $p_*$
+until time $T=.27$ and switch then to the reference rule on survival.
+Write $s=1-T$ and $a=sp_*$. The price is
+\[
+ \frac{1+p_*}{2}+e^{-p_*T}
+ \left[\frac73-\frac{1+a}{2}
+        +\frac Ts(2-a+a^2/6)+1-a/3\right]<2.7274 .
+\]
+Before the switch the density is $p_*e^{-p_*t}$ and the conditional mean
+rank is $1+(1-t)p_*/2$. At the switch the rejected cloud contributes
+$(T/s)\int_a^\infty K(w)\dd w$ and the old point contributes $K(a)$.
+The last bound in \eqref{lifetime} is below $.54$ for $x\ge1.4$.
+Using the reference for the first interval gives $j(x)\le U(x)$, where
+\[
+ U(x)=\begin{cases}
+ (10-x)/3,&1\le x\le1.4,\\
+ 2.7274+.54(p_*-x),&1.4<x\le p_* .
+ \end{cases}
+\]
+
+\paragraph{Conditioning before survival.}
+Assume $q\ge\beta$ on $[1,p_*]$, initially with $\beta=0$.
+Write $z=xt$ and $v=x-z$. While the rule is active there is no
+previous fresh point below $x$. For $v<1$ the clip in \eqref{clipform}
+is one, because $V+2e^{-v}>2+v$. For $v\ge1$ we have
+$j(v)\ge j(x)+\beta z$.
+By Proposition~\ref{diagonal} the loss from replacing the clip by
+one can be integrated over the event of no point below $x$ before
+$t$. Its probability is $e^{-z}$.
+Condition on this void alone. For $t>0$ the nearest earlier point
+$M$ above $x$ has $M-x$ exponential of rate $t$. Thus
+\[
+ Z=e^{-r(M-x)}\in[0,1],\qquad \E[Z\mid\text{void}]=t/(t+r)=t .
+\]
+Conditioning also on optimal survival could change this mean.
+
+Keep one copy of the old mark in $j(v)$ and charge the other copy
+and $M$ their void probabilities. With $c=e^{z-p_*}\le e^{-v}$ the
+loss is bounded by $[2+x-j(x)-(1+\beta)z-c(1+Z)]_+$.
+Put $R=[2+x-j(x)-(1+\beta)z-c]_+$. The chord of the convex function
+$u\mapsto(R-cu)_+$ on $[0,1]$ gives the conditional upper bound
+$R-t\min(R,c)$. We may decrease $t$ to $z/p_*$ and extend the loss
+integral from $x-1$ to $p_*-1$. In the complete lower estimate for
+$xq(x)$ we may increase $j(x)$ to $U(x)$, since the loss integral is
+Lipschitz in this price with constant at most
+$\int_0^{p_*-1} e^{-z}\dd z<1$.
+
+\paragraph{A finite test.}
+Combining this calculation with \eqref{lifetime} and multiplying the conditional loss by the void probability gives
+\begin{align}
+ G_x(z)&=\big[e^{-z}(2+x-U(x)-(1+\beta)z)-e^{-p_*}\big]_+,\notag\\
+ xq(x)&\ge3.30-U(x)-\int_0^{p_*-1}
+ \max\big\{(1-z/p_*)G_x(z),\,G_x(z)-(z/p_*)e^{-p_*}\big\}\dd z .
+ \label{nearest}
+\end{align}
+The integrand is convex in $x$ on each affine piece of $U$.
+It is also convex in $z$. Indeed where $e^{-z}(a-bz)-e^{-p_*}>0$
+with $b>0$ the second derivative is $e^{-z}(a-bz+2b)>0$, and the
+function decreases to its zero. Its positive part is therefore convex
+and decreasing. Multiplication by the nonnegative decreasing affine
+function $1-z/p_*$ preserves convexity here. The maximum in
+\eqref{nearest} preserves it as well.
+
+The trapezoidal sum on twelve equal subintervals is consequently an
+upper estimate. Subtract it from $3.30-U(x)$. The result is concave
+on each piece, so comparison with a linear function of $x$ requires
+only the four endpoints, counting both values at $1.4$. The entries
+below are lower bounds for this result divided by $x$.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}\toprule
+$\beta$ & $1$ & $1.4$ (left)& $1.4$ (right)& $p_*$\\\midrule
+$0$    & .300000 & .278061 & .267858 & .226765\\
+$.22$  & .300000 & .282047 & .271832 & .239394\\
+$.239$ & .300000 & .282390 & .272105 & .240415\\\bottomrule
+\end{tabular}
+\end{center}
+For each rational argument $u$, the Taylor polynomials of $e^{-u}$
+of degrees 15 and 16 bound it below and above. Use $e^{-9/4}=(e^{-9/8})^2$
+in Lemma~\ref{mandatory}. These rational comparisons prove successively
+$q>.22$, $q>.239$ and $q>.2404$.
+\end{proof}
+
+For example, moving an isolated rejected height from $1.50$ to
+$1.60$ reduces $j$ by more than $.02404$, by integration of the
+derivative. This is a statement about changing the location of the
+old point. It does not represent a saving that can be claimed at
+every rejection. Section~\ref{insertion} uses the estimate only
+where the singleton term occurs in a lower bound for the new price.
+
+\subsection{Interpolation of the one-mark price}
+We use two different interpolation inequalities. The second one
+controls the error of a chord near $b$.
+
+\begin{lem}\label{interpolation}
+For $V\ge2.30$, $j$ is concave on $[0,1]$. If also $j(k)>1+k$ for
+$k=1.60$, then $j(x)-7x^2/16$ is concave on $[k,\infty)$. In
+particular, for $k\le a<x<d$,
+\begin{equation}\label{chord-bound}
+ j(x)\ge \frac{(d-x)j(a)+(x-a)j(d)}{d-a}
+                -\frac7{16}(x-a)(d-x).
+\end{equation}
+\end{lem}
+\begin{proof}
+With one old height $x\le1$, the first fresh offer below one costs
+at most three if reached. Rejection costs at least $V+2/e>3$.
+We may thus minimise over a common class of rules accepting this
+first offer if active. For each fixed rule in the class, compensation
+gives $\Pr(Y<x)=x\E\tau$. Its cost $\E R+1-x\E\tau$ is affine in
+$x$. Taking the infimum gives concavity.
+
+For $x\ge k$ the first arrival below $k$ must likewise be accepted
+on survival. Its rejection price is at least $j(k)>1+k$.
+Compare the two integrands in \eqref{clipform} for $x,x+h$, $h>0$,
+including their indicators of survival. The first integrand can exceed the
+second only on the void below $k$ through $t$. The part where there
+has already been a point in the swept strip costs at most
+$e^{-kt}th$ in expectation. Otherwise, as long as the rule at $x$
+is active, that at $x+h$ is active too. Outside the strip the
+immediate prices agree and moving the old point upwards cannot increase the cost of rejection.
+
+In the diagonal price we move two copies. Under the optimiser for
+the two higher copies, a future choice in the swept strip must occur
+before the first later arrival below $k$. By compensation its
+probability is at most $h\int_0^r e^{-ks}\dd s$. The same rule is
+admissible for the two lower copies. This bounds the price difference
+by twice that probability. The immediate cost changes by $rh$.
+Writing $\alpha=(1-e^{-k})/k$, we obtain
+\[
+ q(x)-q(x+h)\le h\int_0^1 e^{-kt}
+ \left(t+r+2\frac{1-e^{-kr}}k\right)\dd t
+ =h\left(\alpha+\frac2k(\alpha-e^{-k})\right)<\frac78h .
+\]
+Thus the derivative of $j(x)-7x^2/16$ is nonincreasing.
+\end{proof}
+The six preliminary values in the numerical supplement already give
+$j(1.60)\ge2.697731$. The sharper table in Section~\ref{baseline}
+is unnecessary for this hypothesis.
+
+\section{Successive insertions above an old height}\label{insertion}
+
+\subsection{Transport of the marginal cost of an old observation}
+Write $A$ for an old list, $n=|A|$, $j(x)=J(\delta_x)$, and let
+$D_p F(A)=F(A+\delta_p)-F(A)$ denote Poisson insertion. Subtract the
+expected cost of the event that the fresh strip below each old mark is
+empty. In these coordinates
+\[
+ F(A)=J(A)-\sum_{x\in A}e^{-x},\qquad D_pF(A)\ge0 .
+\]
+Indeed every rule pays at least $e^{-p}$ in expectation for the additional
+mark and its remaining cost is at least $J(A)$.
+
+\begin{prop}[Payments above a fixed height]\label{sched}
+Fix $s>0$. Consider offers $y>s$ with no earlier fresh point below $s$.
+At each such offer take a nonnegative payment bounded by the excess cost of
+rejecting in the problem with $n$ old marks at $s$. Compute the payments on
+the full stream, including arrivals after a selection. Write $\beta_n(s)$
+for a lower bound on their expected sum. Impose the following condition at
+each possible selection above $s$, with remaining duration $r$. The payment
+there and the conditional expected sum of all later payments together must
+be bounded by $1-e^{-rs}$. Then
+\begin{equation}\label{multi-insert}
+ D_pF(A)\ \ge\ (p/s)\beta_n(s)
+ \qquad(0<p\le s,\ A\subset[0,s],\ |A|=n).
+\end{equation}
+Containment allows repetitions. The schedule is chosen before the fresh process is observed.
+\end{prop}
+
+\begin{proof}
+Use an arbitrary rule in the problem with the additional mark $p$.
+Its cost less $J(A)+e^{-p}$ splits into the excess under $A$ and the
+extra old-mark cost above the void probability. Prior to selection the
+first part pays for the rejection losses under $A$ by Bellman comparison.
+Moving every old point up to $s$ cannot increase continuation cost, and
+at $y>s$ it leaves the immediate cost unchanged. Thus the same payments
+are covered, even before multiplication by $p/s$.
+
+The second part equals the probability of selecting above $p$ and having
+a fresh point below $p$ somewhere in the full stream. At a selection
+above $s$, this event has conditional probability at least
+$1-e^{-rp}\ge(p/s)(1-e^{-rs})$, by concavity. A selection below
+$s$ rules out all later payments. This pays for the entire remaining
+scaled sum. Taking the infimum over rules proves \eqref{multi-insert}.
+\end{proof}
+
+Let $B_n(u)=\max_{s\ge u}(u/s)\beta_n(s)$ on any certified table,
+taking zero for an empty set. Given $x_1\le\cdots\le x_m$,
+insertion in this order gives
+\[
+ J\left(\sum_{i=1}^m\delta_{x_i}\right)\ge
+ J(\delta_{x_1}+\delta_{x_2})
+ +\sum_{i=3}^m\{e^{-x_i}+B_{i-1}(x_i)\},\qquad m\ge2 .
+\]
+The payments are additive because each one bounds a different increment
+of $F$. Within one increment take the maximum over complete schedules.
+For three marks of height $1.5$ the additional term
+$B_2(1.5)$ alone is at least $.066977318699$ beyond the void cost.
+
+\subsection{Computing a schedule}
+A schedule specifies a nonnegative payment at every eligible arrival
+and a bound on the future payments that must still be covered. The
+case $n=1$ in Proposition~\ref{sched} starts the construction. Before
+the other fresh points are included, the rejection price for an anchor
+$u$ and offer $v$ is at least
+$\max\{j(u)+e^{-v},j(v)+e^{-u}\}$.
+An already established pair estimate may strengthen this bound.
+Only previously priced schedules may be used in constructing a new
+one. The accompanying programs specify the finite choices for the pair calculation.
+
+\paragraph{Two passes over the table.}
+For a new ceiling $s$ consider an eligible offer with remaining
+duration and height bounded above by $r_1,y_1$. Put $u=r_1s$, $v=r_1y_1$.
+To lower bound the continuation price move the anchors and offer to
+$u$ and $v$. Let $b_k=B_k$ from the preceding pass, using the regenerated
+two-mark table for $b_1$ throughout, and initially $b_k=0$ for $k\ge2$.
+For $n\ge2$, before adding other fresh points, a lower bound on the
+signed rejection margin is the maximum of
+\begin{align*}
+ &j(v)+n e^{-u}+(u/v)\sum_{k=1}^n b_k(v),\\
+ &j(u)+(n-1)e^{-u}+e^{-v}+b_1(v)+(u/v)\sum_{k=2}^n b_k(v),\\
+ &j(u)+(n-1)e^{-u}+e^{-v}+\sum_{k=1}^{n-1}b_k(u)+b_n(v)
+\end{align*}
+less $1+n+v$. These three bounds insert the offer first, second or
+last. For each mark inserted after the offer, the permitted endpoints
+are $s'\ge v$, giving $(u/v)b_k(v)$. In particular $b_1(u)$ in the
+last line prices two coincident anchors before inserting the offer.
+No schedule at $u<v$ is used to price a pair containing $v$.
+The program replaces $j$ by its certified floor. Other fresh points
+contribute their void costs, less one for each earlier fresh point below
+the offer.
+
+Both passes use heights of step $1/120$ through eight. The first
+uses $N=240$ time intervals and $120s=156,162,\ldots,774$. The
+second uses $N=480$, $120s=156,159,\ldots,384$, then
+$396,408,\ldots,900$. Both compute $2\le n\le7$. The
+second pass gives the following lower estimates in units of $10^{-12}$.
+\[
+\begin{array}{c|rrr}
+n&s=1.5&s=2&s=3\\\hline
+2&66977318699&42660249223&16104004165\\
+3&48597501250&32028642831&12243299526\\
+4&37243373278&25282810802&9732796994\\
+5&29643231783&20649179859&7980252690\\
+6&24243972720&17271314895&6691512516\\
+7&20246605538&14699880284&5704315226
+\end{array}
+\]
+
+\paragraph{Payment and reserve.}
+In each time and height rectangle use a cap $h_0$ for fresh records and
+$0\le h_1\le h_0$ otherwise. Pay the positive rejection margin limited
+by the relevant cap. The provisional levels, before truncation to
+available capacity, are $(g+9w\nu)_+$ and $(g-1+w+\lambda w\nu)_+$,
+where $g$ is the signed bound above, $w\le e^{-v}$ and
+$\nu=(1-r_1)/r_1$. The values of $8\lambda$ are $0,2,3,4,6,7$ on
+successive ranges of $120s-1$ starting at $120,187,210,221,266,305$.
+These choices affect efficiency only.
+
+For an earlier selection at height $z>s$, a future payment requires
+a void below $s$ until its arrival. Its possible excess over $h_1$
+requires a record, hence a void below the left height endpoint $y_0$
+and $y_0\le z$. For each future cell of area $d$ and minimum time
+separation $a$, reserve
+$d h_1 e^{-as}$ together with $d(h_0-h_1)e^{-ay_0}$ if $y_0\le z$.
+In the same time interval take $a=0$. Sum the reserves, including the
+entire current cell, and add $h_0$ in the selection cell. At every
+height index the code checks the result against
+$1-e^{-r_0(s-1/120)}$ with lower remaining duration $r_0$.
+Above the mesh only the sum of all reserves is required.
+This proves the capacity condition with upward charges.
+
+\paragraph{Payment integral.}
+Given the lower void and $m$ intervening points in $(s,y)$, their
+heights are independent uniforms on that interval. The conditional
+contribution of each to the continuation is bounded below in a coupling
+by $Y=w(1+dU+d^2U^2/2)$ for a uniform $U$, where
+$d=r_1(y_1-s)$. Indeed $r(y-(y-s)U)$ is increasing in $r,y$.
+The process above $y$ contributes at least $wT$, where
+$T=\sum e^{-z}$ over points of intensity $\nu$ on the positive axis.
+Thus $X=g-m+\sum Y+wT$ is a lower margin. For a cap $h$, a mean
+lower bound $\mu$ and variance upper bound $D$, use
+\[
+ {\mathbb E}\min(h,X_+)\ge
+ \max\left\{0,\frac{\mu+h-\sqrt{(\mu-h)^2+D}}{2}\right\}.
+\]
+This follows from $\min(h,X)=(X+h-|X-h|)/2$. Also use any deterministic
+lower bound after clipping. Condition successively on the first two
+Poisson spacings by writing $T=C(1+C'(1+T'))$, with $C,C'$ independent
+of distribution function $x^\nu$ on $[0,1]$ and $T'$ an independent
+copy of $T$. On the $j$th of $q$ equal probability intervals the
+$k$th moment of $C$ is
+$\nu\{j(j/q)^{k/\nu}-(j-1)((j-1)/q)^{k/\nu}\}/(\nu+k)$.
+Use $q=8,2$ respectively, and $\mathbb E T'=\nu$,
+$\operatorname{Var}T'=\nu/2$. For $\nu=0$ simply take $T=0$.
+Take the better of the conditional and unconditional estimates and
+multiply by the area and by the lower probability
+$e^{-(1-r_0)y_1}((1-r_1)(y_0-s))^m/m!$.
+Every omitted contribution is nonnegative.
+The integer scale is $10^{12}$, with variance numerators at scale
+$10^{24}$. The code rounds the polynomial coefficients down before
+computing both moments of that same polynomial, and bounds the square
+root upwards by integer comparison.
+
+\subsection{Transport through a high band}
+After the offer and the first old position, insert the remaining
+marks in increasing order. Hold old marks at the upper remaining
+fraction $Q$ and the offer at the actual remaining fraction $q_0\le Q$.
+This lowers continuation cost. The additional singleton price gain is
+at least $.24(Q-q_0)y$ on $1\le q_0y\le Qy\le1.6916$ because
+$-j'\ge.24$ there by Theorem~\ref{slope}. The immediate cost decreases by $(Q-q_0)y$.
+For an active bin take a uniform lower bound on $B_n$ throughout its
+height interval. For a high band divide the height range into 64
+equal parts. At a given rank let $f_g$ be a lower bound on $B_n$
+over the entire band up to endpoint $g$, $1\le g\le64$, in
+nonincreasing order. These bounds use the maximum of the ratios
+$\beta_n(s)/s$ for $s$ at or above the right endpoint of each cell
+of mesh $1/120$, multiplied by its lower height. Outside the tables
+take zero. For the $z$th smallest of $m$ positions in the band, with
+fractional coordinate $U_{(z)}$, the expected addition is bounded below by
+\[
+ f_{64}+\sum_{g=1}^{63}(f_g-f_{g+1})
+             {\mathbb P}\{U_{(z)}\le g/64\}.
+\]
+If one labelled point is in stratum $i$ of $M$ equal strata numbered
+from zero, the probability equals
+\[
+ {\mathbb P}\{\operatorname{Bin}(m-1,g/64)
+    +\operatorname{Bern}(\min(1,\max(0,Mg/64-i)))\ge z\}
+\]
+with independent variables. Compute the tails by recursion with
+downward rounding over the independent Bernoulli trials. Here
+$M=8,4,1$ in the three bands. The void costs are included separately. Every conditional addition enters before the
+outer positive part.
+
+\section{A complementary payment at the first lower arrival}
+\label{sec:below}
+Consider an additional mark $p$ with all the old marks in $A$ at or below $p$. Let $a=\max A$, and suppose at least $k$ of these marks have height at least $d$, with $k=1$ or $2$. Define
+\[
+ L(u)=\int_u^\infty K(w)\dd w=
+ \begin{cases}2-u+u^2/6,&u\le2,\\4/(3u),&u>2,\end{cases}
+ \qquad r=1-t .
+\]
+For $y\ge a$ put
+\begin{align*}
+ m&=1+k+ry-7/3-kK(rd)-K(ry),\\
+ G_{k,d}(y)&=\int_0^1
+ \max_{h\in\mathcal H}
+ e^{-th}\frac{[m-(t/r)L(r(y+h))]_+}{\max(m,e^{-ry})}\dd t ,
+\end{align*}
+where $\mathcal H$ is a finite set of nonnegative shifts containing zero. The value at $r=0$ is set to zero. Each integrand is between zero and one and is nondecreasing in $y,d$. To check monotonicity, write the positive ratio for $m>0$ as
+$(1-\mu/m)_+\min(1,m e^{ry})$ with $\mu=(t/r)L(r(y+h))$.
+
+\begin{thm}\label{extra}
+Let $F$ and $B_n$ be as in Section~\ref{insertion}, with $n=|A|$. For any collection of schedules obeying the capacity condition there,
+\[
+ D_pF(A)\ \ge\ B_n(p)+e^{-p}\int_a^p G_{k,d}(y)\dd y .
+\]
+\end{thm}
+\begin{proof}
+On the whole fresh stream, even after the rule has stopped, let $(t,y)$ denote the first offer below $p$. Retain $a<y<p$. The joint density is $e^{-tp}\dd t\dd y$. Conditionally on this event the earlier process above $p$ has intensity $t$ in the height coordinate. Write
+$Z=\sum_{w>p}K(rw)$ over these earlier points.
+
+If still active at this offer, the rule can accept or reject. Acceptance costs at least $(m-Z)_+$ in the acceptance term of \eqref{regret} for $A$. Indeed the immediate cost contains all $n$ old marks. The reference continuation charges each of the specified $k$ marks at most $K(rd)$, each other mark at most one, and the rejected offer $K(ry)$. The same lower bound applies if selection occurred earlier. Such a selection was higher than $p$, had more time left and had a subset of the earlier fresh points as its past. These changes increase the immediate lower estimate and decrease the continuation upper estimate.
+
+On rejection while active at this point, a subsequent void below
+$p$ forces the eventual choice above $p$. Its conditional probability
+at rejection is $e^{-rp}$. We check that it has not already been used
+to pay for \eqref{multi-insert}.
+Write $\tau$ for selection, $Y$ for the selected height and
+$\sigma_u$ for the first fresh arrival below $u$, with value $\infty$
+if there is none. The excess cost of inserting $p$ beyond $e^{-p}$
+contains the probability of $\{Y>p,\ \sigma_p\le1\}$. For a
+schedule based at $s\ge p$, its payments at and after selection
+can be nonzero only if $\tau<\sigma_s$ and $Y>s$.
+The conditional capacity $(p/s)(1-e^{-rs})\le1-e^{-rp}$, where
+$r=1-\tau$, pays for them from
+\[
+ \{\tau<\sigma_s,\ Y>s,\ \sigma_p\le1\}.
+\]
+This event is disjoint from rejection at $\sigma_p$ followed by
+a void below $p$. The latter event has conditional probability
+$e^{-p(1-\sigma_p)}$ at that rejection. On the alternative branch
+$\tau\le\sigma_p$ the complementary estimate spends only the
+acceptance loss. The schedule before $\tau$ uses only rejection
+losses. This proves additivity before conditioning on the location
+of the first lower point. One may then take the best schedule for each insertion.
+
+On the retained event we may therefore add the expectation of
+\[
+                      \min\{e^{-rp},(m-Z)_+\}.
+\]
+The minimum
+may be taken at the first lower arrival, before the later observations
+are revealed.
+
+Impose also the absence of earlier points in $(p,y+h)$ if $y+h>p$. Its conditional probability is at least $e^{-th}$. The conditional mean of $Z$ on this event is at most $\mu$. For $m>0$, $z\ge0$ and $c>0$,
+\[
+ \min(c,(m-z)_+)\ge \min(1,c/m)(m-z)_+ .
+\]
+Apply Jensen's inequality to the last positive part, multiply by $e^{-tp}$ and use $e^{-rp}\le e^{-ry}$. This gives at least
+$e^{-p}e^{-th}(m-\mu)_+/\max(m,e^{-ry})$ per unit area. If $m\le0$ the estimate is zero. We may maximise over $h$ pointwise since each choice bounds the same conditional expectation. Integrating and then taking the infimum over rules proves the assertion.
+\end{proof}
+
+\subsection{Transport to the next larger mark}
+For $x_1\le x_2\le\cdots\le x_m$ with $x_1\ge d$, define
+$N^+(y)=\min\{x_i:x_i>y\}$, with $\min\emp=\infty$ and $e^{-\infty}=0$. The extra terms from the third mark onwards sum exactly to
+\begin{equation}\label{next}
+ \sum_{i=3}^m e^{-x_i}\int_{x_{i-1}}^{x_i}G_{2,d}(y)\dd y
+   =\int_{x_2}^\infty G_{2,d}(y)e^{-N^+(y)}\dd y .
+\end{equation}
+This is a change of variables on the ordered history, with no independence requirement. It is monotone under insertion of further marks above $x_2$, because the next larger height can only decrease. The part from the second mark is bounded below by
+\[
+ e^{-x_2}(x_2-x_1)G_{1,x_1}(x_1).
+\]
+Equal heights give zero interval length. Their contribution through $B_n$ remains available. More generally,
+to use a bound for finitely many points of an infinite list, omit the
+rest or add their void probabilities. This follows by monotonicity
+of $F$ under finite insertions and by monotone convergence applied
+to the void costs.
+
+\subsection{Evaluation on the forward histories}
+We follow the feasible policy of Section~\ref{policy} and bound the masses of rejected offers from below. At each rejection counted here the offer is below all old marks and at least one old point is in the same bin. We condition on the counts and on the strata used by the policy. We hold all older points at the upper remaining fraction $Q$ of the time panel. The actual scaled offer remains below them. The smallest possible scaled mark is at least $1.45/1.14>1.27$, so take $d=1.27$ in \eqref{next}. The two-mark comparison uses the same type of schedules above the larger mark. Its void charge and the schedule increment are retained when the second-mark term is added.
+
+\paragraph{The offer bin.}
+A pair payment tabulated at $s$ is available at the exact top
+$z$ of a bin lying in $[s-1/120,s]$ because the capacity was
+checked at the left endpoint. At $p\le z$ rescale that payment by
+$p/z$. The tangent to $e^{-p}$ then gives the additional slope
+$e^{-z}-\beta_1(s)/z$ in the deficit $z-p$.
+
+Let $w$ be the width of the offer bin and let $Y$ denote the
+fractional position of the offer within it. If an earlier cutoff
+excluded the fraction $c$ of this bin, the first old position is $O=c+(1-c)U$. A counted singleton event satisfies
+$f+(1-f)U<Y<O$, with $f=0$ or $1/2$, $0\le f<c<1$ and $U$ uniform before the restriction. Given $Y$, the gap $O-Y$ is uniform between
+\[
+ \ell=(c-Y)_+,\qquad u=(c-f)(1-Y)/(1-f).
+\]
+For a two-point event $f=0$ and $U<Y<O\le U_2$. The gap density is proportional to $1-Y-(O-Y)$ on the same interval, since the next auxiliary position ranges from $O$ to one. Its mean is
+\[
+ \frac{\ell+u}{2}-\frac{(u-\ell)^2}{6(2(1-Y)-\ell-u)}
+ \ \ge\ \frac{2\ell+u}{3}.
+\]
+This follows by integrating the linear density, with a point mass
+interpreted by continuity. The singleton mean is $(\ell+u)/2$. Both bounds decrease with $Y$. Multiply the right-endpoint bound by $Qw$, by the lower exponential at the top of the bin and by the lower value of $G_{1,x_1}(x_1)$ at the lower offer endpoint. The actual remaining fraction of the offer can be smaller than $Q$, which only increases the gap.
+
+\paragraph{Higher bins.}
+Discard the nonnegative integral up to the right edge of the offer bin. Split each higher bin into 32 equal cells. Integrate $G_{2,d}$ at the lower endpoints and $e^{-N^+(y)}$ at the upper endpoints. For a high band with $n$ independent uniform marks define $p_{ij}$ to be the probability that cells $i+1$ through $j$ are empty. If a labelled mark is uniform in a fractional subinterval $I$, then for $n>0$
+\[
+ p_{ij}=\left(1-\frac{|I\cap(i/32,j/32]|}{|I|}\right)
+ \left(1-\frac{j-i}{32}\right)^{n-1}.
+\]
+In the unconditional case $I=[0,1]$. Let $c_*$ be the conditional lower bound for the next exponential from the bands further up, starting at zero above the last visible band. At grid point $i$ use
+\[
+ \sum_{j=i+1}^{32}e^{-z_j}(p_{i,j-1}-p_{ij})+p_{i,32}c_*
+\]
+with $z_j$ the scaled right endpoint of cell $j$. For $n=0$ carry $c_*$ unchanged. Conditional on the report and its labels, disjoint high bands have
+independent auxiliary positions. For an occupied active bin, each
+true position dominates its auxiliary uniform position. If an
+auxiliary point is above the cut, the corresponding true point is also
+above it. Otherwise one can still use the contribution of the next band. The probability all lie below grid point $i$ is at most $(i/32)^n$. A lower bound is therefore
+$(1-(i/32)^n)e^{-z_{32}}+(i/32)^n c_*$, since $c_*\le e^{-z_{32}}$. After processing this bin, carry $e^{-z_{32}}$ to the next lower bin. The conditional projections use the same strata as the other terms in the rejection inequality. All contributions enter before taking the positive part.
+
+\paragraph{Arithmetic.}
+Use $\mathcal H=\{0,1/8,1/4,1/2,1,3/2,2,3,5\}$, 256 equal time cells and height spacing $1/500$. The integrand defining $G$ decreases with time, since $m$ and $e^{-th}$ decrease, while $\mu$ and $e^{-ry}$ increase. Use right time endpoints and round the height down. Work at scale $10^{12}$ with products in signed 128-bit integers. The exponential is bounded using
+$(1-z/2^{24})^{2^{24}}\le e^{-z}\le(1+z/2^{23})^{-2^{23}}$
+on the ranges used, rounding outwards at each step. The lower credit for the offer bin is added to the margin on the 4096-cell offer grid. Replacing each margin by the minimum through that cell restores a decreasing sequence and can only reduce the claim.
+
+\section{The loss of accepting an offer}\label{sec:accept}
+\subsection{A comparison using only the old ranks}
+On the first line of \eqref{payment}, for $n=N_H(x)$ let $W_\theta$ be the infimum of the expected weighted old count below the selected height. Include the inserted mark with weight $1-\theta$ and the other old marks with unit weight. For $0\le\theta\le1$, the sum of the infima of the separate costs gives
+\[
+ (S-J_x)_+\le
+ [1+x-c-\theta(j_*(x)-c)-(W_\theta-n)]_+ ,
+\]
+where $c=2.303160\le V$ and $j_*$ is a singleton floor. Conditional refinements can lower the target $1+x-c-\theta(j_*(x)-c)$ further. Once a history has been specified we hold these deductions fixed in the interpolation below. On the second line of \eqref{payment}, each feasible continuation gives an upper bound for $J_x$. We compare the resulting positive parts on common histories.
+
+To compute a lower bound for $W_\theta$, first consider a finite
+list of weighted heights, and denote the weighted count below $y$ by
+$N(y)$. Let $w(t)$ be its optimal payment for duration $t$ if the
+fresh rank is ignored. The terminal charge if all opportunities are
+missed is the total weight. One may always select above the last mark
+at this cost, or approach the terminal choice by using an arbitrarily
+short final interval. Conditioning on the first point below the last
+mark gives
+\[
+ w(0)=\text{total weight},\qquad
+ w'(t)=-\int_0^\infty (w(t)-N(y))_+\dd y .
+\]
+The speed is piecewise linear in $w$, with slopes given by the ordered
+heights. For an infinite list each finite truncation gives a lower
+price. We use their increasing limit only in this direction.
+
+\subsection{Transport of the upper spacings in the acceptance loss}
+We use $B$ for the constant comparison width on a cell $[l,h]$
+and $H>0$ for a spacing parameter in the calculation below.
+For $l>1$ and an offer $x<B$, condition on
+the $n\ge1$ predecessors below $x$. We retain their sum $T$, and the
+inserted offer with static weight $\alpha=1-\theta$. The remaining
+weight $\theta$ of the offer is charged with the same fraction of the
+fresh rank in the singleton comparison. Thin the history between $x$
+and $B$ to the intensity at $l$, keep up to four points, and move the
+$k$ retained points to $B$. Thin the process above $B$ to intensity
+$\lambda=l-1$. All these operations decrease the static payment and
+leave the immediate cost unchanged. Conditional on the counts used
+so far, the points above $B$ have the representation
+\[
+ B+\lambda^{-1}\sum_{i=0}^{j}E_i,\quad j\ge0,
+ \qquad E_i\ \text{independent with law }\mathrm{Exp}(1).
+\]
+This is the map $\Phi_\lambda$ of Section~\ref{stc}. We now
+project the resulting product measure onto a weighted sum of its
+coordinates.
+
+Write $W=T+\alpha x+kB$. At static cost level $n+\alpha+k+s$,
+$s\ge0$, the speed of descent is
+$W+Bs+\lambda^{-1}\sum_{i\ge0}(s-i)_+ E_i$. Indeed on each unit
+interval the slope is the next ordered height. By Cauchy--Schwarz
+with weight $(s+H)^{-2}$, the time to reach $n+\alpha+k$ is at least
+\[
+ \int_0^\infty\frac{ds}{W+Bs+\lambda^{-1}\sum_i(s-i)_+E_i}
+ \ \ge\ \frac{6\lambda}{z+X},\qquad
+ z=\lambda(B+2W/H),\quad X=\sum_{i\ge0}\frac{H^2 E_i}{(H+i)^2}.
+\]
+For example, $\int_i^\infty(s-i)(s+H)^{-4}ds=1/[6(H+i)^2]$.
+For a list truncated after $m$ upper points the integrand agrees
+up to level $s=m$ and vanishes beyond that level. Increasing $m$
+therefore gives the left-hand integral. In the implementation $H$ is half the integer indexing the moment table.
+
+Let $r$ be the remaining unit time after subtracting the deterministic
+descent from $n+\alpha+k$ to the loss target $n+d$, with $d\le\alpha$. The refinement is omitted if this condition fails. If $r\le0$
+the charge is zero. Let $f(t)$ be the descent below the target over
+time $t$ in the relaxed static comparison. The speed at level $n+y$
+is $(T+uy)_+$ below $y=0$ and $T+xy$ for $0\le y\le\alpha$.
+Here $u$ is a lower bound for the arithmetic mean of the
+predecessors. At level $n-j$, the sum of the smallest $n-j$ heights
+is at most $(n-j)T/n$, proving the upper speed bound by interpolation.
+The function $f$ is increasing and concave, with $f(0)=0$. Set
+$A=6\lambda/r$, $D=A-z$ and $Y=(X-D)_+$. The resulting bound is
+$\mathbb E f(rY/(A+Y))$.
+
+\paragraph{The distribution of the weighted sum.}
+For $b>0$ put
+\[
+ w_i=\frac{H^2}{(H+i)^2},\qquad
+ C_i=\frac{2\Gamma(2H+i)}{\Gamma(H)^2(H+i)i!}.
+\]
+The two quantities required for the conditional expectation are
+\[
+ \Pr(X>b)=\sum_{i\ge0}(-1)^i C_i e^{-b/w_i},\qquad
+ \E(X-b)_+=\sum_{i\ge0}(-1)^i C_i w_i e^{-b/w_i}.
+\]
+Indeed partial fractions of the Laplace transform for $0\le i\le n$
+give the same coefficients multiplied by
+\[
+ \frac{\Gamma(H+n+1)^2}{\Gamma(n-i+1)\Gamma(2H+i+n+1)} .
+\]
+This factor is at most one by log convexity and tends to one at fixed
+$i$. Gaussian decay in $i$ dominates the polynomial growth of $C_i$.
+When $H\ge1$, $b\ge H/4$ and $i\ge4H$, the ratio of successive
+absolute terms is at most $(3/2)e^{-5/2}$. Thus for the integer
+and half-integer parameters used here the sums through $4H$ and
+$4H+1$ enclose the answers. Below the table a probability is bounded
+by one and the convex mean excess by its upper chord to the mean at
+zero. For $D\le0$ the full mass and moment are $1$ and $\E X-D$.
+
+\paragraph{Conditional expectation in the transported variable.}
+For a partition of $\{X>D\}$ let $p_I=\mathbb P(X\in I)$ and
+$m_I=\mathbb E[Y{\bf1}_{\{X\in I\}}]$. Then
+\[
+ \mathbb E f\left(\frac{rY}{A+Y}\right)
+ \le\sum_{I}p_I f\left(\frac{r m_I}{A p_I+m_I}\right).
+\]
+An interval of zero probability contributes zero. This follows by conditional Jensen applied to
+the increasing concave composition. Its perspective is nondecreasing
+in both inputs. Thus upper bounds for both $p_I$ and $m_I$ suffice.
+At an endpoint $a\ge D$ the two tail inputs are
+$\mathbb P(X>a)$ and $\mathbb E(X-a)_++(a-D)\mathbb P(X>a)$.
+Subtract lower tail estimates from upper tail estimates to bound
+each interval, including the final unbounded interval. Refining the
+partition decreases the exact conditional Jensen bound. With rounded
+inputs or nonnested partitions, take the smaller complete estimate.
+
+The implementation uses the tabulated two-sided tail enclosures on
+the $1/40$ mesh. For one predecessor the new cut offsets in mesh
+units from $\lceil40D\rceil$ are
+\[
+ 5,10,\ldots,50,\ 60,70,80,90,100,\ 
+ 120,140,160,180,200,\ 225,250,275,300,340,400,480 .
+\]
+For two and three predecessors they are
+$8,18,30,44,60,80,105,130,165,205,260,360$.
+In both cases raise cut indices to at least $10H$, omit indices
+beyond the table and keep the unpartitioned bound as well.
+We minimise over the available complete bounds and the admissible values of $H$.
+
+\paragraph{The order of averaging and rounding.}
+With predecessor sum $T$, count $n$ and positive static offer weight
+$\alpha$, fix the true mean $\sigma=T/n$ when $n>0$. At level $n-j$
+the sum of the smallest $n-j$ heights is at most $(n-j)\sigma$.
+Linear interpolation gives the speed majorant $(T+\sigma y)_+$
+at level $n+y$ for $y\le0$. Above zero the successive slopes are
+$x,B$ and the ordered upper heights. Thus at variable sum $t$ the
+negative speed $-(t+G(y))_+$ is jointly concave. A convex combination
+of two solutions is a subsolution at the corresponding combination of
+the sums. Consequently the final level is concave and the positive
+shortfall from a fixed target is convex in the sum.
+
+This calculation requires fixing the slope and target on the true
+history \emph{before} randomising the sum. Round each predecessor independently to its two neighbouring
+multiples of $\Delta$ with its mean preserved. Write $u$ for any
+common lower bound on the true mean in the cell. At rounded sum $j\Delta$
+we may then reduce the slope to $\max(u,j\Delta/n-\Delta)$ and use
+$\min(nx,j\Delta+n\Delta)$ as an upper bound on the true sum.
+In the multiple-predecessor test first take the strongest valid
+deduction on that true history among the sites reachable by rounding.
+The site calculations weaken this fixed deduction. In the
+one-predecessor test both sites are averaged before minimising over
+the fraction allocated to the singleton. The two subtractions use
+disjoint counts. Only the class with no retained point between $x$
+and $B$ is further refined in the two- and three-predecessor test.
+
+The table index is $2H$. At fixed target, when rounding the offer
+contribution $u_0=\alpha x$ down, use the sum of the deterministic
+descent times. Its derivative with respect to $u_0$ is
+\[
+ \frac{1/x-1/B}{T+u_0}+\frac{1/B}{T+u_0+kB}\ge0 .
+\]
+The upper spacing denominator instead uses an upper enclosure for
+$u_0$.
+
+\paragraph{Accounting for the history events.}
+For $n=1$ the two interpolation sites for the predecessor in each
+physical cell are combined with upper masses before minimising over
+the allocation $\theta$. This keeps the allocation independent of the
+auxiliary rounding. In this calculation $x\ge1.2$ and the tested
+intervals cover $1.3\le v\le2.85$. For $n=2,3$ take $\theta=0$,
+$x\ge1.3$, $k=0$ and $1.3\le v\le4$. Use joint mass at least
+$10^{-5}$ for the rounded sum and count. The cells for both tests
+retain the same height and time interpolation allowances across all alternatives.
+
+To see why these calculations can be added, consider the actual
+integer subtractions from the common affine ceiling. On a group
+with lower weight $w$, baseline charge $R$ and refined alternative
+$R'$, the subtraction is the downward product of $w$ and
+$(R-R')_+$. Replace $R'$ by the minimum of $R'$ and the new complete
+alternative, then subtract the old integer credit from the new one.
+Events of different predecessor counts are disjoint. A term omitted
+in the initial rounding can be left out or charged conservatively
+against the original affine ceiling. For a height interval of length
+$\Delta x$, let $g_0,g_1$ denote the total decreases at its two
+endpoints in integer units. The integrated charge is the smaller
+of a right-endpoint estimate and a trapezoid with error allowance,
+rounded up. Its decrease is at least
+\[
+ \left\lfloor\Delta x\min\{g_1,\lfloor(g_0+g_1)/2\rfloor\}\right\rfloor .
+\]
+The two programs use this inequality separately. Their results
+can be added since the minimum of two linear forms is superadditive.
+Finally recompare all competing subinterval and whole-panel estimates
+before rounding each dyadic total upwards.
+
+In units of $10^{-12}$ the two affected band ceilings are
+\[
+\begin{array}{c|rrr}
+ v&\text{Before projection}&n=1\text{ revised}&n=1,2,3\text{ revised}\\ \hline
+{}[1,2]&3164559130&3149831224&3144991783\\
+{}[2,4]&2121525580&2120298950&2113956789
+\end{array}
+\]
+The one-predecessor calculation uses $1168$ subintervals and saves
+$15954536$ units. The two- and three-predecessor calculation uses
+$1536$ subintervals and saves another $11181602$ units. Thus the
+total finite acceptance ceiling decreases from $6050694615$ to
+$6023558477$ units.
+
+\section{Rejection losses in dense histories}\label{sec:dense}
+We now estimate the rejection integral in \eqref{payment} for
+$16\le v<128$. Its main term comes from a single calculation over all
+offer heights. We first estimate the amount lost when the width-two
+margin crosses zero, and then improve the continuation itself. These
+are separate deductions.
+
+\subsection{An integral over all offers}
+Write $B=1.86$, $D_*=2.50$, $\lambda=v-1$ and
+$c_v=1/2-1/(6v)$. On $[B,\infty)$ the intensity $\rho_v$ equals
+$\lambda$, and everywhere
+$0\le\lambda-\rho_v(p)\le(B/p-1)_+$. With $c=c_v$ define
+\[
+ g_x(p)=K(p)-\ind_{\{p<x\}},\qquad
+ A(x)=4/3+K(x)-x+\sum_{p\in H}g_x(p),\qquad
+ Z(x)=A(x)+c-K(x).
+\]
+Replacing $J_x$ by its reference upper bound in \eqref{payment}
+leaves the integral
+\[
+ \mathcal R(v)=\int_B^2\E A(x)_-\dd x+\int_2^\infty\E A(x)_+\dd x ,
+ \qquad u_-=\max(-u,0).
+\]
+\begin{prop}\label{energy}
+For the above intensities,
+\begin{equation}\label{square}
+ \mathcal R(v)\le
+ \frac{\E Z(2)^2-\E (Z(B)_-)^2}{2v}
+ -\frac{\lambda}{2v}\int_B^\infty\E(c-|A(x)|)_+^2\dd x .
+\end{equation}
+\end{prop}
+\begin{proof}
+The slope of $Z$ between consecutive points is $-1$, and every point
+gives a downward jump of size one. Integrate the increase of
+$Z_-^2/2$ below two and the decrease of $Z_+^2/2$ above two.
+Let $h(u)=u_-$ on the first interval and $h(u)=u_+$ on the second.
+Poisson insertion at height $x$ gives the two limits $A(x)+c$ and
+$A(x)+c-1$ at a jump, with $A(x)$ computed before insertion.
+The expected change per unit length in the indicated direction is
+therefore the expectation of
+\[
+ h(A+c-K(x))+\lambda\int_0^1 h(A+c-u)\dd u,\qquad A=A(x).
+\]
+Take a supporting line to $h$ at $A$, with slope $s$. Its contribution
+is $vh(A)+s(vc-\lambda/2-K(x))=vh(A)+s(1/3-K(x))\ge vh(A)$
+on the respective intervals. The uniform integral leaves at least
+$\lambda(c-|A|)_+^2/2$ above that line. Indeed on the opposite side
+of the corner the area of the triangle is $(c-|A|)_+^2/2$ or
+$(1-c-|A|)_+^2/2$, and $1-c\ge c$. At zero choose either
+one-sided supporting line. Integrating to a finite upper endpoint,
+discarding its nonnegative square and increasing the endpoint proves
+\eqref{square}.
+\end{proof}
+
+\subsection{A uniform bound on the derivative of the density}
+\begin{lem}\label{density}
+For $B\le x\le D_*$ the law of $A(x)$ has a continuously
+differentiable density $p_x$ and
+\[
+                  \lambda\|p_x'\|_\infty\le1.66417851<1.70 .
+\]
+\end{lem}
+\begin{proof}
+Let $L_x(t)$ be minus the logarithm of the modulus of the
+characteristic function. The Poisson exponential formula gives
+\[
+ L_x(t)=\int_0^\infty(1-\cos(tg_x(p)))\rho_v(p)\dd p.
+\]
+We claim that, for $t\ge0$,
+\[
+ \lambda^{-1}L_x(t)\ge
+ \begin{cases}
+ .10t^2,&0\le t\le3,\\
+ .50,&3\le t\le8,\\
+ .37\sqrt t,&t\ge8 .
+ \end{cases}
+\]
+For the first range replacing $x$ by $B$ can only reduce the integrand.
+On $[B,x)$ we have $1-K(p)\ge K(p)$ and both angles in absolute
+value are at most $3<\pi$. At $B$ the largest jump magnitude is
+$.62$. Direct integration, using the bound on the missing intensity,
+gives
+\[
+ \lambda^{-1}\int g_B^2\rho_v
+ \ge \frac{28}{27}-B+\frac{B^2}3-\frac{B^3}{54\lambda}>.32 .
+\]
+Now $1-\cos u\ge.35u^2$ for $|u|\le2$.
+For $3\le t\le8$ use $1\le p\le B$, where
+$\rho_v(p)\ge\lambda-1$ and $1\le tp/3\le 2\pi-1$, so
+$1-\cos(tp/3)\ge.45$. For both remaining ranges the part above
+$D_*$ contributes, per unit $\lambda$, at least
+\[
+ \sqrt{t/3}\left(z^{3/2}/3-z^{7/2}/84\right),\qquad 0\le z\le tK(D_*).
+\]
+This follows by substituting $u=tK(p)$ and integrating
+$(u^2/2-u^4/24)u^{-3/2}$ up to $z$. Take $z=.64$ in the middle
+range, adding the contribution of $[1,B]$, and $z=1.70$ in the last.
+
+Differentiating the inverse Fourier integral introduces a factor of
+frequency. In particular
+\[
+ \lambda\|p_x'\|_\infty\le\frac{\lambda}{\pi}
+             \int_0^\infty t e^{-L_x(t)}\dd t .
+\]
+The integrability of both the characteristic function and its
+frequency-weighted modulus follows from the three estimates.
+With $a=.37$, $h=\sqrt8$ and $r=(a\lambda)^{-1}$ the last range gives
+\[
+ \lambda\int_8^\infty t e^{-a\lambda\sqrt t}\dd t
+ =\frac{2}{a}e^{-h/r}(h^3+3h^2r+6hr^2+6r^3).
+\]
+Here $t=u^2$ produces the cubic $2u^3$. Enlarging the range to
+start at $u=2.82$ and using $\lambda\ge15$ bounds this contribution
+by $.00002355$. The first two contributions are at most $5$ and
+$(55/2)15e^{-7.5}$. Division by $\pi$, with the rational lower
+bound from ten terms of the alternating series for
+$4(\arctan(1/2)+\arctan(1/3))$, gives the stated estimate.
+\end{proof}
+
+\subsection{The law at a crossing}
+Write $\Delta_v=\Pr(Z(B)>0)-\Pr(Z(D_*)>0)$. We use the probability
+measure $\nu_c$ with density $k_c(u)=3(c-|u|)_+^2/(2c^3)$.
+\begin{lem}\label{cross}
+For $B\le x\le D_*$ put
+\[
+ \omega_x=\frac{\lambda\,\mathrm{Unif}[-c,1-c]
+             +\delta_{K(x)-c}}{v}.
+\]
+With $W_1$ the first Wasserstein distance,
+\begin{align}
+ \Delta_v &=v\int_B^{D_*}\int p_x(u)\,\omega_x(\dd u)\dd x,\label{crossid}\\
+ \frac v\lambda W_1(\omega_x,\nu_c)&\le .15742084<.16 .\label{dist}
+\end{align}
+Consequently the last term subtracted in \eqref{square} is at least
+\begin{equation}\label{deduct}
+ \frac{\lambda c^3}{3v^2}\big(\Delta_v-.64\cdot1.70\cdot.16\big).
+\end{equation}
+\end{lem}
+\begin{proof}
+At a jump the two limits of $Z$ straddle zero if $-c<A(x)\le1-c$
+in the process before insertion. This accounts for the uniform part
+of \eqref{crossid}. The continuous slope $-1$ contributes the
+density $p_x(K(x)-c)$. More explicitly, replace the indicator of
+the positive half-line by a smooth increasing approximation with
+derivative a mollifier. Integrate along the linear pieces, insert the
+jumping point for the sum of differences and take the limit. The
+uniform integrable Fourier bound of Lemma~\ref{density} justifies the
+limit in the continuous term. The jumps on this interval have finite
+mean count.
+
+For $U$ of law $\nu_c$, couple its sign and absolute quantile with
+those of a uniform variable on $[-1/2,1/2]$. The absolute quantiles
+are $c(1-(1-s)^{1/3})\le s/2$ and $s/2$ for $0\le s\le1$.
+The mean distance is $1/4-c/4$. Translation by $1/(6v)$ gives
+the required uniform law. For the atom set $d=|K(x)-c|$. Integration
+of the density gives
+\[
+ \E|U-d|=d+\frac{(c-d)^4}{4c^3}\le .291 .
+\]
+The expression increases in both arguments for $0\le d\le c$.
+Use $d\le1/2-K(D_*)$ and $c\le1/2$. Coupling the two parts of the
+mixture separately and multiplying by $v/\lambda$ yields
+\[
+ \frac v\lambda W_1(\omega_x,\nu_c)
+ \le\frac14-\frac c4+\frac{1}{6v}+\frac{.291}{\lambda}
+ \le .15742084 .
+\]
+The factor $v/\lambda$ is required because \eqref{crossid} has
+coefficient $v$, whereas the derivative bound is $1.70/\lambda$.
+In \eqref{crossid} replacing $\omega_x$ by $\nu_c$ thus changes the
+answer by at most $(D_*-B)1.70\cdot.16$. Since
+$\E(c-|A(x)|)_+^2=(2c^3/3)\int p_x\,\dd\nu_c$, restriction to
+$[B,D_*]$ gives \eqref{deduct}.
+\end{proof}
+
+\paragraph{Evaluation of the reference integral.}
+For $j=1,2$ define the missing moments
+\[
+ D_j(v)=\int_0^\infty p^j(\lambda-\rho_v(p))\dd p
+ =\frac{\int_1^v w^{j-1}B(w)^{j+1}\dd w}{(j+1)v^j}.
+\]
+For $x\ge B$, $\E Z(x)=(2-x)v+4/3+c-2+D_1(v)/3$.
+Consequently
+\[
+ \E Z(2)^2=10\lambda/27-D_2(v)/9+(-2/3+c+D_1(v)/3)^2 .
+\]
+The endpoint means at $B,D_*$ are respectively at least $.14v+.34$
+and at most $-.50v+.44$. Indeed $B(w)\in[1.74,1.86]$ and
+$B(w)=1.86$ from $2$ to $v$. Integrating $g_x^2$ against the
+dominating constant intensity gives variance ceilings $.34\lambda$
+and $.604\lambda$. Cantelli's inequality therefore gives
+\[
+ \Delta_v\ge
+ \frac{(.14v+.34)^2}{(.14v+.34)^2+.34\lambda}
+ -\frac{.604\lambda}{(.50v-.44)^2+.604\lambda}.
+\]
+For the negative square in \eqref{square}, condition on centred
+counts and use convexity of the squared negative part. The calculation
+subdivides each of 144 time panels into four pieces, with lattice
+scales 200 before $v=32$ and 150 thereafter. The integrated ceiling
+from \eqref{square} is $539\,926\,589$ units of $10^{-12}$.
+The next comparison reduces this amount.
+
+\subsection{Joint comparison of feasible continuations}
+For this subsection $A=A(x)$ and the constants $c,d$ below depend
+on the action and on the offer cell. In the thinned process on a
+time cell $[l,h]$ we now use rate $l-1$.
+For $z=2.005,2.010,\ldots,2.600$ use physical height $z$ in a fresh
+unit strip until time $1-2/z$, then revert to width two in remaining
+coordinates. Put $\pi=\exp(2-z)$. The fresh rank price and the
+selected-height tail of this rule are
+\[
+ R_z=(1+z)/2+\pi(5/6+(z-2)/3),\qquad
+ G_z(p)=(1-\pi)(1-p/z)_++\pi K(2p/z).
+\]
+Indeed before the switch the selected height is uniform on $[0,z]$
+and, on survival, the earlier observations above $z$ contribute
+$(1-2/z)\int_z^\infty K(2p/z)\,dp=(z-2)/3$. Integrating the
+immediate rank against the first arrival density gives $R_z$.
+The reduction in the positive part of the margin upon admitting the better of this action and the reference is
+$\min(A,D_z)_+$, where
+\[
+ D_z=7/3-R_z+(K-G_z)(x)+\sum_p(K-G_z)(p).
+\]
+We estimate the minimum after adding contributions from several
+parts of the history.
+
+\paragraph{Separate the common part.}
+Write $H(p)=K(p)-1+p/3$, $L=2.6$, and take $0<k=k_z<1$,
+$\delta=\delta_z\ge0$ such that
+\[
+ k\ge1-(3-\pi)/z,\qquad k+\delta\le1-\pi z^2/4 .
+\]
+Use offer intervals $[a,b]\subset[1.86,L]$ of length $.005$. Put
+\begin{align*}
+ c&=k(4/3+K(b)-b),\\
+ d&=7/3-R_z+
+ \begin{cases}H(a)-kb/3,&b\le z,\\ kK(b),&a\ge z,\end{cases}
+ \qquad d_0=\min(c,d),\\
+ f(p)&=k(K(p)-{\bf1}_{p<\max(b,z)})
+        +{\bf1}_{b\le p<z}\min(k,(1-k)H(p)),\\
+ u(p)&={\bf1}_{\max(2,b)\le p<z}\,[k-(1-k)H(p)]_+,\\
+ w(p)&={\bf1}_{b\le z,\ 2\le p<a}(1-k)H(p)
+                  +{\bf1}_{z\le p<L}\delta K(p).
+\end{align*}
+With $F_z=d_0+\sum f(p)$ we have
+\[
+ kA\ge F_z+c-d_0+\sum u(p),\qquad
+ D_z\ge F_z+d-d_0+\sum w(p)+\delta\sum_{p\ge L}K(p).
+\]
+For the first inequality, on $[b,z)$ the indicator of a predecessor
+vanishes. For the second use $K-G_z\ge H-kp/3$ below $z$, and
+$K-G_z\ge(k+\delta)K$ above $z$. In particular $u,w$ have disjoint
+supports. Below two $f=-kp/3$, while above $L$ we have $f=kK$.
+Since $\int K=2$ and $H(p)=0$ up to two,
+\[
+ \int_0^\infty f(p)\dd p=-k(b-2)_+-\int_0^\infty u(p)\dd p\le0 .
+\]
+Thus the upper enclosure for $\int u$ is used in the common term
+and the lower enclosure in the separate nonnegative surplus.
+
+\paragraph{Transport to counts.}
+On $[2,\infty)$ retain a process of intensity $\lambda=l-1$ by
+independent thinning. Let $Z$ be the sum of $K$ over retained marks
+above $L$, with mean $\mu=4\lambda/(3L)$ and variance
+$\sigma^2=16\lambda/(27L^3)$. In the sums of $u,w$ use the retained
+marks, with optional further thinning to round their means $m,n$
+down. Write $C=c-d_0+m$ and $D=d-d_0+n+\delta\mu$. The extra
+payment common to both inequalities has conditional mean, given the
+outer processes below two and above $L$, at least
+\[
+ g_z\min(1,Z/\mu),\qquad
+ g_z=\tfrac12\left[C+D-
+ \sqrt{(C-D)^2+km+(k+\delta^*/3)n}\right]_+ .
+\]
+Here $\widehat\pi\ge\pi$ is the exponential upper bound used to
+choose $k\ge1-(3-\widehat\pi)/z$ and
+$\delta^*=1-\widehat\pi z^2/4-k\ge\delta$.
+Indeed $u\le k$, and
+\[
+ (1-k)H(z)=k+\delta^* K(z)-
+ (k-1+(3-\widehat\pi)/z)z/3\le k+\delta^*/3.
+\]
+First replace $Z$ by $\mu$ in the minimum of the two nonnegative
+surpluses and multiply by $\min(1,Z/\mu)$. This is a lower bound.
+The two remaining Poisson sums are independent and have variances
+at most $km$ and $(k+\delta^*/3)n$. Use
+$2\min(s,t)=s+t-|s-t|$ and Cauchy--Schwarz.
+
+Condition now on thinned counts in disjoint intervals below two and
+above $L$. Let $Y$ be their centred sum with coefficients equal to
+the interval means of $-p/3$ and $K(p)$, respectively, under uniform
+sampling. Under this conditioning the mean of $F_z$ is at least
+$b_z+k_zY$, where
+\[
+ b_z=d_0+(h-1)\int f(p)\,dp+
+       k_z\frac{1.74^2+1.86^2(l-2)}{6l}.
+\]
+Indeed the missing intensity $(v-1)-\rho_v$ is supported below $1.86$
+and has first moment $(2v)^{-1}\int_1^v B(t)^2\,dt$ for the
+comparison width $B$. The displayed fraction bounds one third of
+this moment from below.
+
+Order the actions by increasing $k_z$, add the zero action, and
+put $\bar g_z=\min_{i\ge z}g_i$ and
+$\eta=1-\sigma/(2\mu)$. The mean saving is at least
+\[
+ \mathbb E\max_z\{b_z+k_zY+\eta\bar g_z\}.
+\]
+To prove this, choose the largest maximiser of the displayed
+affine functions. Its slope and $\bar g_z$ are nondecreasing in
+$Y$. Conditional on the low counts, both this last coefficient and
+$\min(1,Z/\mu)$ increase upon insertion of a high point.
+Consequently their covariance is nonnegative. Equivalently,
+condition on the high counts and use the product measure inequality
+for increasing functions of independent counts, proved by the
+independent-copy identity in one variable and induction. The
+conditional expectation of the clipped high sum increases in each
+count by coupling through insertion of a uniform point. Its mean
+is at least $\eta$ by $\mathbb E(\mu-Z)_+\le\sigma/2$.
+This proves the assertion. Only after this comparison do we contract
+individual high coefficients towards zero. To see the direction of
+the comparison, condition on the other terms $b$ of a sum and let
+$X$ be the independent centred term. For convex $\varphi$ and
+$0\le a\le1$,
+\[
+ \E\varphi(b+aX)\le(1-a)\varphi(b)+a\E\varphi(b+X)
+ \le \E\varphi(b+X).
+\]
+
+\paragraph{Directed evaluation.}
+With $M=64$ take low intervals centred at $3j/M$ of length $3/M$
+contained in $(0,2)$, at constant rate
+$(l-\max(1,1.86/p_{\rm left}))_+$. Above $L$ take inner intervals
+on the $10^{-8}$ grid where $MK$ lies between
+$j-1/2+1/(6j)$ and $j+1/2+1/(6(j+1))$. Keep each interval
+$[s,t]$ only if $4/(3st)\ge j/M$, then use $j/M$.
+Round retained intensities integrated over each bin down to
+multiples of $10^{-5}$. The positive recurrence for Poisson sums
+and integer convolution give lower masses on the lattice.
+Truncation is valid since the zero action is present. All line
+intersections are found by integer division. In the integrals split
+at two and enclose the root of $(1-k)H=k$ by 36 bisections.
+The primitive above two is $-4/(3p)-p+p^2/6$. All constant terms
+and extra payment estimates are rounded down before use.
+
+Use lower weights for the time cells, given by
+$(\lfloor10^{12}s(l)\rfloor-\lfloor10^{12}s(h)\rfloor-1)/(1.86\cdot10^{12})$
+for the survival probability $s$. The projection alone gives a
+credit of $1301515$ units after comparison with the coarser comparison
+on each panel. Including the joint compensation gives $2549164$
+units and improves all 144 panels. The resulting dense ceiling is
+$539926589-2549164=537377425$ units. Replacing the previous deduction of $924908$ units therefore gains
+$1624256$ units. 
+
+A separate evaluation uses a $10^{-16}$ cost mesh and $10^{-22}$
+probability mesh, exact rational intersections of the competing
+lines, and an alternating series for the action costs. All 144
+row estimates exceed the retained deductions by 2 to 116 units
+before time weighting. The cumulative deductions through reciprocal
+times $32,64,128$ agree after rounding to $1\,991\,888$, $2\,449\,387$
+and $2\,549\,164$ units.
+
+\section{Numerical proof of the bounds}\label{inputs}
+Every price in this section is in units of expected rank. For the
+integer totals put $D=10^{12}$. The proof consists of a preliminary
+lower comparison, the evaluation of the two integrals in \eqref{payment},
+and an independent upper calculation along the path of one feasible
+rule. We give the order of the comparisons because a bound for a
+continuation value can otherwise depend on the very estimate that it
+is used to prove.
+
+\subsection{A starting bound without a prescribed value of the optimum}\label{baseline}
+For the initial comparison let $R(c)$
+be a ceiling on the charge obtained with trial fresh price $c$.  Since
+that price occurs once and the acceptance mass is one,
+\[
+ V+(c-V)_+\ge 7/3-R(c).
+\]
+A right side above $c$ therefore proves that same lower bound on $V$.
+At $c=2.29$ the recalculated floor is $2.295628216492$, sufficient
+for the six original singleton tests requiring $2.29562$.  With those
+tests available the same argument at $c=2.298$ gives
+$2.298285169549$.  The deficit is charged once even when
+there are several alternatives. A maximum of floors, each with
+the same additive deficit, carries only that deficit. In a convex
+combination the coefficients sum to one. In particular the first complete stage
+gives $V>2.300231877499$, sufficient for all uses of $2.300094$ at that stage.  The stage immediately before the all-rank
+calculation gives $V>2.303160271302$, sufficient for $2.303160$.
+
+In particular Theorem~\ref{slope} is invoked only after the preliminary
+lower estimate has been obtained. The derivation in that theorem
+does not use a price obtained from the forward policy.
+
+For a check on the singleton estimates we recompute the six tail
+contributions on $[8,128]$. The calculation of $1\,416$ rows uses
+the difference of the survival probabilities at the two ends of
+each constant-width cell divided by the width. Lower survival
+differences multiply savings and upper ones multiply charges.
+For $z=1.60+.06i$, $0\le i\le5$, this gives lower bounds on $j(z)$
+in units of $10^{-6}$, namely
+\[
+ 2706680,\quad2686337,\quad2666909,\quad2648507,\quad
+ 2631201,\quad2614927 .
+\]
+For a further test put $p=1.6795$.
+The acceptance ceiling and remainder at $p$ are $12768771716$
+and $182041268$ in units of $10^{-12}$.  The two rejection ceilings
+$80074962968$ and $79981223803$ are alternatives.  Subtracting each
+in turn together with the common charges from $(10-p)/3$ gives
+$2.680474224048$ and $2.680567963213$.  The first suffices for
+the two-mark table and the second enters the first comparisons.
+To extend the price to nearby heights, the calculation bounding $q$ from above uses the weaker premise
+$j(p)\ge2.679968926375$.  Its recomputed numerator is
+\[
+ 484389886080346-41541419099419-47804126541403
+   =395044340439524
+\]
+in units of $10^{-15}$.  Thus $.395044340440$ is a valid upward
+rounding on $[p,p_*]$.
+
+In particular, for no predecessor and $1.675\le x\le1.690$ we may
+use the floor $2.680567963213-.395044340440\,(x-1.6795)_+$.
+Here monotonicity covers the part to the left of $1.6795$.
+
+\subsection{The first lower comparison for the empty history}
+For a cell $[l,h]$ of constant width $B$, its weight in \eqref{payment}
+is $(s(l)-s(h))/B$. If $m(v)=\lfloor D s(v)\rfloor$, lower and upper
+weights are $(m(l)-m(h)\mp1)/(DB)$, with zero available as a lower
+bound. Rational power comparisons give the floors. Competing
+subdivisions are compared as complete covers. In a separate summation
+each interval becomes a directed edge from $l$ to $h$ of cost equal
+to its upper charge. A shortest path across the whole band selects
+a permissible partition.
+
+In the first band the selected cover consists of 240 eighth intervals, 896 refined intervals and 66 whole panels.
+
+For the finite rejection calculation on $1\le v<16$, let a proposed
+continuation $i$ have fresh price $R_i$ and selected-height tail $G_i$.
+At a fixed history its margin is
+\[
+ M_i(x,H)=R_i+G_i(x)+\sum_{p\in H}G_i(p)-S .
+\]
+For any report $\mathcal R$ measurable from that history, taking the
+minimum of conditional upper costs over $i$ gives an upper cost for
+an admissible continuation. In particular
+$\E[(J_x-S)_+\mid\mathcal R]\le
+ \min_i\E[(M_i(x,H))_+\mid\mathcal R]$.
+The signed term in \eqref{payment} is subtracted once. A further
+improvement is available at the first proposed selection in a
+continuation. If this selection is declined and the reference is
+followed, the saving is the positive part of the difference between the stop price
+and the reference price including that offer. Only the first
+proposal is counted. The calculation bounds this saving after
+clipping to the available positive margin, since only that portion
+reduces the positive part. There are $1\,232$ panels and $512$
+first-proposal tests. The table separates acceptance and rejection charges before these deductions.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Reciprocal time & Acceptance ceiling & Rejection ceiling\\\midrule
+$[1,2)$ & $3\,144\,991\,783$ & $11\,175\,781\,685$\\
+$[2,4)$ & $2\,113\,956\,789$ & $7\,490\,726\,485$\\
+$[4,8)$ & $589\,901\,428$ & $3\,637\,187\,811$\\
+$[8,16)$ & $132\,121\,875$ & $1\,260\,560\,858$\\
+$[16,128)$ & $42\,586\,602$ & $539\,926\,589$\\
+\midrule
+Total before deductions & $6\,023\,558\,477$ & $24\,104\,183\,428$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $[16,128)$ the three dyadic acceptance charges are
+$35\,626\,396$, $6\,323\,414$ and $636\,792$.
+The first four rejection charges total $23\,564\,256\,839$. In the finite range the first-proposal saving is
+$1\,174\,546+369\,716=1\,544\,262$ units. The dense saving is
+$2\,549\,164$ units. All entries are in units of $D^{-1}$.
+The two tails together cost at most $12\,206\,284\,324\,979\cdot10^{-18}$
+by Appendix~\ref{tail}.
+
+\paragraph{First lower estimate.}
+Substituting the complete charges into \eqref{payment} yields
+\begin{align*}
+ V&\ge\frac73-
+ \frac{6\,023\,558\,477+23\,564\,256\,839-1\,544\,262+537\,377\,425}{D}
+ -\frac{12\,206\,284\,324\,979}{10^{18}}\\
+ &=\frac{6909592435710025063}{3000000000000000000}
+ >2.303197478570 .
+\end{align*}
+The last strict comparison has margin greater than $8.35\cdot10^{-15}$.
+It is made by integer cross multiplication.
+
+
+
+\subsection{Using two successive decisions when the past is dense}
+The preceding estimate can be improved on $16\le v<128$ by coupling
+the current offer with the next offer in a bounded region. Write
+$A=P(H+\delta_x)-S$. The next offer $y$ below $2.42$ in scaled
+coordinates, at relative reciprocal time $u\ge1$, has joint density
+$u^{-3.42}\dd u\dd y$. Write $D'$ for the reference margin there,
+including the first offer and intervening points, and put
+$\epsilon=\operatorname{sgn}(y-2)$. Reconsidering just that decision
+and reverting to the reference rule on continuation saves
+$G=\E[(\epsilon D')_+\mid H,x]$. Thus the reduction in the current
+positive part is at least $\min(A_+,G)$.
+
+For $2\le y<2.42$ allow $0\le k\le5$, increased to eight on
+$1.7<u<2$. For $1.62\le y<2$ allow $0\le k\le3$. Elsewhere set $k=0$.
+Then the conditional mean of
+\[
+              u^{-1}\big[\min(kA,\epsilon uD')\big]_+
+\]
+is at most $G$. It is also at most $A_+$, since the mean of $k/u$
+is bounded by
+$(5\cdot.42+3\cdot.38)/3.42+3\cdot.42\cdot.30/1.7^4<1$.
+For conditional mean lower bounds $a_1,a_2$ on the two arguments of
+the minimum and an upper bound $L$ on the variance of their difference,
+conditional Jensen and Cauchy--Schwarz give the lower estimate
+\[
+  \frac{[a_1+a_2-\sqrt{(a_1-a_2)^2+L}]_+}{2u}.
+\]
+Indeed one may subtract constants to reduce both means to their
+lower bounds before applying the formula for a minimum. It is
+essential that the two prices use the same past. For example,
+when both $z$ and $z/u$ exceed two we have $uK(z/u)=u^3K(z)$.
+Matching the coefficients of these upper points reduces the variance
+of the difference.
+
+The gross ceiling from the characteristic function calculation is
+$536400232$ units. The $288$ conditional estimates give a deduction
+of $17389988$ units, so the new charge is $519010244$ units. This
+replaces the \emph{whole} dense term in the preceding calculation.
+It gives $V>2.303215845751$.
+
+\subsection{Alternating the two lower estimates}\label{alternating}
+In what follows $p=1.6795$ and $P=1.6886$. We retain $P(H)$ for
+the reference price when the argument is a history.
+The calculation at $p$ uses \eqref{payment} with initial list
+$\delta_p$. The reference cost is $(10-p)/3=2.7735$. The comparison
+width is $p/v$ up to $v=5/4$ and is then
+$1.56,1.63,1.70,1.78,1.85,1.90,1.87$ on consecutive intervals
+starting at $5/4,11/8,7/4,2,3,4,128$. The deterministic predecessor
+$p/v$ remains in the history.
+
+The policy construction of Section~\ref{policy} is run separately
+with one old point at $P$, for 30 stages. The old point contributes
+its exact indicator to the rank at acceptance and its tail probability
+to every continuation. Pricing the policy gives
+\begin{equation}\label{j-upper}
+                  j(P)\le U=\frac{1549231200538196943}{2^{59}}.
+\end{equation}
+The fitted coefficients only determine admissible choices. Neither
+the rank lower estimate nor a bound on the optimal survival law enters
+\eqref{j-upper}.
+
+Here are the intermediate inequalities necessary for using the
+sensitivity estimates. With the initial acceptance charge at $p$
+and the signed rejection charge recomputed on the same histories,
+\[
+ j(p)\ge 2.7735-(12768771716+79439451483+182041268)/D
+       \ge2.680939206369.
+\]
+The larger trial rejection ceiling $79609980647$ may also be used
+to obtain the last floor. The lower estimate for $V$ just obtained
+exceeds both $2.303201004927$ and $2.303214833832$, the two inputs
+for the successive slope calculations. Starting from
+Theorem~\ref{slope}, add the insertion estimates in
+\eqref{multi-insert} to the lower estimate of the diagonal price
+in \eqref{diag}. Conditional on a void, the further upper marks
+contribute a sum of exponential charges. In the variable $z=xt$,
+$v=x-z$, the sizes of these charges form a Poisson measure of intensity
+$(z/v)\dd y/y$ on $(0,1)$ after factoring out $e^{-v}$.
+Rounding each size to neighbouring grid points with its mean preserved
+increases the expectation of the positive part of the deficit.
+The calculation uses the mesh $1/192$ after the first comparison.
+Integration backwards from the six one-mark prices, with the
+survival bounds of the supplement, gives
+\begin{equation}\label{qs}
+        q(x)\ge .273985695736,\qquad 1\le x\le P .
+\end{equation}
+The calculation tests the entire intervals, using upper integrals of
+the clipping deficit. Sampling a derivative only at the grid points
+would give no such conclusion.
+
+The following substitutions now use only proved lower estimates.
+The acceptance column is an upper bound in units of $D^{-1}$.
+For the first and third rows we use the larger trial rejection
+ceiling just described. In the last row we use $79439451483$.
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Price & Available lower estimate & Acceptance & Lower bound\\ \midrule
+$j(p)$ & $V\ge2.303215$ & $10445797460$ & $2.683262180625$\\
+$V$ & $j(p)\ge2.683262180625$ & $5995252684$ & $2.303244151544$\\
+$j(p)$ & $V\ge2.303244$ & $10329292946$ & $2.683378685139$\\
+$V$ & $j(p)\ge2.683378685139$ & $5929400677$ & $2.303310003551$\\
+$j(p)$ & $V\ge2.303244$ & $9925766403$ & $2.683952740846$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One refinement in the two $V$ rows illustrates the role of transport.
+In the notation of Section~\ref{sec:accept}, keep the first spacing
+$E=E_0$ separately and set
+\[
+ Q=B+E/\lambda,\qquad
+ Y=\sum_{i\ge0}\frac{H^2 E_{i+1}}{(H+i)^2}.
+\]
+The lower bound for the time to descend the upper levels becomes
+\[
+ D_1(E,Y)=\int_0^1\frac{\dd z}{W+Qz}
+        +\frac{6\lambda}{\lambda Q+2\lambda(W+Q)/H+Y}.
+\]
+The integral is the first step. Apply the weighted Cauchy--Schwarz
+bound to the remaining levels, now with starting speed $W+Q$ and
+initial slope $Q$. Here the use of $E$ separately is important. The original
+spacings form a product measure, so $E,Y$ are independent. On a
+rectangle of their values, $D_1$ is convex and decreasing.
+To bound $(r-D_1)_+$ from above in conditional mean, use
+$r-D_1+(D_1-r)_+$. Apply Jensen to the first difference and
+bilinear interpolation at the four corners to the last term.
+Dropping this last term on a rectangle meeting $D_1=r$ would give
+the wrong direction. This refinement retains more of the history
+without changing the stopping rule.
+
+In the first two time bands this calculation uses $7040$ panels.
+At records we retain up to two successive upper observations. With
+one or more predecessors we use the two independent coordinates
+above. The following upper charges, in units of $10^{-12}$, show
+what these successive comparisons contribute.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Histories refined & $1\le v<2$ & $2\le v<4$\\\midrule
+Before refinement & $3116685990$ & $2113956789$\\
+Records & $3115738589$ & $2113956789$\\
+Also one predecessor & $3080283318$ & $2109040990$\\
+All tested counts & $3071264790$ & $2093525982$\\\bottomrule
+\end{tabular}
+\end{center}
+The reduction of $65852007$ units raises the lower bound on $V$
+by $0.000065852007$ with the other charges fixed. It measures
+the gain from retaining the indicated spacing information and
+using the associated conditional comparisons. Keeping the other three bands gives
+$5929400677$. Thus \eqref{payment} yields
+\begin{align*}
+ V&\ge\frac73-
+ \frac{5929400677+23562712577+519010244}{D}
+ -\frac{12206284324979}{10^{18}}\\
+ &=\frac{6909930010653025063}{3000000000000000000}
+ >2.303310003551 .
+\end{align*}
+
+\subsection{Locating the crossing}\label{crossing}
+Write $L_0=2.683952740846$. A separate integration of the acceptance
+loss at $p$ on $16\le v<128$ uses only $V\ge2.30$ there. Rounding the combined acceptance integral once, recomputing the
+weights of the signed rejection integral and estimating the omitted
+regions separately gives
+\[
+ j(p)\ge L=2.7735-\frac{9913269768+79439450972+180949194}{D}
+          =2.683966330066 .
+\]
+For $p\le a<d\le P$ let $W(a,d)$ bound
+$\int_a^d(1+q(x))\dd x$ from above. The integral is exactly the
+decrease of $j(x)-1-x$. Thus a lower test at $\ell$ and an upper
+test at $u$ are
+\begin{align*}
+ j(\ell)-1-\ell&\ge L-1-p-W(p,\ell),\\
+ j(u)-1-u&\le U-1-P+W(u,P).
+\end{align*}
+For comparison, $q\le1$ would already suffice to enclose the root
+between $(L-1+p)/2$ and $(U-1+P)/2$.
+
+For the sharper tests use \eqref{diag}. Start with the mean time
+to the first lower offer, stopped at one. Subtract both the lost
+time due to earlier upper selections and the diagonal deficit.
+The first deduction uses a lower bound on the probability of
+having already stopped on the lower void. The second uses feasible
+continuations to bound the diagonal price above. The vanishing
+proved in Proposition~\ref{diagonal} justifies adding the deductions.
+There are $1000$ survival intervals and $6144$ intervals for the
+diagonal term. The fourth derivative error is applied to the smooth
+inputs with each schedule fixed, before maximising over schedules.
+The numerical supplement gives the derivative bounds and the
+polynomial integrations over the displacement.
+
+The two tests, rounded outwards, give
+\begin{align*}
+ j(1.682743466135)-1-1.682743466135
+       &\ge 730032996148\cdot10^{-24},\\
+ j(1.687790904771)-1-1.687790904771
+       &\le -1240563305702\cdot10^{-24}.
+\end{align*}
+This proves the assertion about $b$. For the rank calculation we
+can retain the weaker floor
+\[
+          j(P)\ge L_0+(P-p)-W(p,P)>2.680526785174 .
+\]
+The term $P-p$ restores the linear part of the residual.
+As a check on the precision, at $c=1.6844371759135$ we obtain
+\[
+       -.002331499740642 < j(c)-1-c < .004613809783046 .
+\]
+The sign at this interior height remains open. The many decimal
+places in the endpoints record the directed arithmetic.
+
+\subsection{Pricing the feasible rule}\label{policy}
+Put $R=1.14$. Stage $j$ begins at remaining time $1/v$, where $v=R^j$.
+Write physical height as $vy$ and elapsed time in the stage as $s/v$.
+Then $0\le s\le\tau=1-1/R$, the area element is $\dd s\,\dd y$ and the
+current height is $qy$ with $q=1-s$. Partition the heights into a low
+interval $[0,L)$, active bins $[a_i,b_i)$ of widths $w_i$, high bands
+ending at $W$, and the unbounded interval above $W$. The basic rule
+takes every low offer and passes over every offer above the active
+bins. It can use counts and relative positions inside the active bins.
+
+Divide the stage into blocks of length $d$. Offers below $W$ will be
+called visible. Let $M\sim\mathrm{Pois}(Wd)$ and $T_k=\Pr(M\ge k)$.
+After $k$ visible rejections within a block, a state of mass $P$
+contributes the following masses to the next step,
+\[
+ P\frac{\Pr(M=k)}{T_k}\quad\text{at block completion},\qquad
+ P\frac{T_{k+1}}{WT_k}\,\dd y\quad\text{for the next offer at }y.
+\]
+For a block beginning at $s_0$, the mean remaining fraction at that
+offer is
+\[
+ \bar q=1-s_0-\frac{(k+1)T_{k+2}}{WT_{k+1}} .
+\]
+Conditional on $M=m\ge k+1$, the mean elapsed time within the block is
+$d(k+1)/(m+1)$. Summing gives the formula. It applies separately to
+each surviving state because the basic decisions use the block and
+arrival index, without consulting the precise times within the block.
+For reproducibility, take stages $j=0,\ldots,28$ and
+$8-\ind_{\{v>2\}}-\ind_{\{v>3\}}$ blocks per stage. Set $u_i=1.45R^i$.
+The low boundary is $u_\ell$ with
+$\ell=\ind_{\{v\ge4.1\}}+\ind_{\{v\ge22\}}$. The active bins are
+$[u_i,u_{i+1})$ for $\ell\le i<5-b$, where
+\[
+ b=\ind_{\{v\ge6,\ u_5>2R^2\}}+\ind_{\{v\ge15,\ u_5>2R^3\}}.
+\]
+Delete the entries $e\le j-b$ from $(3,6,10,15,20,24,26,28,30)$.
+After $m$ deletions use the next $3,3,2,1$ entries for
+$m=0,1,2,\ge3$, respectively, as high-band right endpoints
+$u_{5+e-j}$. The last is $W$.
+
+The decision table chooses acceptances according to the active counts,
+within-bin ranks and a fitted continuation score. In an empty bin
+the allowed fractions are multiples of $1/16$. At a stage change
+divide the heights by $R$. The count in a portion of a high band is
+binomial conditional on the band count. Newly exposed regions have
+Poisson counts independent of the earlier visible configuration.
+The program terminates the finite-state calculation after seven
+visible rejections in a block, at the stage limit, on overflow or
+at its small-mass cutoff. An exit means switching to a rule that
+selects almost surely.
+
+The ordinary exits include accepting at scaled height less than
+$C$, for $C\in\{9/5,2,9/4\}$. Conditional on selection, the
+remaining fraction has density $Cr^{C-1}$ and the scaled height
+is independently uniform on $[0,C]$. As for the reference rule, the
+fresh rank price and the tail are
+\[
+ R^{\rm exit}_C=1+C/2+1/(C^2-1),\qquad
+ K_C(p)=
+ \begin{cases}
+ 1-p/(C+1),&p\le C,\\
+ (C/p)^C/(C+1),&p>C .
+ \end{cases}
+\]
+For example the past contribution to $R^{\rm exit}_C$ is the integral of
+$\int_r^1(x/r-C/u)_+\,\dd u$ against this joint density. Thus
+a proposed exit can be priced by $R^{\rm exit}_C+\sum_{p\in H}K_C(p)$.
+The tails are convex, so upper chords suffice in bins in which
+only a first moment is kept. The exact action tables, count caps,
+coefficients and exit tests are part of the numerical specification
+in the companion archive. The fitted scores select the actions.
+Only the directed prices of those actions enter the proof.
+
+A change made at a proposed acceptance or exit terminates the
+forward propagation on that branch. It does not change the active
+paths. A price difference can be used when an old numerical
+contribution on the same event is replaced by a new upper contribution.
+A difference between two unrelated upper bounds would not suffice.
+The forward calculation changes accepted decisions and exits first,
+then uses \eqref{regret} on actual rejections. Thus a failed earlier
+test need not preserve a conditional distribution for another test.
+No intervention rule is simulated at these rejections.
+
+The forward calculation has $306\,469\,935$ row visits. The
+numerator of its price ceiling starts at $1\,330\,461\,842\,986\,425\,670$
+on denominator $2^{59}$. The successive decreases, in the order
+of the matched price comparisons, are
+\[
+\begin{array}{rrrr}
+16\,577\,657\,837\,063 & 2\,298\,042\,418\,342 &
+2\,219\,310\,062\,190 & 2\,347\,665\,192\,778\\
+11\,961\,766\,834\,851 & 136\,166\,999\,684 &
+3\,900\,822\,305\,932 & 446\,100\,605\,584 .
+\end{array}
+\]
+This gives $N_\pi=1\,330\,421\,955\,454\,169\,246$. The policy
+guide determines feasible actions. The prices are evaluated by the
+directed propagation, independently of how well the guide approximates
+the unknown optimum.
+
+\subsection{Conditional integration of the rejection losses}
+For a report $\mathcal R$ and a lower bound
+$g\le\E[J_x-S\mid\mathcal R]$, the corresponding mean loss is
+at least $g_+$ by Jensen's inequality. We use the disjoint rejections
+in the first five policy stages and the conditional laws of
+Section~\ref{sec:below}. Outside the visible strip the Poisson
+contribution is included in the continuation estimate.
+For an additional check on the loss integral, use a fractional
+position $U$ uniform in the offer bin. Its true position after an
+earlier cutoff $c$ is $O=c+(1-c)U$. With $0\le f<c$ the eligible
+singleton offer $y$ satisfies $f+(1-f)U<y<O$. The unnormalised
+density, as a function of $y$, is
+\[
+ h_1(y)=\begin{cases}
+ 0,&y\le f,\\ (y-f)/(1-f),&f<y\le c,\\
+ (1-y)(c-f)/((1-f)(1-c)),&c<y\le1 .
+ \end{cases}
+\]
+For a pair use the joint order density two on $U_1<U_2$ and impose
+$U_1<y<O_1\le U_2$, where $O_1=c+(1-c)U_1$. Integrating in $U_2$ then $U_1$ gives
+\[
+ h_2(y)=(1-c)\big[(1-((y-c)/(1-c))_+)^2-(1-y)^2\big].
+\]
+The integrals are $(c-f)/2$ and $2c(1-c)/3$, respectively.
+All corners lie on the mesh of $K_0=4096$ cells. For each of 37
+modes let $w_i$ be the exact cell integral with a common integer
+denominator. If the lower margin is $b+v_i$ with $v_i$ decreasing,
+find the last strictly positive index $j$. Then the required sum is
+$b\sum_{i\le j}w_i+\sum_{i\le j}w_i v_i$. In the second evaluator
+both numerators are accumulated exactly. It shares the per-cell
+margin calculation with the original program. The two implementations
+differ in the cell weights, the search and the accumulation.
+
+The first five stages contain $1\,145\,838$ singleton and $73\,793$
+two-point rows. The additional integration uses $271\,823\,940$
+positive-part evaluations, including conditional high-band tests.
+In one version the factor $(c-f)/(1-f)$ remains in the singleton
+row mass. In another it is included in $h_1$. This is the same
+integral before rounding. Rounding each intermediate product
+down at $10^{-12}$ in the latter arrangement gives only
+$31\,546\,165$ units. This difference of one unit warrants checking
+the order of operations. Keeping the product of the cell average,
+bin width and arrival factor to $10^{-18}$ gives at least
+$31\,546\,167$ units. Both fine calculations cover the original
+$31\,546\,166$ units. Only the original credit is used.
+
+The checks integrate all $151\,552$ offer weights, compare
+$530\,145$ no-point bounds and $309\,582$ order-statistic tails
+to exact probabilities, and bound all $9\,002$ first-arrival
+ordinates by a separate directed sum. For the latter we enclose
+$e^{-1/256000}$ by Taylor degrees three and four, propagate the
+enclosures at scale $10^{24}$ and use scale $10^{16}$ in the
+integrands.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Rejection comparison in policy stages 0 to 4 & Lower saving in units of $D^{-1}$\\
+\midrule
+Without the new insertions & $29\,053\,601$\\
+Successive payments above the old heights & $30\,315\,062$\\
+Including the first lower arrivals & $31\,546\,166$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row replaces the preceding one. The last total is also supported
+by separately rounding the two occupancy classes to $31\,459\,479$
+and $86\,687$ units.
+
+
+\subsection{The upper bound for the limiting value}
+The comparison can now be made with the lower estimates
+for $V,j(p),j(P)$ just proved. Insert $p,P$ into the one-mark
+table. Use Lemma~\ref{interpolation} between consecutive nodes,
+and \eqref{qs} to the left of $p$. For the first five stages use
+the resulting conditional losses in place of the preceding
+$31546166$ units. With $P_0=2^{59}$ the two disjoint
+parts of the new deduction are $N/(P_0\,10^{18})$ and $M/(P_0 D)$,
+where
+\[
+ \begin{aligned}
+ N&=18508900068447598011032727155253,\\
+ M&=11061934912269406634640 .
+ \end{aligned}
+\]
+The first comes from integrating the conditional gains, bin widths
+and arrival probabilities on the surviving rows. The second comes
+from a separate two-mark comparison. For three disjoint later
+stages the individual floors are $489488$, $107422$ and $17019$
+units. Summing their integer products first and rounding only once
+gives $613931$ units. These three stages do not occur among the
+first five.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Apply \eqref{regret} to the priced rule. The bounds on the mass
+of the histories and on the positive rejections are both lower
+bounds. Thus
+\begin{align*}
+ V&\le\frac{1330421955454169246}{P_0}
+ -\frac{613931}{D}-\frac{N}{P_0\,10^{18}}-\frac{M}{P_0 D}\\
+ &=\frac{1330403081585039763739496921304844747}
+ {576460752303423488000000000000000000}
+ <2.307881458138 .
+\end{align*}
+The lower bound for $V$ was obtained in Section~\ref{alternating}
+and both inequalities for $b$ in Section~\ref{crossing}.
+\end{proof}
+
+\subsection{What is verified}
+The numerical supplement details the analytic inequalities, mesh sizes,
+rounding rules and error estimates. The calculations start with the
+trial values in Section~\ref{baseline} and regenerate fourteen
+successive pairs of estimates. Checks at the interfaces include the
+input prices, the forward distributions, the conditional integrals and
+the survival probabilities. In particular, the initial lower bound
+does not rely on an estimate obtained from the final forward calculation.
+The two large policy propagations were regenerated from their original
+source code. Selected comparisons, including the tail, spacing and
+survival estimates and the endpoint arithmetic, were checked by
+separate calculations. A common error in a solver and its specification
+could escape this procedure. The argument is computer-assisted and
+has not been formalised in a proof assistant.
+
+The programs, input tables and execution records accompany this paper
+in the verification package. The project repository is
+\url{https://github.com/colena/robbins-boundary}.
+The short check uses stored tables. The full command regenerates the
+numerical chain. Neither procedure requires an external numerical
+estimate of the optimum.
+
+
+\section{The first threshold in a finite sample}\label{finite}
+Let $t_{m+1}$ be the first optimal threshold for $m+1$ uniform
+observations and put $w_m=m t_{m+1}$. Using the number of observations
+\emph{still to come} is important for a first-order comparison.
+Let $F_m(u)$ be the optimal value for $m$ observations with an old
+score $u$, so that the first indifference relation is
+\[
+                 1+w_m=F_m(w_m/m).
+\]
+For $m\ge1$ there is a unique interior crossing. Indeed $F_m$ is
+nonincreasing and $m$-Lipschitz by coupling, $F_m(0)=V_m+1$ and
+$F_m(1)=V_m<1+m$. The next comparison uses the time slots of
+Gnedin and Carreira \cite[Sec.~5]{GC} with one prescribed observation.
+
+\begin{thm}\label{finite-thm}
+We have $w_m\le b$ and $b-w_m=O(\sqrt{\log m/m})$ as $m\to\infty$.
+Moreover, if $(\tau_b,Y_b)$ is the optimal fresh selection with old
+height $b$, then
+\begin{equation}\label{gap}
+ \liminf_{m\to\infty}m(b-w_m)
+ \ \ge\ \frac{\E[(1-\tau_b)Y_b^2]/2+q(b)b^2/2}{1+q(b)}
+ \ \ge\ \frac{9/8+q(b)b^2/2}{1+q(b)} >1.18754 .
+\end{equation}
+The first expectation may be interpreted in the extended sense.
+\end{thm}
+\begin{proof}
+Divide the Poisson strip into $m$ successive time slots of equal
+length. If $Z_i$ is the minimum in slot $i$, then
+$1-\exp(-Z_i/m)$ are independent uniforms. Given each minimum,
+simulate its time and the remaining process in that slot. One may
+then select the slot minimum whenever the simulated Poisson selector
+stops in that slot. This decision depends only on the current and
+earlier uniforms and independent randomisation, which cannot improve
+the infimum. Replacing a selected point by the minimum in its slot and
+counting only the minimum in every other slot can only decrease
+its rank. The old point contributes at most as much after replacement.
+Consequently
+\begin{equation}\label{slot}
+ F_m(1-e^{-x/m})\le j(x),\qquad
+ F_m(x/m)\le j(x)\quad(0\le x\le m).
+\end{equation}
+This proves $w_m\le b$.
+
+For the reverse comparison take $\delta=\sqrt{8\log m/m}$,
+$B=m(1+3\delta)$ and $T=1-\delta$, for sufficiently large $m$.
+Run the $m$-draw rule for $F_m(x/m)$ on the successive heights
+below $B$ divided by $B$, until selection or time $T$.
+The actual old height on this scale is $x/B\le x/m$, which only helps.
+On survival at $T$ use width two. The number $M$ of points below $B$
+by $T$ has mean $BT$ and $\Pr(M<m)\le m^{-3}$ for large $m$ by the
+Poisson lower-tail bound. On $\{M\ge m\}$ the first $m$ normalised
+heights are independent uniforms, independently of $M$. If $U$ is
+the height chosen by the finite rule on that scale, the expected
+extra rank on this event, including points after $T$, is at most
+\[
+                 \big(\E[(M-m)_+]+\delta B\big)\E U=O(\delta).
+\]
+Indeed, for the fresh rank $R$ of this choice among the $m$ heights,
+$\Pr(mU>s)\le\Pr(R>s/2)+e^{-s/8}$ for $0\le s\le m$ by counting
+heights below $s/m$. Hence $m\E U\le2\E R+8=O(1)$ uniformly in
+$x$, by comparison with any bounded-cost finite strategy.
+Conditional on $M<m$, an earlier selection below $B$ costs at most
+$m+1+\delta B$ in mean. If still active, the conditional mean cost
+of width two is bounded by $7/3+1+m+2/\delta$ after averaging the
+independent past above $B$. This gives $j(x)\le F_m(x/m)+O(\delta)$
+uniformly on compact intervals. At $x=w_m$, the decrease of
+$j(x)-1-x$ is at least that of $-x$, giving the claimed rate.
+The same argument without the old point identifies $V=\lim_m V_m$.
+
+For the lower estimate of the gap retain the extra rank from
+multiple points in later slots, as in \cite[Theorem~5.2]{GC}.
+Put $h_m=-m\log(1-w_m/m)$ and run the optimal Poisson rule for
+$h_m$, with selection $(\tau_m,Y_m)$ and slot $i_m=\lceil m\tau_m\rceil$.
+Given the selection, each strictly later slot contributes in
+expectation at least $Y_m/m-1+e^{-Y_m/m}$ to the difference of ranks.
+This is the mean number of lower points less the probability of
+at least one. Using the slot minimum for the chosen slot can only
+increase the difference. Thus
+\[
+ m\{j(h_m)-1-w_m\}\ge
+ \E\left[(1-i_m/m)m^2\{Y_m/m-1+e^{-Y_m/m}\}\right].
+\]
+As $h_m\to b$, the coupling in Proposition~\ref{derivative} makes
+the selections identical to $(\tau_b,Y_b)$ except on an event of
+probability at most $2|h_m-b|$. The integrand converges in probability
+to $(1-\tau_b)Y_b^2/2$. Fatou's lemma along an almost surely converging
+subsequence gives the corresponding lower limit of expectations.
+Let $s_m$ be the negative secant slope of $j$ between $h_m$ and $b$,
+using $q(b)$ at equality. Then
+\[
+ j(h_m)-1-w_m=(1+s_m)(b-w_m)-s_m(h_m-w_m).
+\]
+Since $s_m\to q(b)$ and $m(h_m-w_m)\to b^2/2$, this proves the
+first inequality in \eqref{gap}.
+
+Finally use the area-preserving change $z=\sqrt{1-t}\,y$,
+$ds=dt/\sqrt{1-t}$. The time horizon becomes two and the loss
+$(1-t)y^2/2$ becomes $z^2/2$. Allow the observer to pay $M_0>0$
+at the horizon. The optimal value with duration $s$ satisfies
+\[
+ v'(s)=-\int_0^{\sqrt{2v(s)}}(v(s)-z^2/2)\dd z
+       =-\frac{2\sqrt2}{3}v(s)^{3/2},\qquad v(0)=M_0 .
+\]
+Only the bounded strip $z\le\sqrt{2M_0}$ matters, so first-arrival
+conditioning suffices. Every compulsory rule costs at least
+$v(2)=(M_0^{-1/2}+2\sqrt2/3)^{-2}$. Let $M_0\to\infty$ to obtain
+$9/8$. Since $b^2/2>9/8$, the last fraction in \eqref{gap} increases
+with $q(b)$. Use Theorem~\ref{main} and \eqref{qs} to conclude.
+\end{proof}
+
+The estimate concerns the scaled first decision. It does not give
+an asymptotic expansion for the optimal expected rank, nor does it
+establish that $m(b-w_m)$ has a finite limit.
+
+\appendix
+\section{Control of the two tails}\label{tail}
+\subsection{Large offers before reciprocal time sixteen}
+Put $\lambda=v-1$.
+Above height four only $1\le v\le16$ needs an allowance. Since $A(x)\le A(4)-(x-4)$, apply $u_+\le e^{9u-1}/9$. For $p=.4,.5,\ldots,3.9$ set $f_p=.1(1-e^{-3\min(p,2)})$. The Poisson exponential formula gives
+\[
+ \log\E e^{9A(4)}
+ \le -9\frac{31}{12}+\sum_p f_p(1.86/p-1)_+
+ +\lambda\left(4\sum_{j\ge1}\frac{(.75)^j}{j!(2j-1)}-\sum_p f_p\right).
+\]
+Here the finite sum is below $1.337$ and the parenthesis below $-.039$ by summing through 32 and bounding the remainder by twice the next numerator term. Integration in $x$ supplies another factor $1/9$ and $\int_1^{16}s(v)\,\dd v/v\le1/1.74$. This costs less than $10^{-12}$.
+
+For the negative part of the exponent use the intervals
+$[p,p+.1)$ below four, the lower intensity
+$\lambda-(1.86/p-1)_+$, and $1-K(y)\ge\min(p,2)/3$ there.
+Above four, termwise integration of $e^{12/y^2}-1$ gives the positive
+series. This explains the two bounds used in the exponential estimate.
+
+\subsection{The final time intervals}
+Here $b$ denotes the comparison width $B(v)$ on the current step.
+On successive dyadic intervals starting at $a=128\cdot2^i$ take
+the constant width $b$ and the auxiliary parameters $\theta,p$ below.
+The final column of parameters applies from $32768$ to infinity.
+\[
+\begin{array}{c|rrrrrrrrr}
+ i&0&1&2&3&4&5&6&7&8\\ \hline
+ 1000b&1888&1919&1941&1957&1968&1977&1983&1988&1992\\
+ 1000\theta&138&100&72&52&38&27&20&14&10\\
+ 100p&88&91&93&95&96&97&98&98&99
+\end{array}
+\]
+In particular $B(v)$ is nondecreasing, $\rho_v(y)=\lambda=v-1$
+for $y\ge b$ and
+$0\le\lambda-\rho_v(y)\le(b/y-1)_+$.
+
+\paragraph{Rejections.}
+Apply the proof of Proposition~\ref{energy} with lower limit $b$ and
+omit the two subtractions. The resulting bound on this part of the
+integral at $v$ is $\E Z(2)^2/(2v)$.
+Since $1.86\le B(w)\le b$ for $2\le w\le v$, this yields the bound
+$5/27-\delta/v$, where
+\[
+ \delta=\frac5{27}+\frac{1.86^3(1-4/a^2)}{108}
+                 -\frac{(b^2-1)^2}{72},\qquad
+ H(r)=\frac5{27b}-\frac{\delta}{r(1+b)}.
+\]
+The strip contribution is at most
+$s(a)\{H(a)-2^{-b}H(2a)\}$, omitting the subtraction on the final strip.
+
+\paragraph{Acceptances.}
+For $x<b$ let $T_x$ be the sum of the actual old points below $x$.
+Discard the old points in $[x,b)$ and move the rejected offer to $b$.
+The optimal contribution of all old points alone is a lower bound
+on their cost, to which we may add $V$ for the fresh rank.
+For a finite list of heights $y_1\le y_2\le\cdots$, the minimal
+expected number below the chosen point descends from the list size
+with speed $\sum_i y_i\min(1,(w-i+1)_+)$ at level $w$.
+This follows by conditioning on the first offer below the largest
+height. For an infinite list we use increasing truncations as lower bounds.
+Subtract the number of points below $x$ from the level.
+The target $1+x-V$ is below one.
+Above one the time needed to descend to one is at least
+\[
+ \int_0^\infty\frac{dz}
+ {T_x+b+bz+\lambda^{-1}\sum_{i\ge0}(z-i)_+E_i}
+ \ge\frac{6\lambda}{Q},\qquad
+ Q=b\lambda+2(T_x+b)/b+\sum_{i\ge0}w_i E_i ,
+\]
+where $E_i$ are independent unit exponentials from the upper spacings
+and $w_i=(1+i/(b\lambda))^{-2}$. The inequality follows by
+Cauchy--Schwarz applied to $\int_0^\infty(z+b\lambda)^{-2}\,dz$.
+The speed below one is at most $T_x+b$. Hence the acceptance
+residual is bounded by $(T_x+b)(Q-6\lambda)_+/(6\lambda)$.
+
+Set $Y=Q-6\lambda$, $g(y)=e^{2\theta y/b}-1$ and
+\begin{align*}
+ F&=(b-6)\theta+\int_0^b g(y)\,dy+
+       b\sum_{n\ge1}\frac{\theta^n}{n(2n-1)},&
+ M&=\int_0^b y e^{2\theta y/b}\,dy,\\
+ C&=\frac{\exp\{\theta(2-1.86^2(1-2/a)/b)\}}{1-\theta},&
+ P&=e^{2p\theta}-1,\qquad \gamma=1/p-1 .
+\end{align*}
+The mass of the tilted measure $(T_x+b)e^{\theta Y}\,d\mathbb P$
+is at most
+\[
+ C(b+\lambda M)
+ \exp\{\lambda F-(\lambda-\gamma)P(b-\max(x,pb))\}.
+\]
+Indeed $\sum_i w_i^n\le1+b\lambda/(2n-1)$.
+In the Poisson exponent we save
+$\int_0^b g(y)(\lambda-\rho_v(y))\,dy\ge2\theta D_1/b$
+and $\int_x^b g(y)\rho_v(y)\,dy$.
+The factor $T_x$ is handled by insertion.
+
+\paragraph{A density estimate under the tilt.}
+For $x\ge pb$ normalise the tilted measure to a probability.
+The law of $Y$ is a mixture of translates of its law under the
+exponential tilt alone, by Poisson insertion for $T_x$.
+Put $q=1/10$, $l=a-1$ and
+\[
+ k=\frac{11}{6}\left(\frac{p^3-q^3}{3}
+                +\theta\frac{p^4-q^4}{2}\right),\qquad
+ A_0=b\{(l-9)k+7l/48\}.
+\]
+For frequency $u$, the negative log modulus of the Poisson
+characteristic function is at least
+\[
+ b(l-9)\int_q^p(1+2\theta z)(1-\cos(2uz))\,dz .
+\]
+For $|u|\le1/2$ the integral is at least $ku^2$, since
+$1-\cos r\ge11r^2/24$ for $|r|\le1$.
+For $1/2\le|u|\le\pi/(2p)$ use monotonicity up to $\pi$ to get
+$k/4$. Beyond this range drop the linear term and use
+$p-q-1/|u|\ge p/3-q\ge k/4$.
+The spacing factors have moduli
+$(1+u^2w_i^2/(1-\theta w_i)^2)^{-1/2}$.
+For $|u|\le1/2$ their product is at most
+$\exp(-7b l u^2/48)$ by $\log(1+r)\ge7r/8$ for $0\le r\le1/4$
+and $\sum w_i^2\ge b\lambda/3$.
+At larger frequencies use the first two factors, with product at
+most $(1+.81u^2)^{-1}$, and bound the remaining product at $1/2$.
+Consequently the full modulus is bounded by
+$e^{-A_0u^2}$ for $|u|\le1/2$ and
+$1.8e^{-A_0/4}/(1+.81u^2)$ outside, since removing two terms
+in the small-frequency exponent at $1/2$ costs a factor at most
+$\exp(7/32)<1.8$.
+Fourier inversion therefore bounds the density by
+\[
+ D=\frac{1}{2\sqrt{3 A_0}}+e^{-A_0/4}.
+\]
+Thus the normalised expectation of $Y_+e^{-\theta Y}$ is at most
+$D/\theta^2$ for $x\ge pb$ and $1/(e\theta)$ elsewhere.
+
+\paragraph{Integration in time.}
+Integrating the two height ranges and then time bounds the acceptance
+residual on this strip by $s(a)L$, with
+\begin{align*}
+ I&=\frac{D}{\theta^2P(1-\gamma/l)}
+   +\frac{lbp}{e\theta}\exp\{-Pb(l-\gamma)(1-p)\},\\
+ L&=\frac{C(b/l+M)I e^{lF}}{6l(1+b-aF)} .
+\end{align*}
+Here $lPb(1-p)\ge1$ makes $\lambda e^{-Pb\lambda(1-p)}$
+decreasing. Use $l/\lambda\le a/v$, $F<0$ and
+$v-a\ge a\log(v/a)$, extending the upper envelope to infinity.
+
+Two directed calculations enclose the resulting sums. One bounds
+the positive series by geometric remainders and uses integer
+bisection for powers. The other reduces exponential arguments
+to absolute value at most $1/8$, uses rational polynomials, and
+squares with directed rounding at scale $10^{36}$. In particular
+$M=b^2\sum_{j\ge0}(2\theta)^j/(j!(j+2))$ has only positive
+terms. Including the allowance for large offers, the second
+calculation gives $12\,206\,284\,324\,978$ units of $10^{-18}$.
+We retain the larger upper estimate of $12\,206\,284\,324\,979$
+units in the proof of Theorem~\ref{main}.
+
+\section*{Acknowledgement and statement of collaboration}
+I thank Alexander Gnedin for the talk that prompted this investigation.
+This paper is the result of a collaboration between the author and
+ChatGPT 6.3 Astra. I proposed applying stochastic transport calculus
+to Robbins' problem and directed the investigation. The collaboration
+included developing and scrutinising the mathematical arguments,
+writing and testing the numerical programs, and preparing the text.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AS} D.~Assaf and E.~Samuel-Cahn,
+\href{https://doi.org/10.2307/1428183}{\emph{The secretary problem: minimizing the expected rank with i.i.d. random variables}},
+Adv. Appl. Probab. \textbf{28} (1996), 828--852.
+
+\bibitem{B} F.~T. Bruss,
+\href{https://doi.org/10.1239/jap/1110381374}{\emph{What is known about Robbins' problem?}},
+J. Appl. Probab. \textbf{42} (2005), 108--120.
+
+\bibitem{BF} F.~T. Bruss and T.~S. Ferguson,
+\href{https://www.math.ucla.edu/~tom/papers/exprank.pdf}{\emph{Minimizing the expected rank with full information}},
+J. Appl. Probab. \textbf{30} (1993), 616--626.
+
+\bibitem{BS} F.~T. Bruss and Y.~C. Swan,
+\href{https://doi.org/10.1239/jap/1238592113}{\emph{A continuous-time approach to Robbins' problem of minimizing the expected rank}},
+J. Appl. Probab. \textbf{46} (2009), 1--18.
+
+\bibitem{CMRS} Y.~S. Chow, S.~Moriguti, H.~Robbins and S.~M. Samuels,
+\href{https://doi.org/10.1007/BF02759948}{\emph{Optimal selection based on relative rank (the secretary problem)}},
+Israel J. Math. \textbf{2} (1964), 81--90.
+
+\bibitem{G} A.~V. Gnedin,
+\href{https://doi.org/10.1239/jap/1197908820}{\emph{Optimal stopping with rank-dependent loss}},
+J. Appl. Probab. \textbf{44} (2007), 996--1011.
+Preprint \href{https://arxiv.org/abs/0705.2976}{arXiv:0705.2976}.
+
+\bibitem{GC} A.~Gnedin and M.~C.~S. Carreira,
+\emph{Robbins' minimum rank problem},
+\href{https://arxiv.org/abs/2612.20230v1}{arXiv:2612.20230v1} (2026).
+
+\bibitem{meeting}
+\href{https://rmi.tsu.ge/eng/SASRPO/SASPRO-2026.htm}{\emph{International Conference on Stochastic Analysis, Statistics of Random Processes and Optimization}},
+Tbilisi and Bakuriani, Georgia, 13--20 December 2026. Conference announcement.
+
+\bibitem{MS} W.~Meng, \emph{Numerical bounds for the limiting value of Robbins' problem: bounded scores and nonasymptotic inference},
+\href{https://hexagonmath.org/2611.01462v2}{Hexagon 2611.01462v2} (2026).
+
+\bibitem{MW} W.~Meng, \emph{Optimal memoryless stopping and the gain from one stored observation in Robbins' problem},
+\href{https://hexagonmath.org/2612.02714v1}{Hexagon 2612.02714v1} (2026).
+
+\bibitem{MD} W.~Meng, \emph{Two deterministic bounds on the limiting expected rank in Robbins' problem},
+\href{https://hexagonmath.org/2612.02716v1}{Hexagon 2612.02716v1} (2026).
+
+\bibitem{MF} W.~Meng, \emph{The second-order finite-sample correction in Robbins' expected-rank problem},
+\href{https://hexagonmath.org/2612.02733v1}{Hexagon 2612.02733v1} (2026).
+
+\bibitem{Z} sinana,
+\emph{Robbins' problem: thresholds, an integral formula and the finite-sample correction},
+version 1.2, 16 December 2026,
+\href{https://zenodo.org/records/25266731}{Zenodo 25266731}.
+
+\end{thebibliography}
+\end{document}
+
