@@ -6,8 +6,8 @@ from zipfile import ZipFile
 
 here = Path(__file__).resolve().parent
 out = here / 'Robbins_Minimum_Rank_Verification.zip'
-expected = '0303d427f656cd1dab25f2787424250aefe33b40cf0d524901e00e14be727c86'
-size = 147627308
+expected = '179ae5a373db5ced92e629af4e8d9f3a2def74393584a865ad462d68bb27ccea'
+size = 147652003
 if out.exists():
     if out.stat().st_size == size and sha256(out.read_bytes()).hexdigest() == expected:
         print('Existing package verified', out.name)
