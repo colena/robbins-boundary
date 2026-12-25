@@ -2906,30 +2906,40 @@ Consequently
 This proves $w_m\le b$.
 
 For the reverse comparison take $\delta=\sqrt{8\log m/m}$,
-$B=m(1+3\delta)$ and $T=1-\delta$, for sufficiently large $m$.
-Run the $m$-draw rule for $F_m(x/m)$ on the successive heights
-below $B$ divided by $B$, until selection or time $T$.
-The actual old height on this scale is $x/B\le x/m$, which only helps.
-On survival at $T$ use width two. The number $M$ of points below $B$
-by $T$ has mean $BT$ and $\Pr(M<m)\le m^{-3}$ for large $m$ by the
-Poisson lower-tail bound. On $\{M\ge m\}$ the first $m$ normalised
-heights are independent uniforms, independently of $M$. If $U$ is
-the height chosen by the finite rule on that scale, the expected
-extra rank on this event, including points after $T$, is at most
+$B=m(1+3\delta)$ and $T=1-\delta$ for large $m$.
+Apply the optimal rule for $F_m(x/B)$ to successive heights below
+$B$ divided by $B$, switching to width two if still active at $T$.
+On this scale the old height is $x/B$. Lowering it from $x/m$ can
+only increase the rank of a given selection. By monotonicity and
+the $m$-Lipschitz bound, for $0\le x\le m$,
 \[
-                 \big(\E[(M-m)_+]+\delta B\big)\E U=O(\delta).
+ 0\le F_m(x/B)-F_m(x/m)
+ \le m(x/m-x/B)=\frac{3\delta x}{1+3\delta}.
 \]
-Indeed, for the fresh rank $R$ of this choice among the $m$ heights,
-$\Pr(mU>s)\le\Pr(R>s/2)+e^{-s/8}$ for $0\le s\le m$ by counting
-heights below $s/m$. Hence $m\E U\le2\E R+8=O(1)$ uniformly in
-$x$, by comparison with any bounded-cost finite strategy.
-Conditional on $M<m$, an earlier selection below $B$ costs at most
-$m+1+\delta B$ in mean. If still active, the conditional mean cost
-of width two is bounded by $7/3+1+m+2/\delta$ after averaging the
-independent past above $B$. This gives $j(x)\le F_m(x/m)+O(\delta)$
-uniformly on compact intervals. At $x=w_m$, the decrease of
-$j(x)-1-x$ is at least that of $-x$, giving the claimed rate.
-The same argument without the old point identifies $V=\lim_m V_m$.
+
+The number $M$ of points below $B$ by $T$ is Poisson with mean
+$\lambda=BT=m(1+2\delta-3\delta^2)$, so
+$\Pr(M<m)\le e^{-(\lambda-m)^2/(2\lambda)}\le m^{-3}$ for large $m$.
+Given $M=k\ge m$, the normalised heights are independent uniforms.
+Let $U$ be the height chosen among the first $m$ and $R$ its rank
+among them. The remaining $k-m$ heights and points after $T$ add
+$(k-m+\delta B)\E U$ in conditional mean. Counting heights below
+$s/m$ gives $\Pr(mU>s)\le\Pr(R>s/2)+e^{-s/8}$ for $0\le s\le m$
+by the binomial lower-tail bound. Thus $m\E U\le2\E R+8=O(1)$,
+since $\E R\le F_m(x/B)\le j(mx/B)\le V+1$ by \eqref{slot}.
+As $\E[(M-m)_+]\le\lambda-m+\sqrt{\lambda}$, the expected extra
+rank on $\{M\ge m\}$ contributes at most
+$(\lambda-m+\sqrt{\lambda}+\delta B)\E U=O(\delta)$.
+
+Given $M<m$, selection before $T$ costs at most $m+1+\delta B$
+in mean. On survival to $T$, width two costs at most $7/3+1+m+2/\delta$
+in mean after averaging the independent past above $B$.
+Thus $\{M<m\}$ contributes $O(m^{-2})$ in expectation.
+Uniformly for $x$ in compact intervals we obtain
+$j(x)\le F_m(x/B)+O(\delta)\le F_m(x/m)+O(\delta)$.
+At $x=w_m\le b$, monotonicity of $j$ gives
+$0\le b-w_m\le j(w_m)-1-w_m=O(\delta)$.
+Without the old point the same argument gives $V=\lim_m V_m$.
 
 For the lower estimate of the gap retain the extra rank from
 multiple points in later slots, as in \cite[Theorem~5.2]{GC}.
@@ -2947,8 +2957,10 @@ increase the difference. Thus
 As $h_m\to b$, the coupling in Proposition~\ref{derivative} makes
 the selections identical to $(\tau_b,Y_b)$ except on an event of
 probability at most $2|h_m-b|$. The integrand converges in probability
-to $(1-\tau_b)Y_b^2/2$. Fatou's lemma along an almost surely converging
-subsequence gives the corresponding lower limit of expectations.
+to $(1-\tau_b)Y_b^2/2$. Choose a subsequence along which the
+expectations tend to their lower limit, then a further subsequence
+along which the integrand converges almost surely. Fatou's lemma
+bounds the lower limit from below by $\E[(1-\tau_b)Y_b^2]/2$.
 Let $s_m$ be the negative secant slope of $j$ between $h_m$ and $b$,
 using $q(b)$ at equality. Then
 \[
