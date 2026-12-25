@@ -1,1 +1,3 @@
 package/part-* binary
+*.zip binary
+*.pdf binary

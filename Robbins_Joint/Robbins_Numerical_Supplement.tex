@@ -33,7 +33,7 @@
 \author{Elena Boguslavskaya}
 \address{Department of Mathematics, Brunel University of London, Uxbridge UB8 3PH, UK}
 \email{elena.boguslavskaya@brunel.ac.uk}
-\date{24 December 2026}
+\date{25 December 2026}
 
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\A}{\mathcal A}
@@ -53,6 +53,8 @@ Poisson threshold and the limiting expected rank. We include two
 checks that use less information than the final calculation, a
 direct bound for the acceptance integral with one old observation
 and the transfer of a feasible policy to a nearby old height.
+The last threshold comparison uses conditional switching and a
+finite adaptive continuation priced by Poisson count moments.
 \end{abstract}
 \maketitle
 \section{Question and result}
@@ -70,7 +72,7 @@ $j(b)=1+b$ determines a unique initial cutoff $b$.
 \begin{thm}\label{main}
 The initial cutoff and the optimal expected rank satisfy
 \begin{align*}
- 1.682743466135 &< b < 1.687790904771,\\
+ 1.682934045841 &< b < 1.687790904771,\\
  2.303310003551 &< V < 2.307881458138.
 \end{align*}
 \end{thm}
@@ -82,16 +84,20 @@ price estimates. Section 5 treats the final correction for dense
 histories with no initial mark. Sections 6 and 7 calculate the two
 one-mark prices. Section 8 prices the feasible rule for the empty
 history and the gains on its rejections. Section~\ref{settle} assembles
-the estimates in their order of logical dependence. Section~\ref{sec:empty-rectangles} gives the detailed calculation for the final $7040$ panels of the acceptance integral. For the lower
+the starting estimates in their order of logical dependence.
+Section~\ref{sec:empty-rectangles} gives the detailed calculation
+for the final $7040$ panels of the empty-history acceptance
+integral. Section~\ref{sec:update} refines the lower threshold test
+after both rank bounds have been obtained. For the lower
 test use $p=1.6795$, and for the upper test $P=1.6886$. With a measure
 as argument $P(A)$ denotes the reference cost.
 
 The notation is local to each calculation. The same letter can
 denote a mesh size in one calculation and a height in another.
 All costs are in units of expected rank unless an integer scale
-is specified. The two different lower estimates of the singleton
-price at $p$ are retained to keep the last changes to $b$ and $V$
-logically independent.
+is specified. We retain the earlier singleton floors at $p$ to specify
+exactly which estimate is available at each step. The upper
+comparison for $V$ uses the earlier floor at $P$.
 \paragraph{Scope of verification.}
 All numerical bounds in this supplement concern the specified Poisson process.
 All input price bounds are derived within the calculation. We use
@@ -3242,7 +3248,7 @@ singleton, velocity or two-mark price table for this implication.
 The other starting prices and reserves for the empty-history
 calculation still need their own derivations.
 
-The two final lower calculations are independent once the first
+The two lower calculations in this section are independent once the first
 three lines have been proved. In the first new calculation for $V$
 the acceptance ceiling through $v=2$ falls from $3144991783$ to
 $3116685990$. In the last one the first two bands fall to
@@ -3327,7 +3333,7 @@ and using the sharper omitted-region integral yields
  j(p)\ge2.7735-\frac{9913269768+79439450972+180949194}{T}
        =2.683966330066 .
 \]
-The lower test at $1.682743466135$ now has positive margin exceeding
+This intermediate test at $1.682743466135$ has positive margin exceeding
 $7.30\cdot10^{-13}$. Separately the joint late payment on the
 upper rank side replaces the three old payments as a group. Neither
 change uses the other. Using the improved singleton floor for the
@@ -3562,19 +3568,167 @@ rejection and tail terms gives
       > 2.303310003551 .
 \end{align*}
 
+\section{Conditional switching and adaptive continuation}\label{sec:update}
+We now sharpen the lower test for $b$ without changing either
+rank bound. We start with the reweighted comparison at the end of
+Section~\ref{settle}. We keep its survival law, its displacement
+tables and its upper comparison at $P$. In this section the integer
+unit is $10^{-12}$. The two verification notes on conditional
+switching and adaptive continuation, distributed with their
+programs, give the detailed convolution and rounding estimates.
+Here we specify which calculations enter the proof and in what
+order.
+
+\subsection{Which quantity is minimised?}
+On the finite region $1\le v<32$, $B(v)\le x<4$, put $a=p/v$
+and let $\xi_v$ be the random predecessors on survival. A fresh
+rule $i$ of expected rank $R_i$ and selected-height tail $G_i$
+has rejection price minus stopping price
+\[
+ M_i=R_i+G_i(a)+G_i(x)-2-x+
+ \sum_{y\in\xi_v}\big(G_i(y)-\ind_{\{y<x\}}\big)
+\]
+for $x>a$, using the right limit at $a$. Use index $0$ for width
+two and $M_*$ for the optimal margin. For any finite partition
+$\mathcal E$ observable at rejection,
+\[
+ \E (M_*)_+\le\sum_{E\in\mathcal E}
+           \min_i \E[\ind_E(M_i)_+] .
+\]
+Indeed, on every report we can implement any of the indicated
+rules. We subtract $\ind_{\{x<2\}}\E M_0$ once. The inequalities
+apply with the weight $s(v)/v$ and also after integration over a
+cell if the rule for each report is chosen for that cell as a whole.
+
+\paragraph{Seven reports.}
+On $[l,h]\times[x_0,z]$ take the common Poisson cloud of rate
+$l-1$ above $z$, obtained by thinning. The band starting at $z$
+has width $.80$ up to $v=1.5$, $.42$ up to $3$ and $.30$ up to
+$8$. Write $N$ for its count and $K$ for the count in its first
+$21/50$. For $N\wedge3$ equal to $1,2,3$ distinguish $K=0$ from
+$K>0$, and keep one report for $N=0$. To see how the additional
+test acts, let the prefix have mean $\mu$. For any integrable
+charge $Z$ and $0\le\theta\le1$, expansion in the prefix count gives
+\[
+ \E[\theta^K Z]=e^{-(1-\theta)\mu}\E_\theta Z ,
+\]
+where only the prefix intensity is multiplied by $\theta$ and
+$0^0=1$. In the calculation $\theta=0$. The indicator of the
+capped count remains inside $Z$. The two branches are computed
+jointly as described in Section 2 of the conditional switching note.
+Taking the better complete estimate on each panel reduces the
+rejection ceiling from $79439450972$ to $79432971055$. Thus
+\begin{equation}\label{eq:earlyprice}
+ j(p)\ge 2.7735-(9913269768+79432971055+180949194)10^{-12}
+       =2.683972809983 .
+\end{equation}
+
+\subsection{A finite rule after rejection}
+Use three consecutive bands beginning at $z$ in the same thinned
+cloud. Their lengths are $.28,.52,1.20$, each limited to
+$2.30/\max(1,l-1)$ and rounded down at $10^{-12}$.
+Capping the three counts separately at two gives $27$ reports.
+For each report choose the least of nine complete four-corner
+bounds. All choices are admissible at rejection. The width-two
+comparison is available over the whole cell and is used above
+$2.48$.
+
+For each of the nine continuations start with $w_0=z$ and use
+successive edges $w_{i+1}=10^{-12}\lfloor10^{12}(1.10)w_i\rfloor$
+below $16$. Divide time at $1-8^{-j/26}$, $0\le j\le26$,
+rounded to the nearest $10^{-12}$. The moving window retains at
+most nine consecutive bin indicators. Each chosen threshold is
+an edge, fixed for the next time interval. At $7/8$ switch to
+width two. The guide in \texttt{finite.hpp} selects the actions.
+The probability and first-moment recursion in Proposition~7.4
+of the paper prices the actual choices. Its nonnegative terms
+are rounded upwards at scale $2^{55}$, with factors enclosed
+at scale $10^{16}$. If the upper selection masses sum to $1+\eta$,
+each mass is at least its upper estimate less $\eta$. The program
+checks $0\le\eta<10^{-6}$.
+
+The rounded positive and negative jump meshes are $1/120$ and
+$1/125$. The common cloud is removed before varying the intensity
+over a cell. Thus the time interpolation estimate for the remaining
+cloud applies for each fixed realisation of the common part.
+Sections 3 and 4 of the adaptive continuation note give the
+conditional estimate, the tail calculation and the allowances
+for truncation and interpolation. The following entries are upper
+bounds rounded separately for display.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Range of $v$ & Improved / tested & Seven reports with fallback & Retained\\
+\midrule
+$[1,5/4)$   &144 / 160&38792721947&38745069190\\
+$[5/4,3/2)$ &160 / 160&14756480220&14702256147\\
+$[3/2,2)$   &160 / 160&10394354351&10288648615\\
+$[2,4)$     &120 / 320& 9868828534& 9843488086\\
+$[4,8)$     &  0 / 160& 3831443295& 3831443295\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each panel retain the lesser complete upper estimate. Include
+the unchanged intervals $[8,16)$ and $[16,32)$ and round the total
+upwards once, giving $79200048040$. The separately studied
+continuously updated rule supplies no input to this sum.
+
+\subsection{Two spacings, three tails and the final comparison}
+For the acceptance refinement on $5/4\le v<2$ use only
+\eqref{eq:earlyprice} and the already established
+$V\ge2.303310003551$. Retain two successive upper spacings
+when the deterministic old point is the only predecessor below
+the offer. Apply the spacing bounds at fixed rank allocation
+before minimising over the alternatives. All $480$ tested time
+panels improve. Combining with the unchanged panels gives
+$9896529025$ after one upward rounding. For the three omitted
+regions use the exponential bound with parameter five above
+height four, the separate late rejection integrals on
+$[32,128)$ and $[128,\infty)$, and $.001s(128)$ for final
+acceptances. Section 7 of the adaptive continuation note gives
+the two-spacing estimate and the integrated upper bound
+$174721056$ for these three regions.
+
+Consequently
+\[
+ L=2.7735-(9896529025+79200048040+174721056)10^{-12}
+   =2.684228701879\le j(p).
+\]
+With $U=1549231200538196943/2^{59}$ and $W$ the upper displacement
+integral from Section~\ref{settle}, put
+$\ell=1.682934045841$ and $u=1.687790904771$. The rational tests give
+\begin{align*}
+ j(\ell)-1-\ell&\ge L-1-p-W(p,\ell)\ge 1037634572632\cdot10^{-24},\\
+ j(u)-1-u&\le U-1-P+W(u,P)\le-1240563305702\cdot10^{-24}.
+\end{align*}
+This proves the threshold assertion of Theorem~\ref{main}.
+At the interior height $c=1.6844371759135$ the revised test gives
+$-.002069127927642<j(c)-1-c<.004613809783046$.
+It leaves the sign undetermined.
+
 \section{Reproduction}
-For the endpoint arithmetic use \texttt{python3 check\_endpoints.py}.
-This test reads the recorded bounds and checks the final comparisons.
-For the integrals use the longer calculations below.
+Run \texttt{bash verify.sh} from the root of the extracted
+verification package. The first calculation,
+\texttt{python3 check\_endpoints.py}, checks the comparisons
+through Section~\ref{settle}. Its threshold is intermediate.
+The second calculation verifies the switching and adaptive
+tables and matches their inputs to the earlier ones.
+The last lines give the bounds of Theorem~\ref{main} and
+the finite-sample comparison. The two verification notes, their
+source code and the detailed execution records are in the
+\texttt{Revision} directory.
 
 The accompanying archive contains the starting programs,
 the successive calculation packages and the audit programs with
 the execution records. From its top directory,
 \texttt{bash audit12/run.sh all} unpacks the three outer archives,
 regenerates the historical stages, then verifies the accepted rows,
-charges, survival tables and strict rational endpoint tests.
+charges, survival tables and strict rational endpoint tests
+through Section~\ref{settle}. To regenerate the additional calculations
+in Section~\ref{sec:update} run \texttt{bash verify.sh all} at
+the top of a fresh extraction.
 Use a fresh extraction for each run. The option \texttt{check}
-checks the supplied tables, the moment and sensitivity
+of the original audit checks the supplied tables, the moment and sensitivity
 tests and the final arithmetic. That mode omits the costly integrations.
 The proofs in this supplement concern the inequalities used at
 the endpoints. Intermediate trial policies which never contribute

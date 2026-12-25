@@ -1,48 +1,49 @@
 # The first threshold and the limiting value in Robbins’ minimum rank problem
 
-Elena Boguslavskaya · 24 December 2026
+Elena Boguslavskaya · 25 December 2026
 
-[Paper](Robbins_Minimum_Rank.pdf) · [Source](Robbins_Minimum_Rank.tex) · [Numerical supplement](Robbins_Numerical_Supplement.pdf) · [Supplement source](Robbins_Numerical_Supplement.tex)
+[Paper](Robbins_Minimum_Rank.pdf) · [LaTeX](Robbins_Minimum_Rank.tex) · [Numerical supplement](Robbins_Numerical_Supplement.pdf) · [Supplement LaTeX](Robbins_Numerical_Supplement.tex) · [Updated calculations](Robbins_Verification_Addendum.zip)
 
 Theorem 1.1 gives the following computer-assisted estimates for the full-information problem.
 
-    1.682743466135 < b < 1.687790904771
+    1.682934045841 < b < 1.687790904771
     2.303310003551 < V < 2.307881458138
 
-The proof uses no external numerical price bound. The upper bound for V reported by sinana in version 1.2 is smaller. The present calculation improves the reported lower bound and narrows the interval for b. The two calculations have separate numerical dependencies.
+No external numerical price bound enters the proof. Section 1.4 compares these estimates with the literature. The earlier upper bound for V reported by sinana in version 1.2 is smaller. The sign at the interior trial height 1.6844371759135 is still undetermined.
 
-## Where to find the argument
+## What changed
 
-* Sections 1.4 and 1.5 give the historical comparison and the role of stochastic transport calculus.
-* Sections 2 and 3 give the Bellman comparison, insertion in spacing and Poisson intensity coordinates, the sensitivity identity and the interpolation estimates.
-* Sections 4 to 7 control histories containing several rejections.
-* Sections 8.4 and 8.5 give the successive price calculations and the two tests at the boundary. The sign at 1.6844371759135 remains unresolved.
-* Section 9 gives the finite-sample threshold comparison. The index m counts observations remaining after the first decision.
-* Sections 9 and 10 of the supplement give the order of numerical substitution and the last 7040 acceptance panels.
+* Theorem 2.4 gives the derivative of the optimal cost when all old heights move together. Corollary 2.5 recovers the initial threshold and expected rank from the one-mark sensitivity. Finding that sensitivity remains a history-dependent problem.
+* Proposition 7.4 transports survival probabilities and first moments of counts. Section 8.5 uses these quantities to price adaptive continuations. The lower endpoint for b increases by 0.000190579706. The other three endpoints are unchanged.
+* Theorem 9.1 strengthens the lower estimate for the scaled finite-sample gap to 1.18761.
+* Section 11 of the supplement and the two notes in the updated calculations give the new comparisons. The earlier floors in Section 9 of the supplement are retained as intermediate results.
 
-## Reproduce the calculations
+## Check the complete package
 
-Clone this repository or download the whole repository as a ZIP and extract it. Run these commands from the repository root.
+Clone or download the repository. From the repository root run these commands on 64-bit Linux with Bash, GNU coreutils, diffutils, unzip and Python 3.10 or later. Use a fresh directory and keep assertions enabled.
 
     cd Robbins_Joint
+    sha256sum --quiet -c SHA256SUMS
     python3 assemble.py
     unzip -q Robbins_Minimum_Rank_Verification.zip
     cd Robbins_Minimum_Rank_Verification
-    sha256sum --quiet -c SHA256SUMS
-    python3 check_endpoints.py > local.log
-    diff -u short.log local.log
+    bash verify.sh
 
-The assembler joins all 50 parts, verifies the SHA-256 digest and compares the two PDF files and both LaTeX files with the copies in the archive. The archive size is 147,652,003 bytes.
+The assembler joins the 50 binary parts. It verifies the SHA-256 digest and the copies of both papers, the LaTeX sources and the updated calculations. The archive has 149,554,489 bytes.
 
-    179ae5a373db5ced92e629af4e8d9f3a2def74393584a865ad462d68bb27ccea  Robbins_Minimum_Rank_Verification.zip
+    7d8adeef3470d86a39e859008dbecd85e2199f51f43928afc4debf12232bb27a  Robbins_Minimum_Rank_Verification.zip
 
-The short calculation needs Python 3.10 or later. It recomputes the sensitivity tests, rank fractions and cutoff signs using stored bounds and panels. For the fuller check of the supplied numerical tables run the following command in a fresh extraction.
+The short check first confirms the earlier results in short.log. It then checks the conditional switching and adaptive tables and matches the shared inputs to the earlier package. The last lines give the revised bounds. To check only the new calculations with their bundled inputs, download Robbins_Verification_Addendum.zip, extract it and run bash verify.sh from its Revision directory.
+
+## Regeneration
+
+To regenerate the changed numerical calculations and test their links to the earlier data, use the following command from the extracted full package.
+
+    JOBS=6 bash verify.sh all
+
+For the original calculation through Section 10 of the supplement use another clean extraction. The first command below checks stored tables. The second rebuilds the numerical chain and takes several hours. Choose one per extraction.
 
     bash audit12/run.sh check
-
-For a complete regeneration use another fresh extraction and run
-
     bash audit12/run.sh all
 
-See the README inside the assembled archive for dependencies and details. Full regeneration takes several hours. The large propagations were rerun with the original solvers. There are independent checks of selected calculations. The work is a computer-assisted proof and has not been formalised.
-
+The archive README gives dependencies and detailed instructions. The proof also requires the analytical estimates in the manuscript, supplement and notes. Reproducing the computations does not rule out a shared implementation error.

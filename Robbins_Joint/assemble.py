@@ -6,8 +6,8 @@ from zipfile import ZipFile
 
 here = Path(__file__).resolve().parent
 out = here / 'Robbins_Minimum_Rank_Verification.zip'
-expected = '179ae5a373db5ced92e629af4e8d9f3a2def74393584a865ad462d68bb27ccea'
-size = 147652003
+expected = '7d8adeef3470d86a39e859008dbecd85e2199f51f43928afc4debf12232bb27a'
+size = 149554489
 if out.exists():
     if out.stat().st_size == size and sha256(out.read_bytes()).hexdigest() == expected:
         print('Existing package verified', out.name)
@@ -31,6 +31,13 @@ try:
                 name = stem+ext
                 if z.read(out.stem+'/'+name) != (here/name).read_bytes():
                     raise SystemExit('Manuscript and package differ: '+name)
+        with ZipFile(here / 'Robbins_Verification_Addendum.zip') as revision:
+            names = {n for n in z.namelist() if n.startswith(out.stem+'/Revision/')}
+            if names != {out.stem+'/'+n for n in revision.namelist()}:
+                raise SystemExit('The revision inventories differ.')
+            for f in revision.namelist():
+                if revision.read(f) != z.read(out.stem+'/'+f):
+                    raise SystemExit('The revision files differ: '+f)
     temp.rename(out)
     print('Verified',out.name,size,h.hexdigest())
 finally:
