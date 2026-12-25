@@ -438,13 +438,11 @@ price on survival is the optimal continuation at $T$.
 Put $r_T=1-T$ and $M_T=1+P(r_T(A+\xi_T))$. Since $K$ decreases,
 $M_T$ dominates the reference price at any earlier time, including
 one additional insertion. It has finite second moment by
-$\int K^2\le\int K=2$. With the true price charged on survival to
-$T$, first allow decisions only at heights at most $L\ge 2/r_T$.
-Keep the other arrivals in the history. The price is obtained by
-ordinary conditioning at finitely many decisions, with telescoping
-of the difference between the chosen action and the minimum. This
-identity also follows by truncating the number of visible decisions
-and passing to the limit using the Poisson tail.
+$\int K^2\le\int K=2$. Charge the true price on survival to $T$.
+Allow decisions only at heights up to $L\ge 2/r_T$, retaining all
+arrivals in the history. Condition at each visible arrival and
+telescope the excess of the chosen price over the minimum.
+The Poisson tail justifies truncation in the number of decisions.
 
 Restricted continuation prices decrease to the unrestricted ones.
 Indeed an admissible rule that attempts to select above $L$ can switch
@@ -454,10 +452,12 @@ of $M_T$ on that event. Take near minimisers and apply the same argument
 after each fixed insertion. Lemma~\ref{lem:measure} supplies the measurable
 continuations in these comparisons.
 
-In the finite-height identity a rejected offer has zero loss if
-$ry>M_T$. After compensation the integrated rejection loss per unit
-time is bounded by $M_T^2/r_T$. Accepted offers have bounded scaled
-height for the deterministic rule and integrable earlier counts.
+For each proposed $y$, the rejection loss while active depends only
+on the past. Compensate this predictable integrand first. Then bound
+the restricted continuation price by $M_T$ on the background path.
+The loss vanishes for $ry>M_T$ and integrates in $y$ to at most
+$M_T^2/r_T$. The deterministic rule accepts at
+bounded scaled heights with integrable earlier counts.
 Dominated convergence proves the asserted identity. For the selector,
 imitate it until any proposed acceptance above $L$, then switch to
 width two. Before the switch, any permitted acceptance is optimal
@@ -876,9 +876,8 @@ Dividing by $d$ and using \eqref{time-rank} proves
 \end{proof}
 
 \subsection{A compulsory acceptance test from the fresh price}
-In the rest of this section put $p_*=1.6916$. For the first sensitivity estimate we use only
-$V\ge2.30$, obtained at the initial stage in Section~\ref{baseline}.
-The following test avoids using a previously computed singleton price.
+Put $p_*=1.6916$ throughout the rest of this section. The test uses
+only $V\ge2.30$ from Section~\ref{baseline} and requires no singleton price.
 
 \begin{lem}\label{mandatory}
 If $V\ge2.30$, then $j(p_*)+e^{-p_*}>1+p_*$. With one old mark
@@ -892,13 +891,11 @@ $V+e^{-p}$ its cost includes the losses of \eqref{regret} for the
 fresh strip and the probability of selecting above $p$ when a fresh
 point below $p$ exists.
 
-Consider the first arrival below $m$ and retain $p<y<m$ at time $t$.
-This has density $e^{-mt}\dd t\,\dd y$. If the rule has selected by
-this arrival, the choice is above $p$ and the conditional probability
-of a subsequent point below $p$ is $1-e^{-rp}$. If the rule continues,
-the rejection loss on the fresh strip is at least
-$(1.30-mr+e^{-mr})_+$, since the rejected offer itself contributes at
-least its void probability. Both estimates dominate
+Suppose the first arrival below $m$ occurs at $(t,y)$ with $p<y<m$,
+of density $e^{-mt}\dd t\,\dd y$. A selection by then lies above $p$,
+and a later point falls below $p$ with probability $1-e^{-rp}$.
+If the rule continues, the loss is at least $(1.30-mr+e^{-mr})_+$
+by the void probability for the rejected offer. Both bounds dominate
 \[
  h(r)=\frac98\big[\min\{r,2(2/3-r)\}\big]_+ .
 \]
@@ -909,9 +906,13 @@ $e^{-mr}\ge e^{-3/2}>1/5$, giving the second. Integration yields
  j(p)-V-e^{-p}
  &\ge(m-p)\int_0^1e^{-m(1-r)}h(r)\dd r\\
  &=\frac{9(m-p)}{8m^2}
- \big(e^{-9/4}+2e^{-3/4}-3e^{-5/4}\big)>.02365 .
+ \big(e^{-9/4}+2e^{-3/4}-3e^{-5/4}\big)>.0236535 .
 \end{align*}
-Thus $j(p)+e^{-p}-1-p>.00050$. On the first fresh arrival $y<x$
+For $u\ge0$ the Taylor polynomials of $e^{-u}$ at zero of degrees
+$15$ and $16$ give lower and upper bounds, respectively. They give the last inequality and
+$e^{-p}>.1842245$. Hence
+$j(p)+e^{-p}-1-p>1.30+2(.1842245)+.0236535-p=.0005025$.
+On the first fresh arrival $y<x$
 the immediate cost is $1+ry$. Rejection costs at least
 $j(rx)+e^{-ry}\ge j(p)+e^{-p}$. This proves the claim.
 \end{proof}

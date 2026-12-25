@@ -1362,8 +1362,7 @@ Where the zero sum identifies the original mark alone, it
 may choose a separate split. Both conventions preserve the
 inequality.
 
-
-paragraph{Recalculation from the static floors.}
+\paragraph{Recalculation from the static floors.}
 Use the preceding $j_*$ for the dyadic interval $[1,2]$,
 with 200 time panels, height mesh $1/80$ and $m=10$.
 At $x$ below the moving original mark, the floor
@@ -1576,10 +1575,19 @@ is at most two units by induction, using $u^2\le1/9$.
 After thirteen positive terms the next true power is below
 one unit. Allowing five units per term, the remaining tail
 and the rounded multiples of $\log 2$ are covered by 200
-units overall. A switch in the density is displaced by less
-than two units. The added $24(1+\lfloor v\rfloor)$ units per
-piece cover the resulting mass and first moment errors, since
-the true density is at most $v$ and heights are at most two.
+units overall.
+
+Write $\eps=10^{-12}$. Rounding moves each endpoint of a density
+piece by less than $2\eps$, so the total length affected is at most
+$4\eps$. The density is bounded by $v$. On the short extension
+below a switch $a=L_iB_i/v$, the same bound holds in absolute
+value for $v/L_i-B_i/y$, since $y\ge a-2\eps\ge a/2$.
+In Section~\ref{sec:update} the lower jumps are integrated up to
+height $2.48$ for adaptive continuation and $2.80$ for conditional
+switching. Thus the errors in mass and first moment are bounded
+by $4v\eps$ and $4(2.80)v\eps$, respectively. Even their sum is at
+most $4(1+2.80)v\eps<24(1+\lfloor v\rfloor)\eps$, within the
+allowance per piece. The integral bounds use outward rounding.
 
 For the probability recursion a lower mantissa of at most
 63 bits is used with a separate exponent. Alignment only drops
