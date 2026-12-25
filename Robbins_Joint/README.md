@@ -15,7 +15,7 @@ No external numerical price bound enters the proof. Section 1.4 compares these e
 
 * Theorem 2.4 gives the derivative of the optimal cost when all old heights move together. Corollary 2.5 recovers the initial threshold and expected rank from the one-mark sensitivity. Finding that sensitivity remains a history-dependent problem.
 * Proposition 7.4 transports survival probabilities and first moments of counts. Section 8.5 uses these quantities to price adaptive continuations. The lower endpoint for b increases by 0.000190579706. The other three endpoints are unchanged.
-* Theorem 9.1 strengthens the lower estimate for the scaled finite-sample gap to 1.18761. The revised proof on page 38 uses the rescaled old height x/B and bounds the extra cost of lowering it from x/m.
+* Theorem 9.1 strengthens the lower estimate for the scaled finite-sample gap to 1.18761. The corrected proof on page 38 uses the rescaled old height x/B and bounds the extra cost of lowering it from x/m. The theorem and numerical estimates are unchanged.
 * Section 11 of the supplement and the two notes in the updated calculations give the new comparisons. The earlier floors in Section 9 of the supplement are retained as intermediate results.
 
 ## Check the complete package
@@ -29,9 +29,9 @@ Clone or download the repository. From the repository root run these commands on
     cd Robbins_Minimum_Rank_Verification
     bash verify.sh
 
-The assembler joins the 50 binary parts. The archive preserves the original paper and source at commit 8396d60. Use the PDF and LaTeX linked above for the correction to Theorem 9.1. The assembler verifies the archive digest, both archived manuscript hashes, the numerical supplement and the updated calculations. The numerical results are unchanged. The archive has 149,554,489 bytes.
+The assembler joins the 50 binary parts. It verifies the SHA-256 digest and the copies of both papers, the LaTeX sources and the updated calculations. The archive has 149,556,039 bytes.
 
-    7d8adeef3470d86a39e859008dbecd85e2199f51f43928afc4debf12232bb27a  Robbins_Minimum_Rank_Verification.zip
+    694623f960bb6ea8a0a166bab16e98339b9eeffb34c470677037e1c749febacc  Robbins_Minimum_Rank_Verification.zip
 
 The short check first confirms the earlier results in short.log. It then checks the conditional switching and adaptive tables and matches the shared inputs to the earlier package. The last lines give the revised bounds. To check only the new calculations with their bundled inputs, download Robbins_Verification_Addendum.zip, extract it and run bash verify.sh from its Revision directory.
 
