@@ -39,25 +39,27 @@
 \author{Elena Boguslavskaya}
 \address{Department of Mathematics, Brunel University of London, Uxbridge UB8~3PH, UK}
 \email{elena.boguslavskaya@brunel.ac.uk}
-\date{25 December 2026}
+\date{26 December 2026}
 \subjclass[2020]{Primary 60G40, 62L15. Secondary 60G55, 65G20}
 \keywords{Optimal stopping, Robbins' problem, expected rank, Poisson process, stochastic transport calculus, computer-assisted bounds}
 \widowpenalty=7500
 \clubpenalty=7500
 \begin{document}
 \begin{abstract}
-We use stochastic transport calculus to study how rejected
-observations affect the optimum in Robbins' minimum rank problem.
-Translating all old heights together adds a strip to the fresh
-Poisson process. We prove that the derivative of the optimal
-cost is $1-\E[\tau C]$, where $\tau$ and $C$ are the optimal
-selection time and final rank. For one old height $x$ the negative
-derivative $q(x)$ is a probability density whose tail mass and
-tail first moment determine the initial threshold $b$ and limiting
-value $V$. Local bounds on $q$ and exact recursions for pricing
-adaptive rules give the computer-assisted estimates
+We study how rejected observations affect the optimum in Robbins'
+minimum rank problem. Translating all old heights adds a strip
+to the fresh Poisson process. The derivative of the optimal cost
+under this translation is $1-\E[\tau C]$, where $\tau$ and $C$
+are the optimal selection time and final rank. For one old height
+$x$ the negative derivative $q(x)$ is a probability density whose
+tail mass and tail first moment determine the initial threshold
+$b$ and limiting value $V$. We also use stochastic transport
+calculus to construct a stopping rule. It retains part of an earlier
+rejection cutoff and restores uniform order statistics after a
+further rejection. Pricing this rule and combining the result
+with local sensitivity and continuation estimates gives
 $1.682934045841<b<1.687790904771$ and
-$2.303310003551<V<2.307881458138$.
+$2.303310003551<V<2.307044521245114$.
 We also bound the finite-sample first threshold.
 \end{abstract}
 \maketitle
@@ -171,7 +173,7 @@ zero. The infinite strip has no chronologically first arrival.
 The first threshold and the limiting minimum expected rank satisfy
 \begin{align*}
 1.682934045841&< b <1.687790904771,\\
-2.303310003551&< V <2.307881458138 .
+2.303310003551&< V <2.307044521245114 .
 \end{align*}
 \end{thm}
 
@@ -210,11 +212,18 @@ Neither representation yet gives an equation for computing $q$
 independently of the continuation problem.
 
 To locate $b$ we combine local bounds on $q$ with estimates of
-$j$ at two nearby heights. To bound $V$ we estimate the losses
-of feasible rules after several rejections, using the one-mark
-price and the cost of successive insertions. A lower bound on
-$V$ in turn improves the lower price for $j$.
-Section~\ref{inputs} gives the order of these comparisons.
+$j$ at two nearby heights. To bound $V$ from below we estimate
+the losses of feasible rules after several rejections, using the
+one-mark price and the cost of successive insertions. A lower
+bound on $V$ in turn improves the lower price for $j$.
+
+For the upper bound on $V$ we construct a rule which retains
+part of the interval in which a rejected score must lie. This
+affects the rank assigned to a later offer. We prove a conditional
+transport lemma which allows the same comparison to be repeated
+after further rejections. A fitted Bellman residual guides the rule.
+We then bound its expected rank by integrating the decisions it
+actually makes. Section~\ref{new-policy} gives the construction.
 No external numerical bound on $b$, $V$ or a continuation value
 enters the proof.
 
@@ -239,15 +248,17 @@ Deterministic estimates for $V$ & Lower endpoint & Upper endpoint\\
 Gnedin and Carreira \cite{GC} & 2.2202 & 2.313633\\
 Meng \cite{MD} & 2.232273109559 & 2.312735039085\\
 sinana, version 1.2 \cite{Z} & 2.303101262773 & 2.307162131036\\
-Theorem~\ref{main} & 2.303310003551 & 2.307881458138\\
+Theorem~\ref{main} & 2.303310003551 & 2.307044521245114\\
 \bottomrule
 \end{tabular}
 \end{center}
-We quote the estimates in the first three rows with outward
-rounding where necessary. In particular, the fractions in
-\cite[Theorem~68, p.~504, (455)]{Z} give a smaller upper endpoint
-than ours. We improve the lower endpoint by about $0.000209$.
-The two intervals overlap and neither contains the other. The narrower
+The first three rows are rounded outwards where necessary.
+Our interval lies strictly inside the one obtained from
+\cite[Theorem~68, p.~504, (455)]{Z}. Its lower endpoint is
+higher by about $0.000209$ and its upper endpoint lower by about
+$0.000118$. The width is $0.003734517694114$, about $8.04\%$
+smaller. These comparisons concern bounds on $V$. They do not
+rank the actual costs of the feasible policies. The narrower
 interval $[2.305939,2.306646]$ reported in \cite{MS} has a statistical
 coverage guarantee under sampling assumptions. It addresses the same
 constant by a different criterion.
@@ -260,7 +271,7 @@ What information about $A$ should we keep for the second?
 
 Stochastic transport calculus \cite{STC} suggests starting with
 the operation on histories and asking how it acts on observables
-in other coordinates. Three operations enter the proof.
+in other coordinates. Four changes of coordinates are especially useful.
 
 \paragraph{Translation.}
 Shift all the heights together. Ranks between the shifted points
@@ -286,6 +297,17 @@ beat the chosen one. In generating function coordinates the
 values and first derivatives at one propagate together.
 Proposition~\ref{adaptive} uses this fact to price the adaptive
 continuations in the lower bound for $b$.
+
+\paragraph{Conditioning on rejection.}
+A uniform coordinate in a bin may represent a score known to
+lie above an earlier cutoff. The coordinate and the score need
+not have the same order relative to the next offer. We retain
+a lower endpoint of the possible interval and carry the rank
+test through this change of coordinates. On rejection the
+conditional density on the ordered simplex is increasing.
+Lemma~\ref{simplex-transport} restores uniform order statistics
+while keeping the comparison positions below the true ones.
+This is the transport used in the upper bound for $V$.
 
 \paragraph{The cost of one more rejection.}
 A rejected height $p$ adds one to the final rank whenever the fresh
@@ -350,7 +372,8 @@ the loss of accepting too early from above, retaining a weighted
 sum of gaps. Both comparisons raise the lower bound for $V$.
 
 Section~\ref{inputs} assembles the numerical proof, including the
-Poisson derivative estimate used to locate $b$.
+Poisson derivative estimate used to locate $b$ and the direct
+pricing of the interval rule in Section~\ref{new-policy}.
 Section~\ref{finite} returns to the finite problem.
 Appendix~\ref{tail} treats the two unbounded integrations.
 The numerical supplement gives the quadrature errors and the
@@ -2198,10 +2221,12 @@ We first bound $V$ from below by placing upper bounds on the losses
 in \eqref{payment}. We then alternate lower estimates for $V$ and
 $j$ at a fixed height $p$. A separate feasible rule gives an upper
 estimate for $j$ at a larger height $P$. These two heights and
-bounds on $-j'$ locate the crossing $b$. Finally, lower estimates
-for the losses of a feasible rule in \eqref{regret} give the upper
-bound for $V$. At each step we specify which previous estimates are
-available. All costs are expected ranks. In the integer totals one
+bounds on $-j'$ locate the crossing $b$. We give two upper
+comparisons for $V$. The first uses the losses in \eqref{regret}
+and shares its policy construction with the estimate for $j(P)$.
+The second prices the interval rule from the empty history and
+gives the upper endpoint of Theorem~\ref{main}. All costs are
+expected ranks. Unless another scale is specified, one integer
 unit is $D^{-1}$, where $D=10^{12}$.
 
 \subsection{A starting bound without a prescribed value of the optimum}\label{baseline}
@@ -2627,7 +2652,7 @@ The term $P-p$ restores the linear part of the residual.
 The decimal places record the directed arithmetic. The accuracy
 of the enclosure is measured by its width.
 
-\subsection{Pricing the feasible rule}\label{policy}
+\subsection{Pricing the first feasible rule}\label{policy}
 Put $R=1.14$. Stage $j$ begins at remaining time $1/v$, where $v=R^j$.
 Write physical height as $vy$ and elapsed time in the stage as $s/v$.
 Then $0\le s\le\tau=1-1/R$, the area element is $\dd s\,\dd y$ and the
@@ -2797,7 +2822,7 @@ and $86\,687$ units. In the final calculation we recompute this
 saving with the improved one-mark estimates. The resulting deduction
 replaces the last row of the table.
 
-\subsection{The upper bound for the limiting value}
+\subsection{An intermediate upper bound from rejection losses}
 The comparison can now be made with the lower estimates
 for $V,j(p),j(P)$ just proved. Insert $p,P$ into the one-mark
 table. Use Lemma~\ref{interpolation} between consecutive nodes,
@@ -2820,7 +2845,6 @@ units. Summing their integer products first and rounding only once
 gives $613931$ units. These three stages do not occur among the
 first five.
 
-\begin{proof}[Completion of the proof of Theorem~\ref{main}]
 Apply \eqref{regret} to the priced rule. The bounds on the mass
 of the histories and on the positive rejections are both lower
 bounds. Thus
@@ -2831,9 +2855,171 @@ bounds. Thus
  {576460752303423488000000000000000000}
  <2.307881458138 .
 \end{align*}
-The lower bound for $V$ was obtained in Section~\ref{alternating}
-and both inequalities for $b$ in Section~\ref{crossing}.
+We retain this comparison to show how the insertion estimates
+bound the loss of a specified policy. Its numerical value is not
+an input to the next calculation.
+
+\subsection{An interval rule for the limiting rank}\label{new-policy}
+In Section~\ref{policy} we priced a rule and estimated what it
+lost on some of its rejections. The density $h_1$ above points to
+a different use of the same information. The previous cutoff tells
+us that some offers are records, even when the uniform coordinates
+alone give the opposite order. We now use this information when
+deciding whether to stop.
+
+\paragraph{The decision.}
+Normalise an active bin to $[0,1]$. If an offer in the empty bin
+was rejected above a cutoff $C$, its position conditional on
+rejection has the representation
+\[
+                 X=C+(1-C)U,\qquad U\sim{\rm Unif}(0,1).
+\]
+The rule keeps the uniform coordinate and a label $c\le C$. In
+selected early bins the label rounds $C$ down to an eighth or a
+quarter. Elsewhere it is zero. The comparison position is
+\[
+                        T=c+(1-c)U\le X .
+\]
+For example, if $C=5/8$, $c=1/2$ and $U=1/4$, then
+$T=5/8$ and $X=23/32$. An offer at $1/2$ precedes both $T$
+and $X$, although it follows $U$. With an instruction to accept
+just the first rank in this bin, retaining $c$ changes the decision.
+
+For any bin with $n$ old comparison positions, the rule takes
+the first $q_0$ ranks and takes rank $q_0+1$ up to a fraction
+$\alpha$ of the bin. Full acceptance is allowed. When there is
+one old point the comparison is with $T$. With two or more,
+we compare with the ordered uniform coordinates described below.
+All ranks here are local to the bin. The decision also depends
+on the counts in the other bins through the choice of $q_0,\alpha$.
+
+\paragraph{Transport after a rejection.}
+A second rejection changes the law of the stored positions.
+To use the same rule at the next offer we must recover uniform
+coordinates and preserve the direction of the rank comparison.
+
+\begin{lem}[Conditional transport on the ordered simplex]\label{simplex-transport}
+Suppose $Z_1<\cdots<Z_m$ in $(0,1)$ have a joint density
+nondecreasing in each coordinate on the ordered simplex.
+There is a deterministic change of coordinates giving uniform
+order statistics $U_1<\cdots<U_m$ with $U_i\le Z_i$ almost surely.
+\end{lem}
+\begin{proof}
+Set $Z_{m+1}=U_{m+1}=1$. Starting with $i=m$ and proceeding
+downwards, let $F_i$ be the conditional distribution function of
+$Z_i$ given $Z_{i+1},\ldots,Z_m$. At $s<Z_{i+1}$ the conditional
+density is proportional to $s^{i-1}$ times a nondecreasing
+function of $s$. Indeed, scale the $i-1$ lower points by $s$
+in the density integral. It follows that
+$F_i(s)\le(s/Z_{i+1})^i$. Thus
+\[
+                  U_i=U_{i+1}F_i(Z_i)^{1/i}\le Z_i .
+\]
+The conditional probability transforms $F_i(Z_i)$ are independent
+uniforms. The displayed recursion generates the uniform order
+statistics, as is seen by conditioning successively on the maximum.
 \end{proof}
+
+For a single comparison position $T$ and a new offer $y$, write
+$s<t$ for their ordered values. On rejection the density of this
+pair is proportional to
+\[
+ \begin{cases}
+ \ind_{\{s\ge c\}}+\ind_{\{t\ge c,\ s>\alpha\}}, & q_0=0,\\
+ \ind_{\{s\ge c,\ t>\alpha\}}, & q_0=1 .
+ \end{cases}
+\]
+Assigning the old point to either position gives the two terms
+in the first line. Only the assignment $T=s$ is possible in the
+second line. Both densities satisfy Lemma~\ref{simplex-transport}.
+For ordinary uniform coordinates the corresponding density after
+rejection is proportional to
+$n-q_0+\ind_{\{Z_{q_0+1}>\alpha\}}$ when $q_0\le n$,
+by exchangeability of the incoming rank. This also covers rejection
+into an empty bin. Thus successive applications of the lemma keep
+the comparison positions below their paired true points. On
+retaining a singleton label we may raise its uniform coordinate
+to $T$ because $c\le C$. The label is erased on the next rejection
+in that bin. These operations depend only on the observed past.
+
+\paragraph{Choosing the cutoffs.}
+Recall the conditional reference price $P(H)$ from
+Section~\ref{comparison}. If we reject $x$ and then use the
+reference rule, the gain from taking it instead is
+\[
+ z(H,x)=P(H+\delta_x)-1-x-N_H(x).
+\]
+An adaptive continuation can reduce this gain. We used simulations
+to fit the reduction near indifference. The target for the fit
+comes from the following elementary identity. For a trial policy
+$\sigma$ which can differ from the reference only on a bounded
+rectangle away from time one, write $A_i$ for its acceptance
+indicator at a visited offer. Then
+\begin{equation}\label{design-residual}
+ P(H)-C^\sigma(H)
+   =\E_H\sum_i (A_i-\ind_{\{x_i<2\}})\,z(H_i,x_i).
+\end{equation}
+Here $H_i$ and $x_i$ use the remaining time at the offer and
+we sum only to selection. To prove the identity, follow $\sigma$
+for the first $k$ opportunities in the rectangle, using the
+reference thereafter. Subtract this cost from the cost with
+$k-1$ such opportunities. If $k$ is reached, the two conditional
+prices are the stopping price and $P(H_k+\delta_{x_k})$.
+Sum and pass to the limit. The number of opportunities has a
+finite second moment. Up to the end of the rectangle the old
+$K$-mass is bounded by its value at the smallest remaining
+fraction, and the Poisson $K$-mass there has a finite second
+moment. These bounds justify the limit.
+
+For the final rule $\pi_{\rm I}$ we compare an estimate of $z$
+with the fitted reduction, using nearby old heights and the
+elapsed time. The fit determines actions only. For example, in
+the first time block the initial visible cutoff is $1.6986$.
+The corresponding cutoff in \cite[Theorem~68]{Z} is
+$1.51(1+.135\cdot60/64)=1.701109375$. If the first point visible
+to either rule occurs in both opening blocks at a height between
+these cutoffs, the two rules make different choices. This event
+has positive probability. Neither cutoff is asserted to equal $b$.
+
+\paragraph{The upper price.}
+We use the moving bins, uniform comparison ranks and pooling of
+histories of sinana~\cite[Secs.~35 and~44]{Z}. The interval labels,
+the conditional transport on rejection, the fitted decision
+function and the schedules used on leaving the table specify our
+rule. The computation starts with the empty history. It uses
+neither a price of another rule nor the fitted continuation values
+as numerical inequalities.
+
+To see how the transport enters the price, let $t(U)$ be the
+length of the accepted part of a singleton bin. It is
+$\min(T,\alpha)$ or $\max(T,\alpha)$ in the two cases above.
+For the actual old point the integrated excess rank is bounded by
+\[
+           (t-X)_+\le \frac{1-C}{1-c}(t-T)_+ .
+\]
+This follows from $t\le1$. Conditional on the discrete history
+the mean of $1-X$ is $(1-C)/2$. Thus a first moment of the
+old position and the label suffice to bound the mean charge after
+pooling. Section~12 of the numerical supplement gives the
+corresponding update on rejection, the other rank integrals,
+the exit prices and the integer rounding.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+The table has 36 stages. Each exit uses a feasible rule with
+finite expected rank. Each forward update bounds the masses and
+moments required for the next charge from above. Induction from
+the empty history, with all remaining paths charged at the last
+stage, gives after $6\,151\,369\,257$ row visits
+\[
+  V\le C^{\pi_{\rm I}}(\emp)
+     \le \frac{5989430010080493385456808119976503}{2^{111}}
+     <2.307044521245114 .
+\]
+This is a direct bound on the cost of playing $\pi_{\rm I}$.
+The lower bound on $V$ follows from Section~\ref{alternating}
+and the two inequalities for $b$ from Section~\ref{crossing}.
+\end{proof}
+
 
 \subsection{What is verified}
 The numerical supplement details the analytic inequalities, mesh sizes,
@@ -2843,7 +3029,7 @@ successive pairs of estimates. Checks at the interfaces include the
 input prices, the forward distributions, the conditional integrals and
 the survival probabilities. In particular, the initial lower bound
 does not rely on an estimate obtained from the final forward calculation.
-The two large policy propagations were regenerated from their original
+The earlier policy propagations were regenerated from their original
 source code. Selected comparisons, including the tail, spacing and
 survival estimates and the endpoint arithmetic, were checked by
 separate calculations. A common error in a solver and its specification
@@ -2855,13 +3041,14 @@ To reproduce the calculations, follow the instructions in
 in the GitHub repository~\cite{repository}. The script
 \texttt{assemble.py} assembles the verification archive and checks
 its SHA-256 digest.
-The short check combines the original endpoint test with the
-checks for conditional switching and adaptive continuation.
-It compares the inputs shared by the three calculations. The
-full procedure also regenerates the tables. The two accompanying
-notes give the detailed inequalities for the updated panels.
-The adaptive comparison in \eqref{new-price} uses the finite rule
-priced in Proposition~\ref{adaptive}.
+From the extracted package, \texttt{bash verify.sh} checks
+the stored arithmetic, the common inputs and the final intervals.
+The upper calculation alone is available in
+\href{https://github.com/colena/robbins-boundary/tree/main/Robbins_Joint/Interval_Rule}{\texttt{Interval\_Rule}}.
+Running \texttt{python3 verify.py} there regenerates the
+coefficients and all 36 stages. The optional pilot is separate.
+Section~13 of the numerical supplement gives the commands for
+the other regenerations.
 
 \section{The first threshold in a finite sample}\label{finite}
 Let $t_{m+1}$ be the first optimal threshold for $m+1$ uniform
@@ -3157,6 +3344,8 @@ ChatGPT 6.3 Astra. I proposed applying stochastic transport calculus
 to Robbins' problem and directed the investigation. The collaboration
 included developing and scrutinising the mathematical arguments,
 writing and testing the numerical programs, and preparing the text.
+I thank sinana for making the pooled pricing framework and its
+computational specification available \cite{Z}.
 
 \begin{thebibliography}{99}
 

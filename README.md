@@ -2,18 +2,23 @@
 
 **Elena Boguslavskaya**
 
-## Joint bounds for the first threshold and the limiting value · 25 December 2026
+## Joint bounds for the first threshold and the limiting value · 26 December 2026
 
-[Main paper](Robbins_Joint/Robbins_Minimum_Rank.pdf) · [Numerical supplement](Robbins_Joint/Robbins_Numerical_Supplement.pdf) · [Updated calculations](Robbins_Joint/Robbins_Verification_Addendum.zip) · [Sources and complete verification package](Robbins_Joint/)
+[Main paper](Robbins_Joint/Robbins_Minimum_Rank.pdf) · [LaTeX](Robbins_Joint/Robbins_Minimum_Rank.tex) · [Numerical supplement](Robbins_Joint/Robbins_Numerical_Supplement.pdf) · [Supplement LaTeX](Robbins_Joint/Robbins_Numerical_Supplement.tex)
+
+[Full verification instructions](Robbins_Joint/) · [Interval-rule code](Robbins_Joint/Interval_Rule/) · [Standalone upper-bound package](Robbins_Joint/Robbins_Interval_Rule_Verification.zip)
 
 Theorem 1.1 gives the computer-assisted bounds
 
     1.682934045841 < b < 1.687790904771
-    2.303310003551 < V < 2.307881458138
+    2.303310003551 < V < 2.307044521245114
 
-Theorem 2.4 gives the change in optimal cost under a common translation of all rejected heights. Corollary 2.5 shows how the one-mark sensitivity determines both b and V. Proposition 7.4 uses stochastic transport calculus to price finite adaptive continuations. Section 8.5 and Section 11 of the supplement explain the improved lower threshold.
+The new upper bound comes from a stopping rule that retains part of an earlier rejection cutoff. Section 8.9 proves the conditional transport lemma and describes the decisions. Section 12 of the numerical supplement gives the separate calculation of their expected cost. The rule uses its own decision function and shares the moving-bin and pooled pricing framework of sinana. No outside numerical price is used.
 
-No externally quoted numerical estimate enters these four inequalities. Section 1.4 compares the bounds with other work. The sign of the residual at 1.6844371759135 remains undetermined.
+Theorem 2.4 relates a common shift of the rejected heights to the time and rank of selection. Corollary 2.5 recovers b and V from the sensitivity to a single rejection. The threshold bounds are unchanged. The sign of the residual at 1.6844371759135 remains undetermined.
+
+The sections below document earlier versions. Their numerical results and verification scripts belong to the indicated versions.
+
 
 ## Revised manuscript and numerical verification · 23 December 2026
 

@@ -33,7 +33,7 @@
 \author{Elena Boguslavskaya}
 \address{Department of Mathematics, Brunel University of London, Uxbridge UB8 3PH, UK}
 \email{elena.boguslavskaya@brunel.ac.uk}
-\date{25 December 2026}
+\date{26 December 2026}
 
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\A}{\mathcal A}
@@ -55,6 +55,9 @@ direct bound for the acceptance integral with one old observation
 and the transfer of a feasible policy to a nearby old height.
 The last threshold comparison uses conditional switching and a
 finite adaptive continuation priced by Poisson count moments.
+For the upper bound on the expected rank we give a separate
+calculation based on conditional order statistics. We price every
+decision of the interval rule from the empty history.
 \end{abstract}
 \maketitle
 \section{Question and result}
@@ -73,7 +76,7 @@ $j(b)=1+b$ determines a unique initial cutoff $b$.
 The initial cutoff and the optimal expected rank satisfy
 \begin{align*}
  1.682934045841 &< b < 1.687790904771,\\
- 2.303310003551 &< V < 2.307881458138.
+ 2.303310003551 &< V < 2.307044521245114.
 \end{align*}
 \end{thm}
 
@@ -82,13 +85,15 @@ The initial cutoff and the optimal expected rank satisfy
 Sections 2--4 justify the common comparisons and the initial
 price estimates. Section 5 treats the final correction for dense
 histories with no initial mark. Sections 6 and 7 calculate the two
-one-mark prices. Section 8 prices the feasible rule for the empty
+one-mark prices. Section 8 prices the first feasible rule for the empty
 history and the gains on its rejections. Section~\ref{settle} assembles
 the starting estimates in their order of logical dependence.
 Section~\ref{sec:empty-rectangles} gives the detailed calculation
 for the final $7040$ panels of the empty-history acceptance
 integral. Section~\ref{sec:update} refines the lower threshold test
-after both rank bounds have been obtained. For the lower
+using the earlier estimates. Section~\ref{interval:price}
+gives the upper endpoint for $V$ by a separate forward calculation.
+For the lower
 test use $p=1.6795$, and for the upper test $P=1.6886$. With a measure
 as argument $P(A)$ denotes the reference cost.
 
@@ -97,7 +102,8 @@ denote a mesh size in one calculation and a height in another.
 All costs are in units of expected rank unless an integer scale
 is specified. We retain the earlier singleton floors at $p$ to specify
 exactly which estimate is available at each step. The upper
-comparison for $V$ uses the earlier floor at $P$.
+comparison for $V$ in Section~8 uses the earlier floor at $P$.
+Section~\ref{interval:price} uses no one-mark floor.
 \paragraph{Scope of verification.}
 All numerical bounds in this supplement concern the specified Poisson process.
 All input price bounds are derived within the calculation. We use
@@ -2428,7 +2434,7 @@ terminal integrals are verified.  The policy-only bound above uses
 none of these tables.
 
 
-\section{The upper comparison for the expected rank}
+\section{The first upper comparison for the expected rank}
 \label{sec:audit-rank-upper}
 
 \subsection{A feasible rule before using any rejection losses}
@@ -3141,11 +3147,14 @@ endpoint becomes $2.307882038985$, and the full comparison gives
        -\frac{N}{P_0\,10^{18}}-\frac{M}{P_0D}
      <2.307881458138 .
 \]
-The stream and fee enclosures for this calculation are checked against the regenerated outputs of stage 8.
+The stream and fee enclosures for this calculation are checked
+against the regenerated outputs of stage 8. This closes the
+comparison based on rejection losses. The rule in
+Section~\ref{interval:price} starts a new calculation.
 
 
-\section{Settlement of the inequalities}\label{settle}
-We give the order of the proof. The expensive integrations may be
+\section{Order of the first comparisons}\label{settle}
+We give the order of the first calculations. The expensive integrations may be
 performed in parallel because the numerical hypotheses they test
 are fixed rational numbers. A later test is used only after its
 hypotheses have been proved. Write $T=10^{12}$ and use integer units
@@ -3714,36 +3723,525 @@ At the interior height $c=1.6844371759135$ the revised test gives
 $-.002069127927642<j(c)-1-c<.004613809783046$.
 It leaves the sign undetermined.
 
+\section{The interval rule and the final upper bound}\label{interval:price}
+
+This section starts from the empty history. Its sole numerical
+conclusion is the upper bound for $V$ in Theorem~\ref{main}.
+We use the moving bins, comparison ranks, pooling and time
+integration of sinana \cite[Secs.~35 and~44]{Z}. The retained
+interval, conditional transport, fitted actions and exit schedules
+are specified below. The decision table and numerical upper
+endpoint of \cite{Z} are not inputs.
+
+\subsection{Choice of actions}
+Recall the width-two reference cost $P(H)=7/3+\sum_{p\in H}K(p)$.
+For a candidate of scaled height $x$ the reference gap is
+$z=P(H+\delta_x)-1-x-N_H(x)$. The residual identity in the main
+paper, Section~8.9, motivates the following choice of actions.
+We used five million simulated examples, each beginning with a
+candidate rejection, to fit a correction near indifference. The
+pilot uses a finite look-ahead and approximate hidden contributions.
+It is a device for selecting a policy. Neither unbiased fitting nor
+an error estimate for the fit is required in Theorem~\ref{main}.
+The pilot and regression scripts are included so that the origin
+of the coefficients can be examined.
+
+For clarity, put $t$ equal to elapsed time, $u$ equal to the
+candidate scaled height minus two clipped to $[-.52,.62]$, and
+let $p_-,p_+$ be proxies for the nearest old heights below and
+above the offer. Put $L_*=(p_--1)_+$ and $H_*=(3.4-p_+)_+$.
+The function used in the table is
+\begin{align*}
+ f&=.053-.045u+.195u^2+.15u_+^2
+       +.011L_*^2+(.027-.076u)H_*\\
+  &\hspace{22mm}+.071L_*u-.065t+.023t^2,\\
+ D&=\operatorname{clip}_{[.016,.155]}
+     \left(.06+\frac{f-.06}{1.03-.258u}\right).
+\end{align*}
+The denominator comes from solving a fitted linear dependence on
+$z-.06$ at $z=D$. For a candidate rank the guide uses the estimated
+gap $z-D$. The precise bin averages, cut interpolation and endpoint
+tests are in \texttt{Epoch::decision} in \texttt{run.cpp}. This small
+function is part of the definition of the rule. An example is the
+first visible offer in the first time block. Its accepted range starts
+at zero and ends at $1.49(1.14)=1.6986$ in initial height units.
+\subsection{The information carried by a singleton}
+The use of stochastic transport calculus \cite{STC} used here is to
+carry both an observable and the rejection operation through a
+change of probability coordinates. In a bin normalised to $[0,1]$,
+a first rejection above a cut $C$ leaves a true position
+$X=C+(1-C)U$ with $U$ uniform. Discarding $C$ can change a
+record comparison. We keep a lower endpoint $c\le C$ and compare
+the next offer $y$ with
+\[
+                   T=c+(1-c)U\le X .
+\]
+For instance, if $C=5/8$, $c=1/2$ and $U=1/4$, then $T=5/8$
+and $X=23/32$. An offer $y=1/2$ is below both $T$ and $X$, although
+it exceeds $U$. Under an instruction to take just the first rank,
+the interval comparison takes it. The same coordinates must be used
+to price the comparison and to find the law after another rejection.
+
+
+\begin{lem}[Transport after rejection]\label{interval:transfer}
+Let $z_1<\cdots<z_m$ have a density proportional to a nonnegative,
+coordinatewise nondecreasing weight on the ordered unit simplex, with finite positive integral.
+There is a deterministic conditional quantile transformation to
+uniform order statistics $v_1<\cdots<v_m$ with $v_j\le z_j$.
+\end{lem}
+\begin{proof}
+Set $z_{m+1}=v_{m+1}=1$. In descending order let $F_j$ be the
+conditional distribution function of $z_j$ given the original
+larger coordinates. On $[0,z_{j+1}]$ its density is proportional
+to $s^{j-1}$ times a nondecreasing function of $s$. To see this,
+scale the $j-1$ smaller coordinates by $s$ in the density integral.
+Thus $F_j(s)\le(s/z_{j+1})^j$. Set
+$v_j=v_{j+1}F_j(z_j)^{1/j}$. The conditional probability transforms
+are independent uniforms, so the recursion has the asserted order
+statistic law. The inequality follows by descending induction.
+All definitions are needed only almost surely.
+\end{proof}
+
+The symbol $q$ in the rest of this section is the integer number
+of fully accepted ranks, denoted by $q_0$ in the main paper. For
+an unlabelled bin of $n$ old uniform coordinates, take ranks
+$1,\ldots,q$ and rank $q+1$ up to a cut $\alpha$. On rejection
+the ordered sample of size $n+1$ has weight proportional to
+$n-q+\ind_{\{z_{q+1}>\alpha\}}$ for $q\le n$. Indeed each possible
+incoming rank is equally likely given the ordered sample. There is
+no rejection if all ranks are taken. For a labelled singleton,
+compare against $T$ and write $s<b$ for the sorted pair of $T,y$.
+For $q=0,1$ the two weights are respectively
+\[
+ \ind_{\{s\ge c\}}+\ind_{\{b\ge c,\ s>\alpha\}},
+ \qquad
+ \ind_{\{s\ge c,\ b>\alpha\}} .
+\]
+These follow by assigning the old point to either position. They
+are increasing in both coordinates. Lemma~\ref{interval:transfer} therefore
+applies in all cases. We condition on rejection in the bin, summing
+over the possible incoming ranks. The new uniform coordinates can
+be computed from information already seen. For example, to
+evaluate $F_j(s)$ integrate the weight with the first $j$ coordinates
+below $s$ and the larger coordinates fixed. Divide by the same
+integral at $z_{j+1}$. For the ordinary partial rank with $q<j$,
+the indicator term in the numerator contributes
+\[
+    \frac{1}{j!}\sum_{i=0}^q \binom ji
+        (s\wedge\alpha)^i (s-\alpha)_+^{j-i}.
+\]
+The two-coordinate integrals are areas of triangles and truncated
+triangles. The file \texttt{transport.py} illustrates this update
+for an individual history.
+
+
+\subsection{The forward state}\label{interval:state}
+In the remainder of this calculation $P$ denotes a mass.
+In a stage beginning at remaining time $a$ write $p=ay$ for physical
+height $y$ and $a\gamma$ for remaining time. The intensity is one in
+$p$ and the decrease of $\gamma$. Only $p<W$ is visible to the
+table, and $W/a$ never decreases between stages. Take every offer
+below $l$, use position and rank in the active bins
+$I_i=[u_i,u_i+w_i)$, and reject in the higher bins. Ignore empty
+slots of width zero. The counts $n_i$ are fixed on a row for all
+these bins. The row stores the following unnormalised integrals,
+where $X=(p-u_i)/w_i$ is the true position in its bin,
+\[
+ P=\mathbb E_{\rm row}1,\qquad
+ N=\mathbb E_{\rm row}\#\{p<l\},\qquad
+ Z=\mathbb E_{\rm row}\sum_{p<l}(l-p),\qquad
+ d_i=\mathbb E_{\rm row}\sum_{p\in I_i}(1-X).
+\]
+The $d_i$ are needed only in active bins. A row label used for
+pooling low histories influences later actions. It is never used as an estimate of a price.
+
+First condition on a discrete path, retaining the bins, count
+transitions, labels and time blocks but no exact positions or
+arrival times within blocks. In each active bin the ordered
+\emph{virtual} positions have the law of sorted independent uniforms,
+each no larger than its paired actual position. The samples in
+different bins are independent on this path, and are independent of the
+low configuration. Higher bins have genuine uniform positions.
+These assertions hold initially. The update below proves them by
+induction because a decision tests just one bin. Rows may combine
+such paths by addition. Independence of the actual configurations
+after pooling is unnecessary. The test within a bin depends on
+the accumulated row statistics, which are deterministic functions
+of the table, and on the current comparison coordinates. A rejected
+high offer simply increases its count. The positions in a high
+band have never been tested.
+\subsection{Acceptance and rejection}
+Write $b_i=\sum_{h<i}n_h$ for the number of old points in
+lower active bins. Conditional on a structural path, let $B$ be
+the probability of taking an offer in this bin, $D_0$ its integrated
+excess comparison rank and $E$ its integrated position on acceptance.
+These quantities use the normalised coordinate in the bin. The
+contribution of an offer from the low interval, averaged over the
+whole visible window, is $[P(l+\gamma l^2/2)+Z]/W$.
+The corresponding charge for an active bin is at most
+\begin{equation}\label{interval:accept}
+ \frac{w_i}{W}\{ B[N+(1+b_i)P]+\gamma P(u_i B+w_i E)
+                       +\min(PD_0,L_i)\},
+ \qquad
+ L_i=\begin{cases}
+ {2d_iD_0}/{(1-c)},& n_i=1,\\
+ d_i,&n_i\ne1 .
+ \end{cases}
+\end{equation}
+The first bound on excess rank follows from coordinatewise domination.
+The integral of all actual predecessors over the whole bin gives
+$d_i$. The better singleton bound will follow below.
+
+For an ordinary bin with $n=n_i$ put
+$H_j=\binom nq\int_0^\alpha x^{q+j}(1-x)^{n-q}\dd x$
+for $j=0,1$, taking both to be zero in the all-accept case. The
+incoming rank is uniform and independent of the ordered sample.
+Integrating the first $q$ ranks and the partial rank gives
+\[
+ B=\frac{q}{n+1}+H_0,\quad
+ D_0=\frac{q(q-1)}{2(n+1)}+qH_0,\quad
+ E=\frac{q(q+1)}{2(n+1)(n+2)}+H_1.
+\]
+For a rejection multiply the mass and each moment outside the
+bin by $(w_i/W)(1-B)$. The updated deficit in the bin for $n\ne1$
+is bounded by
+\begin{equation}\label{interval:ordinary}
+ \frac{w_i}{W}\min\left\{
+ d_i+P(1/2-B+E),\
+ \frac{P}{2}\big[(n+1)(1-B)-(q+1)H_0+(n+2)H_1\big]\right\}.
+\end{equation}
+The first term retains the entire old deficit and adds the incoming
+deficit on rejection. For the second use the old uniform sample in
+place of the true points. Before imposing the partial cut, each
+rank has conditional mean total deficit $(n+1)/2$. Given the
+incoming position $x$ at rank $q+1$, the mean total deficit is
+$(n+1)/2+[(q+1)-(n+2)x]/2$ by uniformity on either side.
+Subtracting the contribution of the partial acceptance gives \eqref{interval:ordinary}.
+
+For a singleton, take $c=0$ if unlabelled. Conditional on a path
+we have $X=1-(1-C)(1-U)$, with $C=0$ on promotion from a
+high band. Put $T=c+(1-c)U$ as above and let the accepted length be
+\[
+ t(U)=\min(T,\alpha)\quad(q=0),\qquad
+ t(U)=\max(T,\alpha)\quad(q=1).
+\]
+These include full acceptance at $q=1,\alpha=1$. In this case
+and all other singleton cases compute, with integrals over $U\in[0,1]$,
+\begin{align*}
+ B&=\int t,\qquad D_0=\int(t-T)_+,\qquad E=\tfrac12\int t^2,\\
+ F&=2\int(1-U)(1-t),\qquad G=\tfrac12-B+E .
+\end{align*}
+The true excess $(t-X)_+$ is bounded by
+$(1-C)(t-T)_+/(1-c)$ since $t\le1$. The conditional mean old
+deficit is $(1-C)/2$. Summing this inequality gives the singleton
+part of \eqref{interval:accept}. The new deficit bound on rejection is
+\[
+       \frac{w_i}{W}\left[PG+
+                     F\min\{d_i,P(1-c)/2\}\right].
+\]
+Indeed the conditional old contribution is $(1-C)F/2$ and the
+incoming one is $G$. These integrals are piecewise quadratic at
+most. The generator integrates them exactly by splitting at
+$T=\alpha$. A first rejection into an empty bin uses $C=\alpha$.
+After a rejection into an occupied bin the transform of
+Lemma~\ref{interval:transfer} applies and the singleton label is erased.
+
+
+When $a$ changes to $a'=a/\rho$, all heights scale by $1/\rho$.
+If $I$ indexes the bins now included in the low interval, then
+\begin{align*}
+ N'&=N+P\sum_{i\in I} n_i,\\
+ Z'&=Z/\rho+(l'-l/\rho)N+
+ \sum_{i\in I}\big[(l'-(u_i+w_i)/\rho)n_iP+(w_i/\rho)d_i\big].
+\end{align*}
+This follows by summing $l'-p/\rho$. Retained active bins preserve
+their relative positions. Splitting a high bin uses its relative
+widths as binomial probabilities, and $m$ promoted points have mean
+deficit $m/2$ conditional on the split. Newly visible old points in
+a band of width $w'$ have independent Poisson count with mean
+$\xi=(1/a'-1)w'$. Multiply all row integrals by the branch probability.
+For a tail $J\ge h$ charged immediately to an exit choice affine in
+the count $J$, use $\mathbb E[J\mathbf1_{\{J\ge h\}}]=
+\xi\Pr(J\ge h-1)$. These updates involve no discarded probability.
+
+\subsection{Prices for leaving the table}\label{interval:exit}
+In the remaining strip rescaled to unit time the reference rule takes
+the first point of height $y$ with $ry<2$ at remaining time $r$.
+Its remaining time has density $2r$, independently of $x=ry$,
+uniform on $[0,2]$. Integration gives the selected-height tail
+$K(y)=1-y/3$ for $0\le y\le2$ and $K(y)=4/(3y^2)$ for $y\ge2$.
+Its fresh risk is $7/3$, obtained by averaging
+$1+x+\int_r^1(x/r-2/u)_+\,du$ over these two variables.
+Indeed the integral counts earlier rejected points below the
+selection in conditional mean. Its average is
+$\int_0^1\int_0^u 2(1-r/u)^2\dd r\dd u=1/3$.
+
+An alternative uses a fixed threshold $H$ for time $d$ starting at
+remaining time $b$, then another prescribed rule on the fresh
+stream. Write $C_+,K_+$ for its subsequent fresh risk and height
+tail in the same units. With $v=e^{-Hd}$ the earlier values satisfy
+\begin{align*}
+ C&=(1-v)(1+bH)/2+v\big[dH/2+C_++d\int_H^\infty K_+(y)\,dy\big],\\
+ K_*(y)&=(1-v)(1-y/H)_++vK_+(y).
+\end{align*}
+Integrate $1+(b-s)H/2$ against $He^{-Hs}$ up to $d$.
+On survival only points above $H$ from this piece can precede a
+later selection. This gives the displayed recursion, starting at
+$7/3,K(b_f y)$ for a final reference with remaining time $b_f$.
+
+All options have convex decreasing tails affine on $[0,l]$. One may
+round the positive mixture weights upwards, then use that same tail
+majorant throughout the following expression. Write
+$K_*(y)=c_0-c_1 y$ for $y\le l$, let $\bar K_i$ be the uniform
+average of $K_*(\gamma p)$ on $I_i$, and put
+$m_i=-\gamma w_iK'_{*,-}(\gamma(u_i+w_i))$ for active bins and
+zero for high bins. The row exit price is bounded by
+\begin{align*}
+ &P\left[C+\big((a\gamma)^{-1}-1\big)
+    \int_{\gamma W}^\infty K_*(y)\,dy
+      +\sum_i n_i(\bar K_i-m_i/2)\right]\\
+ &\hspace{12mm}+(c_0-\gamma lc_1)N+\gamma c_1Z+\sum_{i\text{ active}}m_i d_i .
+\end{align*}
+The hidden past above $W$ is independent of the discrete path.
+Moving a virtual point to its true position lowers its price by at
+least $m_i$ times its unit displacement, by convexity. All displayed
+coefficients are nonnegative since $\bar K_i\ge m_i/2$.
+Every option is feasible, so the least computed upper price is valid.
+
+\subsection{Time integration and signed restoration}
+On a block with $\gamma$ decreasing from $t_0$ to $t_1$,
+$\Delta=t_0-t_1$, put $p_k=\Pr(J=k)$ and $T_k=\Pr(J\ge k)$
+for $J\sim\operatorname{Poisson}(W\Delta)$. The stored weights
+concern $k$ hypothetical independent visible marks, before applying
+$T_k$. For an ordinary row pass $p_k$ times the weights to the
+boundary. For the next acceptance use the integrated mass $T_{k+1}$
+and replace the factor $\gamma$ on terms linear in time by
+the following truncated Erlang first moment,
+\[
+   t_0T_{k+1}-\frac{k+1}{W}T_{k+2}.
+\]
+The next rejection row again carries only mark probabilities.
+
+For an exit after $k$ arrivals, the exact old-position prices are
+convex in $\gamma$, including the hidden term, a product of positive
+decreasing convex functions. Take the chord before applying the
+endpoint bounds $F_0,F_1$. The integrated upper charge is
+\[
+ T_k F_0+\frac{kT_{k+1}}{W\Delta}(F_1-F_0),
+\]
+since the truncated mean elapsed time is $kT_{k+1}/W$.
+Both endpoint weights are nonnegative. The case $k=0$ starts
+at the block boundary.
+
+A special exit starts the reference at the next visible arrival,
+including that arrival, but resumes the table if there is none.
+Until the boundary $\gamma W\ge2$, so the reference cannot take
+a hidden point. Replace active positions by virtual ones in the
+reference costs at \emph{both} endpoints, setting $m_i=0$.
+To justify the subtraction, first take $F_0,F_1$ to be the
+\emph{exact} virtual reference endpoint charges. Write
+$\theta=kT_{k+1}/(W\Delta)$. If there is no further visible
+arrival, the virtual reference has charge exactly $p_k F_1$,
+including the true low moments and the unchanged independent
+higher process. Thus the charge on the complementary event
+has upper bound
+\[
+                    (T_k-\theta)F_0+(\theta-p_k)F_1.
+\]
+On the no-arrival branch pass $p_k$ times the actual row weights
+to the boundary. The second coefficient displayed above may be
+negative. For this reason we form the signed combination in
+each coordinate before rounding. Equivalently, for endpoint
+coefficients $a,b$ we enclose $(T_k-p_k)a+(\theta-p_k)(b-a)$
+from above, using the upper or lower endpoint for $\theta-p_k$
+according to the sign of $b-a$. Both virtual reference coefficients
+are rational and are computed exactly before this operation.
+Replacing any resulting negative upper coefficient by zero is
+valid on nonnegative row weights.
+
+Consequently all mass, moment and charge calculations, for the actions
+actually chosen, admit upward arithmetic. Rounding a guide only changes
+the policy. It never supplies an estimate of its price. Induction over
+the finite table, switching all terminal paths to the stated feasible
+rules, bounds $R(\pi)$ by the sum of the computed charges.
+
+\subsection{Numerical specification and verification}
+The coefficient generator and the forward program together define
+the actions on every reachable row. The rule can be run online by
+looking up the corresponding row after each observable transition.
+Only observed information is needed. In particular, the entries of
+the row used at an arrival are formed from the table of probabilities,
+without estimating these probabilities from the realised path.
+
+\subsection*{Geometry and policy}
+Write $\rho=57/50$, $L=149/100$ and $j=0,\ldots,35$. Stage $j$
+starts at $a=\rho^{-j}$. Put $h=\mathbf 1_{\{j\ge18\}}$,
+$m=\mathbf 1_{\{j\ge12\}}+\mathbf 1_{\{j\ge22\}}$ and $t=j-h$.
+The six edges of the five active slots are
+\[
+        L\rho^{\max(m,k-h)},\qquad 0\le k\le5.
+\]
+The first edge is $l$. After these edges append the heights
+$L\rho^{5+e-j}$ for the first $4-\#\{d\in\{6,9,17\}:d\le t\}$
+indices $e>t$ in
+\[
+ (3,6,9,13,17,21,25,28,30,32,34,36).
+\]
+Each stage has ten equal blocks of length $(1-1/\rho)/10$ in stage
+time. A row includes its low label and its active and high counts.
+For zero, one or two old points in the offer bin the partial cutoff
+is a multiple of $1/64$. Otherwise only whole ranks are accepted.
+The deterministic code for the action appears in \texttt{Epoch::decision}
+of \texttt{run.cpp}. The guide affects which action is taken.
+All subsequent charges use the actual action. The low label used in merging states is a
+rounded proxy for the total height of old low points. In terms of
+the new integer weights $P,N,Z$, let $e$ be the nearest integer to
+$Al$ and $h_*=\lfloor100 A\sqrt a/24\rfloor$ at the new stage.
+Use the nearest integer to
+$h_*(eN-AZ)_+/(A^2P)$ with half ties rounded up and cap it at 255.
+Here $A=2^{24}$.
+
+
+At an empty-bin rejection assign a positive label only if there
+are no lower active marks, the stored low count is zero, and the
+bin is among the first three active slots. In stages $0,1$ take
+$c=\lfloor 8C\rfloor/8$, and in stages $2,3,4$ take
+$c=\lfloor4C\rfloor/4$. Use $c=0$ otherwise. A retained singleton
+keeps its label when it changes slots. The first three slots encode
+a labelled singleton by $24+8c$, using codes 25 through 31.
+Ordinary counts in these slots cannot exceed 24. In particular
+the code changes the available information, without adding a
+continuous variable to the row key.
+
+The 23 alternatives to the reference each use eight pieces.
+At the beginning of piece $i$, $0\le i<8$, the remaining fraction
+is $a_i=(8/9)^i$. Use physical threshold
+$\max(l,z_i/100)/a_i$ in the units of the fresh exit problem.
+For $i=0,\ldots,3$ interpolate linearly from $z$ to $w$, and
+for $i=4,\ldots,7$ interpolate from $w$ at $i=3$ to 196 at
+$i=7$. Round to the nearest integer with even ties. The starting
+pairs are in \texttt{generate.py}. After piece seven use the
+reference. The ordinary comparison uses the least upper
+charge among the tested options, using the first in a tie.
+On an expansion with old integer mass $P$ and rounded Poisson
+word $p$, an immediate exit with $Pp<2^{65}$ uses only the
+reference. The count tail from 96 onwards also uses it.
+
+
+For clarity, put $S_0=2^{59}$, $Q=2^{52}$, $A=2^{24}$.
+The mass threshold is
+\[
+ \tau_j=\left\lfloor\frac{\lceil S_0/(44\cdot 10^9)\rceil}
+                                  {d_j}\right\rfloor,
+ \quad d_j=48,16,9,7,3,8,5
+\]
+on the successive index ranges beginning at $0,3,6,9,13,17,22$.
+The active count cap is 24, the high count cap 96 and the label cap
+255. A row at or above any cap exits. Otherwise a row exits when $k=12$ or
+the upper mass including $T_k$ is below threshold. In this case
+use signed restoration if $k>0$ and the mass exceeds
+$\lfloor\tau_j/20\rfloor$. All other such exits use the least
+menu price. At a stage boundary prices are charged to all rows below
+threshold and, at the last stage, to every survivor. On expansion
+retain new count branches with upper mass at least
+$\lfloor\tau_j/4\rfloor$. Price the remaining branches immediately,
+including the Poisson tail beyond the last enumerated count.
+
+\subsection*{Independent coefficient evaluation}
+For the partial rank, we evaluate $H_0,H_1$ by binomial survival
+probabilities. For $r=0,1$ the multiplier of
+$\Pr\{\operatorname{Bin}(n+1+r,\alpha)\ge q+1+r\}$ is $1/(n+1)$
+or $(q+1)/((n+1)(n+2))$, respectively. This follows by differentiating
+the finite tail. The program also checks
+\[
+ (q+1)H_0-(n+2)H_1=\binom nq\alpha^{q+1}(1-\alpha)^{n+1-q}
+\]
+on the partial branches.
+
+To enclose $\exp(-x)$, halve $x$ to $u\le1$, sum the positive
+exponential series to order 100 and bound its remainder by
+$102/101$ times term 101. Take reciprocals in reverse order and
+square outwards on the grid $2^{-448}$. Other operations between
+roundings use rational arithmetic. The terminal mixture weights
+are rounded up at scale $2^{72}$. Guide constants use the nearest
+multiple of $1/A$. Probability and price coefficients are rounded
+up at scale $Q$, and the state coordinates at scale $S_0$.
+For the signed restoration we form the linear combination before
+taking the final upward ceiling. The charge denominator is $S_0Q$.
+
+\subsection*{A decomposition by total occupancy}
+Within one block a rejection changes neither the low label nor the
+low configuration, and increases the total active and high count by
+one. At a fixed arrival index, every destination with label $b$ and
+total $n+1$ therefore receives contributions from the single group
+$(b,n)$. The block-end contributions stay in $(b,n)$. This gives
+disjoint destinations at each level. Within a group every update
+checks the complete count vector. At stage changes, relabel each
+individual input row before distributing work by its new label.
+Apply the rounded split to each predecessor separately, before
+merging. All summations use nonnegative integers, so their order
+is immaterial. We bound the coefficient sums of each exit tariff
+using the maximum representable counts and check for overflow before
+narrowing the 128-bit products.
+
+\subsection*{The calculation}
+The rule starts with the single state of mass one with no past
+points. The forward calculation visits $6\,151\,369\,257$ rows. After
+36 stages no live row remains. The total upper mass charged to
+stopping and exit, in units of $2^{-111}$, is
+$2596148442449600756001438561121727$. Coverage checks the accounting. The proof
+of the inequality is the induction on the nonnegative charges in
+Section~\ref{interval:state}. In particular, each minimum on
+rejection is between two upper bounds on the same quantity.
+Rounding upwards at each addition or product that requires rounding
+preserves the induction. The resulting upper charge is
+\[
+     \frac{5989430010080493385456808119976503}{2^{111}}
+                   <2.307044521245114 .
+\]
+This proves the remaining upper inequality in Theorem~\ref{main}.
+
+
 \section{Reproduction}
-Run \texttt{bash verify.sh} from the root of the extracted
-verification package. The first calculation,
-\texttt{python3 check\_endpoints.py}, checks the comparisons
-through Section~\ref{settle}. Its threshold is intermediate.
-The second calculation verifies the switching and adaptive
-tables and matches their inputs to the earlier ones.
-The last lines give the bounds of Theorem~\ref{main} and
-the finite-sample comparison. The two verification notes, their
-source code and the detailed execution records are in the
-\texttt{Revision} directory.
+The \href{https://github.com/colena/robbins-boundary/tree/main/Robbins_Joint}{\texttt{Robbins\_Joint}}
+directory of the project repository contains the current sources,
+PDFs, verification programs and assembly instructions. Run
+\texttt{python3 assemble.py} there and extract the resulting archive.
 
-The accompanying archive contains the starting programs,
-the successive calculation packages and the audit programs with
-the execution records. From its top directory,
-\texttt{bash audit12/run.sh all} unpacks the three outer archives,
-regenerates the historical stages, then verifies the accepted rows,
-charges, survival tables and strict rational endpoint tests
-through Section~\ref{settle}. To regenerate the additional calculations
-in Section~\ref{sec:update} run \texttt{bash verify.sh all} at
-the top of a fresh extraction.
-Use a fresh extraction for each run. The option \texttt{check}
-of the original audit checks the supplied tables, the moment and sensitivity
-tests and the final arithmetic. That mode omits the costly integrations.
-The proofs in this supplement concern the inequalities used at
-the endpoints. Intermediate trial policies which never contribute
-an entry to a final comparison need no optimality property.
-The project repository is
+\paragraph{Checks with saved data.}
+Run \texttt{bash verify.sh} from the root of the extracted package.
+The first calculation, \texttt{python3 check\_endpoints.py}, checks
+the comparisons through Section~\ref{settle}. Its threshold is
+intermediate. The second checks the switching and adaptive tables
+in \texttt{Revision} and their common inputs. The upper estimate
+for $V$ printed by that component belongs to Section~8.
+The third checks the interval-rule integrals, calendar, saved
+stage totals and exact endpoint division. The last lines of the
+combined check give the intervals of Theorem~\ref{main}.
+
+\paragraph{The interval rule alone.}
+In \texttt{Interval\_Rule} run \texttt{python3 verify.py}
+to regenerate the coefficients without an input table, compile
+the forward program and compare all 36 stages. The option
+\texttt{--logs} omits regeneration. The pilot is optional.
+Binary floating point is used to choose actions. Once chosen,
+their probabilities and charges are bounded by directed integer
+arithmetic. For exact reproduction use the compiler options in
+the driver. Different choices of floating-point arithmetic can
+specify slightly different rules.
+
+\paragraph{Regeneration of the other computations.}
+The two notes, source code and execution records for the improved
+threshold are under \texttt{Revision}. From the top of a fresh
+extraction, \texttt{bash verify.sh all} regenerates
+Sections~\ref{sec:update} and~\ref{interval:price} and checks the
+shared inputs. On a separate clean extraction,
+\texttt{bash audit12/run.sh all} unpacks the earlier archives and
+regenerates the historical stages through Section~\ref{settle}.
+The option \texttt{check} of that audit uses the supplied tables
+and omits the expensive integrations. Historical logs retain
+their original endpoints for comparison. The project repository is
 \url{https://github.com/colena/robbins-boundary}.
-
 
 \paragraph{Acknowledgement.}
 The author developed the arguments and numerical work in collaboration with ChatGPT 6.3 Astra. The investigation was prompted by Alexander Gnedin's talk on Robbins' problem at the \href{https://rmi.tsu.ge/eng/SASRPO/SASPRO-2026.htm}{2026 meeting in Georgia}, where the author presented stochastic transport calculus.
@@ -3752,5 +4250,12 @@ The author developed the arguments and numerical work in collaboration with Chat
 \bibitem{G} A.~V. Gnedin, \href{https://arxiv.org/abs/0705.2976}{\emph{Optimal stopping with rank-dependent loss}}, J. Appl. Probab. \textbf{44} (2007), 996--1011.
 \bibitem{GC} A. Gnedin and M.~C.~S. Carreira,
 \href{https://arxiv.org/abs/2612.20230}{\emph{Robbins' minimum rank problem}}, arXiv:2612.20230 (2026).
+\bibitem{STC} E.~Boguslavskaya,
+\emph{Stochastic transport calculus and the information preserved
+by averaging}, preprint, December 2026.
+\bibitem{Z} sinana,
+\emph{Robbins' problem: thresholds, an integral formula and the finite-sample correction},
+version 1.2, 16 December 2026,
+\href{https://doi.org/10.5281/zenodo.25266731}{Zenodo 25266731}.
 \end{thebibliography}
 \end{document}
