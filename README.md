@@ -13,7 +13,9 @@ Theorem 1.1 gives the computer-assisted bounds
     1.682934045841 < b < 1.687790904771
     2.303310003551 < V < 2.307044521245114
 
-The new upper bound comes from a stopping rule that retains part of an earlier rejection cutoff. Section 8.9 proves the conditional transport lemma and describes the decisions. Section 12 of the numerical supplement gives the separate calculation of their expected cost. The rule uses its own decision function and shares the moving-bin and pooled pricing framework of sinana. No outside numerical price is used.
+Section 1.4 compares deterministic bounds and reports simulation intervals separately. The main paper and supplement use consistent notation for stopping and continuation costs. The [complete package](Robbins_Joint/#assemble-and-check-the-complete-proof-package) contains both revised PDFs and sources. The numerical programs, inputs, tables and logs are unchanged.
+
+The upper bound comes from a stopping rule that retains part of an earlier rejection cutoff. Section 8.9 proves the conditional transport lemma and describes the decisions. Section 12 of the numerical supplement gives the separate calculation of their expected cost. The rule uses its own decision function and shares the moving bins and method for pooling histories of sinana. No external numerical bound is used.
 
 Theorem 2.4 relates a common shift of the rejected heights to the time and rank of selection. Corollary 2.5 recovers b and V from the sensitivity to a single rejection. The threshold bounds are unchanged. The sign of the residual at 1.6844371759135 remains undetermined.
 
