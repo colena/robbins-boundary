@@ -37,9 +37,9 @@ Start in this directory in a fresh download or clone. Use 64-bit Linux, Bash, GN
     cd Robbins_Minimum_Rank_Verification
     bash verify.sh
 
-The assembler joins 50 binary parts and verifies the archive of 149669178 bytes. It compares the papers and sources, the [threshold addendum](Robbins_Verification_Addendum.zip) and the interval-rule files to the copies in the archive. The SHA-256 digest is
+The assembler joins 50 binary parts and verifies the archive of 149668681 bytes. It compares the papers and sources, the [threshold addendum](Robbins_Verification_Addendum.zip) and the interval-rule files to the copies in the archive. The SHA-256 digest is
 
-    f785e470a05082cf2b4abe529e865f01a6956178ee5268a6737475eec8e13e28  Robbins_Minimum_Rank_Verification.zip
+    37e1db91c0e1e31b3d784ccbba84e0096a63f8240b79ee0da812a45a6bcf23de  Robbins_Minimum_Rank_Verification.zip
 
 The short check runs the saved-table arithmetic. The historical logs give intermediate values, including the earlier rank ceiling 2.307881458138. The last two lines give the current intervals. The threshold addendum is preserved as issued on 25 December. The upper bound in that historical package is superseded by Section 12 of the supplement.
 

@@ -6,8 +6,8 @@ from zipfile import ZipFile
 
 here=Path(__file__).resolve().parent
 out=here/'Robbins_Minimum_Rank_Verification.zip'
-expected='f785e470a05082cf2b4abe529e865f01a6956178ee5268a6737475eec8e13e28'
-size=149669178
+expected='37e1db91c0e1e31b3d784ccbba84e0096a63f8240b79ee0da812a45a6bcf23de'
+size=149668681
 
 def digest(path):
     h=sha256()
